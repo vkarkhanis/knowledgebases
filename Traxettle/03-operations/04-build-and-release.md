@@ -68,7 +68,7 @@ Both `scripts/build-android.sh` and `scripts/build-ios.sh` follow the same five 
 | Profile | `EXPO_PUBLIC_APP_ENV` | API URL | Firebase env | RC properties |
 |---|---|---|---|---|
 | `debug` (both) | `local` | `http://localhost:3001` | `local` → `traxettle-test` | `rc_local` |
-| `debug:staging` (Android) | `staging` | `https://traxettle-api-staging-943648574702.us-central1.run.app` | `staging` | `rc_staging` |
+| `debug:staging` (Android) | `staging` | `https://<staging-api-host>` | `staging` | `rc_staging` |
 | `staging` (Android) | `staging` | same staging URL | `staging` | `rc_staging` |
 | `production` (Android) | `production` | `EXPO_PUBLIC_API_URL` if set, else the prod URL | ⚠️ `staging` | ⚠️ `rc_production` (does not exist) |
 | `testflight` (iOS) | `production` | chosen at **runtime** (production by default) | ⚠️ `staging` | `rc_prod` |
@@ -76,13 +76,13 @@ Both `scripts/build-android.sh` and `scripts/build-ios.sh` follow the same five 
 Override the production API URL explicitly:
 
 ```bash
-EXPO_PUBLIC_API_URL=https://traxettle-api-prod-ncwutlgtga-uc.a.run.app \
+EXPO_PUBLIC_API_URL=https://<prod-api-host> \
   bash scripts/build-android.sh production
 ```
 
 ### ⚠️ Remaining production-profile gaps
 
-See [`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md)
+See `../04-engineering/02-known-issues-and-debt.md`
 for the tracked list. Still open:
 
 1. **Production uses the staging Firebase config.** Both scripts still set

@@ -42,8 +42,8 @@
 | Which file renders the web event page / pool tab / expense form? | [`02-architecture/04-web-codemap.md`](02-architecture/04-web-codemap.md) |
 | Which file is the mobile pool screen / expense screen? | [`02-architecture/05-mobile-codemap.md`](02-architecture/05-mobile-codemap.md) |
 | Where do shared types live? How do I add one? | [`02-architecture/06-shared-libraries.md`](02-architecture/06-shared-libraries.md) |
-| How does auth work? What is a `mock-` token? | [`02-architecture/07-auth-and-security.md`](02-architecture/07-auth-and-security.md) |
-| Who can read an event? Who can approve a pool draw? | [`02-architecture/07-auth-and-security.md`](02-architecture/07-auth-and-security.md) § Access control |
+| How does auth work? What is a `mock-` token? | `02-architecture/07-auth-and-security.md` |
+| Who can read an event? Who can approve a pool draw? | `02-architecture/07-auth-and-security.md` § Access control |
 | What WebSocket events are emitted and when? | [`02-architecture/08-realtime.md`](02-architecture/08-realtime.md) |
 
 ---
@@ -80,7 +80,7 @@
 | Add an API endpoint | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add an endpoint |
 | Add a pool policy or preset | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add a pool preset |
 | Add a screen / page | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add a surface |
-| Know what is already broken before I blame myself | [`04-engineering/02-known-issues-and-debt.md`](04-engineering/02-known-issues-and-debt.md) |
+| Know what is already broken before I blame myself | `04-engineering/02-known-issues-and-debt.md` |
 
 ---
 
@@ -89,8 +89,8 @@
 | Fact | Value |
 |---|---|
 | API base (local) | `http://localhost:3001` |
-| API base (staging) | `https://traxettle-api-staging-943648574702.us-central1.run.app` (alias: `…-staging-lomxjapdhq-uc.a.run.app`) |
-| API base (production) | `https://traxettle-api-prod-ncwutlgtga-uc.a.run.app` |
+| API base (staging) | `https://<staging-api-host>` (alias: `…-staging-lomxjapdhq-uc.a.run.app`) |
+| API base (production) | `https://<prod-api-host>` |
 | Web (local) | `http://localhost:3000` |
 | Firebase projects | `traxettle-local` (emulated) · `traxettle-test` · `traxettle-staging` · `traxettle-prod` |
 | Mobile bundle id / package | `com.traxettle.app` |

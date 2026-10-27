@@ -11,7 +11,7 @@ Local: `http://localhost:3001`.
 
 **Auth:** `Authorization: Bearer <token>`. Accepted token forms, in the order the middleware
 tries them: `mock-<uid>` (local/test only) → a Traxettle-issued JWT → a Firebase ID token →
-an emulator ID token. See [`07-auth-and-security.md`](07-auth-and-security.md).
+an emulator ID token. See `07-auth-and-security.md`.
 
 Legend: 🔓 public · 🔐 authenticated · 👥 participant · 🛡 event admin · 💰 custodian/admin ·
 ⭐ Pro-gated

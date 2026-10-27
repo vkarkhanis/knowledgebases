@@ -1153,22 +1153,22 @@
   "liveProbes": [
     {
       "label": "staging API health",
-      "command": "curl -s -o /dev/null -w '%{http_code}' https://traxettle-api-staging-943648574702.us-central1.run.app/health",
+      "command": "curl -s -o /dev/null -w '%{http_code}' https://<staging-api-host>/health",
       "expect": "200"
     },
     {
       "label": "staging API identity",
-      "command": "curl -s https://traxettle-api-staging-943648574702.us-central1.run.app/api/config",
+      "command": "curl -s https://<staging-api-host>/api/config",
       "expect": "env=staging, firebaseConfig.projectId=traxettle-staging"
     },
     {
       "label": "is money pooling deployed to staging?",
-      "command": "curl -s -o /dev/null -w '%{http_code}' https://traxettle-api-staging-943648574702.us-central1.run.app/api/pools/event/x/summary",
+      "command": "curl -s -o /dev/null -w '%{http_code}' https://<staging-api-host>/api/pools/event/x/summary",
       "expect": "401 — pooling IS deployed to staging (verified at 505de9a). A 404 would mean it was rolled back: update 03-operations/00-environments.md, 02-staging-verification-guide.md and 04-engineering/02-known-issues-and-debt.md (C7)."
     },
     {
       "label": "production API identity",
-      "command": "curl -s https://traxettle-api-prod-ncwutlgtga-uc.a.run.app/api/config",
+      "command": "curl -s https://<prod-api-host>/api/config",
       "expect": "env=production, firebaseConfig.projectId=traxettle-prod"
     }
   ]

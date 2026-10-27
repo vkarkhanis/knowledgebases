@@ -27,7 +27,7 @@ staging API**, so both paths work.
 **Verify before you start:**
 
 ```bash
-B=https://traxettle-api-staging-943648574702.us-central1.run.app
+B=https://<staging-api-host>
 curl -s -o /dev/null -w 'health: %{http_code}\n' $B/health          # 200
 curl -s -o /dev/null -w 'pools:  %{http_code}\n' $B/api/pools/event/x/summary
 #   401 ⇒ pooling IS deployed (current state)
@@ -483,7 +483,7 @@ The first native build takes **10–20 minutes**. Subsequent runs are seconds.
 ```bash
 cd apps/web
 NEXT_PUBLIC_APP_ENV=staging \
-NEXT_PUBLIC_API_URL=https://traxettle-api-staging-943648574702.us-central1.run.app \
+NEXT_PUBLIC_API_URL=https://<staging-api-host> \
 NEXT_PUBLIC_FIREBASE_API_KEY=<from fb-web-configs/traxettle-staging.env> \
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=traxettle-staging.firebaseapp.com \
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=traxettle-staging \
@@ -505,7 +505,7 @@ sh scripts/local-dev/bootstrap.sh staging    # staging Firebase configs + keysto
 
 cd apps/mobile
 EXPO_PUBLIC_APP_ENV=staging \
-EXPO_PUBLIC_API_URL=https://traxettle-api-staging-943648574702.us-central1.run.app \
+EXPO_PUBLIC_API_URL=https://<staging-api-host> \
 EXPO_PUBLIC_API_URL_IOS= EXPO_PUBLIC_API_URL_ANDROID= \
 npx expo start -c
 # then, in another terminal:
@@ -574,7 +574,7 @@ bash scripts/api-deployment/deploy-staging.sh
 
 # Confirm pooling arrived
 curl -s -o /dev/null -w '%{http_code}\n' \
-  https://traxettle-api-staging-943648574702.us-central1.run.app/api/pools/event/x/summary
+  https://<staging-api-host>/api/pools/event/x/summary
 # 401 ⇒ deployed.  404 ⇒ not deployed.
 
 bash scripts/api-deployment/verify-deployed-api-env.sh

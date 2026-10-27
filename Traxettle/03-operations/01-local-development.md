@@ -154,7 +154,7 @@ bash scripts/local-dev/06_staging_mobile.sh ios --build     # force a reinstall
 ```
 
 No local API and no emulators — the dev build talks straight to
-`https://traxettle-api-staging-943648574702.us-central1.run.app` (override with
+`https://<staging-api-host>` (override with
 `STAGING_API_URL`). It checks `/health` first and aborts if staging is unreachable, runs
 `bootstrap.sh staging`, blanks the per-platform API URL overrides, installs onto **every
 booted iOS simulator**, and starts `expo start --clear`.

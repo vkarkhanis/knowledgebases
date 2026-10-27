@@ -112,7 +112,7 @@ documents.
 2. **Functional docs stand alone.** A product person should never need to open code.
 3. **Absent means default.** Pooling fields are all optional; an absent field always
    means today's peer-to-peer behaviour. The docs repeat this because the code depends on it.
-4. **Corrections over politeness.** [`04-engineering/02-known-issues-and-debt.md`](04-engineering/02-known-issues-and-debt.md)
+4. **Corrections over politeness.** `04-engineering/02-known-issues-and-debt.md`
    records things that are actually wrong or inconsistent, including in the in-repo docs.
 5. **Staleness is tracked, not hoped for.** `MANIFEST.json` pins each document to the
    source files it describes.

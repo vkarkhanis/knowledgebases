@@ -178,7 +178,7 @@ The mechanism that lets one build serve multiple environments.
 ```jsonc
 { "success": true, "data": {
   "env": "staging",
-  "apiUrl": "https://traxettle-api-staging-943648574702.us-central1.run.app",
+  "apiUrl": "https://<staging-api-host>",
   "firebaseConfig":   { "projectId": "traxettle-staging", "apiKey": "…", "authDomain": "…",
                         "databaseURL": "", "storageBucket": "…", "messagingSenderId": "…",
                         "appId": "…", "measurementId": "…" },
@@ -222,7 +222,7 @@ Credentials can be supplied either as `FIREBASE_PROJECT_ID` + `FIREBASE_CLIENT_E
 service-account JSON (what the local-dev scripts use, from `fb-service-accounts/`).
 
 > ⚠️ The in-memory fallback is **silent**, including in production. See
-> [`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md).
+> `../04-engineering/02-known-issues-and-debt.md`.
 
 ## 7. Real-time
 

@@ -168,7 +168,7 @@ a mismatch is the cause of Google Sign-In **Error 10 / DEVELOPER_ERROR**.
 > Two **pre-existing, known** failures, unrelated to pooling, are why CI runs mobile tests
 > as non-blocking: `firebase.test.ts` expects a stale emulator project id, and
 > `App.test.tsx` cannot be parsed by Jest. See
-> [`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md).
+> `../04-engineering/02-known-issues-and-debt.md`.
 
 ---
 

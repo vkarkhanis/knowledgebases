@@ -6,7 +6,7 @@ in progress · ❌ not supported (planned or declined).
 This is a reorganised, verified restatement of `traxettle-app/docs/app/Functional.md`.
 Where this KB and that file disagree, this file is the corrected version and the
 discrepancy is logged in
-[`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md).
+`../04-engineering/02-known-issues-and-debt.md`.
 
 ---
 

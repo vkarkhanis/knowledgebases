@@ -287,7 +287,7 @@ else, including when the environment is unset.
 
 **In-memory Firestore** — without Firebase credentials the API silently falls back to an
 in-memory store. Extremely convenient locally; see
-[`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md)
+`../04-engineering/02-known-issues-and-debt.md`
 for why it is a hazard in production.
 
 **Runtime config** (`GET /api/config`) — how a client discovers its API URL, Firebase client

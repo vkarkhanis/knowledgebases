@@ -8,8 +8,8 @@ methods `GET, POST`.
 
 ```
 local   ws://localhost:3001/ws
-staging wss://traxettle-api-staging-943648574702.us-central1.run.app/ws
-prod    wss://traxettle-api-prod-ncwutlgtga-uc.a.run.app/ws
+staging wss://<staging-api-host>/ws
+prod    wss://<prod-api-host>/ws
 ```
 
 ---
@@ -29,7 +29,7 @@ their status (and pool status) live without polling.
 > There is **no authentication on room joins.** Any connected client can join any
 > `event:{id}` or `user:{id}` room if it knows the id. Payloads carry entity data, so this
 > is a real information-disclosure surface. Logged in
-> [`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md).
+> `../04-engineering/02-known-issues-and-debt.md`.
 
 ## 2. Emitters
 

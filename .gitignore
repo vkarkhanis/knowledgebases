@@ -12,3 +12,11 @@
 
 # Logs
 *.log
+
+# Never published. Anything sensitive goes here: it is excluded from git, so it
+# can never reach the public repo or kb.karkhanislabs.com. Keep a backup of this
+# folder somewhere private — it is not under version control.
+__restricted__/
+
+# Agent skills: contain absolute local paths
+Traxettle/.devin/

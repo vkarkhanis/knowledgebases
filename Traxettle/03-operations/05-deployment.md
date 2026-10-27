@@ -90,7 +90,7 @@ bash scripts/api-deployment/deploy-staging.sh
 ### Verify
 
 ```bash
-BASE=https://traxettle-api-staging-943648574702.us-central1.run.app
+BASE=https://<staging-api-host>
 
 curl -s $BASE/health
 # {"status":"OK",...}
@@ -177,7 +177,7 @@ firebase deploy --only firestore:indexes
 `scripts/firebase/rules-{staging,test,improved}.txt`.
 
 Both rule sets are **deny-all for clients** by design — see
-[`../02-architecture/07-auth-and-security.md`](../02-architecture/07-auth-and-security.md) §5.
+`../02-architecture/07-auth-and-security.md` §5.
 
 ---
 
@@ -213,7 +213,7 @@ gcloud run deploy traxettle-web-staging \
   --source apps/web \
   --region us-central1 \
   --set-env-vars="NEXT_PUBLIC_APP_ENV=staging" \
-  --set-env-vars="NEXT_PUBLIC_API_URL=https://traxettle-api-staging-943648574702.us-central1.run.app" \
+  --set-env-vars="NEXT_PUBLIC_API_URL=https://<staging-api-host>" \
   --allow-unauthenticated
 ```
 
@@ -247,7 +247,7 @@ gcloud run services logs tail traxettle-api-staging --region us-central1
 ```
 
 There is also **no rate limiting**. Both are recorded in
-[`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md).
+`../04-engineering/02-known-issues-and-debt.md`.
 
 ---
 

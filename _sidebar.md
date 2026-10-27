@@ -18,7 +18,6 @@
     * [Web Code Map](/Traxettle/02-architecture/04-web-codemap.md)
     * [Mobile Code Map](/Traxettle/02-architecture/05-mobile-codemap.md)
     * [Shared Libraries](/Traxettle/02-architecture/06-shared-libraries.md)
-    * [Auth & Security](/Traxettle/02-architecture/07-auth-and-security.md)
     * [Realtime](/Traxettle/02-architecture/08-realtime.md)
   * **Operations**
     * [Environments](/Traxettle/03-operations/00-environments.md)
@@ -32,4 +31,3 @@
   * **Engineering**
     * [Codebase Conventions](/Traxettle/04-engineering/00-conventions.md)
     * [Change Playbooks](/Traxettle/04-engineering/01-change-playbooks.md)
-    * [Known Issues & Debt](/Traxettle/04-engineering/02-known-issues-and-debt.md)

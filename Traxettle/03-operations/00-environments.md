@@ -29,7 +29,7 @@ auth and restricts tier switching to internal testers.
 | Firebase project | `traxettle-local` *(Emulator Suite)* | `traxettle-test` | `traxettle-staging` | `traxettle-prod` |
 | Project number | — | `603084161476` | `943648574702` | — |
 | Storage bucket | emulated | `traxettle-test.firebasestorage.app` | `traxettle-staging.firebasestorage.app` | `traxettle-prod.firebasestorage.app` |
-| API | `http://localhost:3001` (or `:3002` in emulator mode) | `http://localhost:3001` | `https://traxettle-api-staging-943648574702.us-central1.run.app` | `https://traxettle-api-prod-ncwutlgtga-uc.a.run.app` |
+| API | `http://localhost:3001` (or `:3002` in emulator mode) | `http://localhost:3001` | `https://<staging-api-host>` | `https://<prod-api-host>` |
 | Web | `http://localhost:3000` | `http://localhost:3000` | `https://traxettle-staging.web.app` | `https://traxettle.app` |
 | Service account file | — | `fb-service-accounts/traxettle-fb-sa-test.json` | `…-staging.json` | `…-prod.json` |
 | Mobile Android config | `google-services.local.json` | `google-services.local.json` | `google-services.staging.json` | `google-services.prod.json` |
@@ -48,19 +48,19 @@ project `traxettle-staging`, region `us-central1`) — Cloud Run issues both a
 project-number-based and a legacy hash-based hostname:
 
 ```
-https://traxettle-api-staging-943648574702.us-central1.run.app   ← used by env.ts, build-android.sh
-https://traxettle-api-staging-lomxjapdhq-uc.a.run.app            ← used by build-ios.sh, eas.json, the docs
+https://<staging-api-host>   ← used by env.ts, build-android.sh
+https://<staging-api-host-alias>            ← used by build-ios.sh, eas.json, the docs
 ```
 
 Verified: both return `/health` 200 and the identical `/api/config`
 (`projectId: traxettle-staging`). They are interchangeable. The inconsistency is cosmetic but
 confusing, and is logged in
-[`../04-engineering/02-known-issues-and-debt.md`](../04-engineering/02-known-issues-and-debt.md).
+`../04-engineering/02-known-issues-and-debt.md`.
 
 ### Money pooling on deployed staging — verified present
 
 ```bash
-B=https://traxettle-api-staging-943648574702.us-central1.run.app
+B=https://<staging-api-host>
 curl -s -o /dev/null -w '%{http_code}\n' $B/api/pools/event/x/summary   # 401 ⇒ deployed
 curl -s -o /dev/null -w '%{http_code}\n' $B/api/uploads                 # 401 ⇒ deployed
 ```
