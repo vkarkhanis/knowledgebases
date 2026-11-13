@@ -89,7 +89,7 @@
 | Fact | Value |
 |---|---|
 | API base (local) | `http://localhost:3001` |
-| API base (staging) | `https://<staging-api-host>` (alias: `…-staging-lomxjapdhq-uc.a.run.app`) |
+| API base (staging) | `https://<staging-api-host>` (alias: `<staging-api-host-alias>`) |
 | API base (production) | `https://<prod-api-host>` |
 | Web (local) | `http://localhost:3000` |
 | Firebase projects | `traxettle-local` (emulated) · `traxettle-test` · `traxettle-staging` · `traxettle-prod` |
