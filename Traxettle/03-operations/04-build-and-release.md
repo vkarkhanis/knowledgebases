@@ -1,5 +1,13 @@
 # Build & Release
 
+> **Current release: 1.2.4** (TA-29, 2026-12-08). Branch `release/1.2.4` (cut from `stage@3eb6a9a`),
+> PR #57 into `stage`. Follow the repo's `traxettle-app/docs/deployment/RELEASE_1.2.4_CHECKLIST.md`.
+> In brief: deploy the **API** (TA-19, TA-20, TA-22, TA-24) with the deploy scripts only, because TA-24 needs
+> `GOOGLE_ALLOWED_CLIENT_IDS` in the config secret or every native Google sign-in fails. **No web deploy**:
+> `apps/web` and `libraries` are unchanged since `ios-v1.2.3`. Then the iOS build 1.2.4 and Android 1.2.4 / versionCode 47
+> (no version bump needed), a hand test of the PIN migration (TA-25), **tag on the branch, then merge**.
+> Store rollout starts at 20% on Android because of the PIN change.
+
 ---
 
 ## 0. Toolchain — Expo SDK 58 and the iOS 27 SDK
