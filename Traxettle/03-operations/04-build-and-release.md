@@ -2,6 +2,48 @@
 
 ---
 
+## 0. Toolchain — Expo SDK 58 and the iOS 27 SDK
+
+The mobile app is on **Expo SDK ~58.0.26 / React Native 0.88.1 / React 19.3.0**, version
+**1.2.2**. That upgrade exists for one external deadline:
+
+> **From April 2027, App Store uploads require the iOS 27 SDK**, which means **Xcode 27**.
+> An **Expo 54 app cannot be built with the iOS 27 SDK** — so the app had to move to Expo 58
+> before Xcode 27 could become the default.
+
+| | Needs |
+|---|---|
+| Expo 58 iOS build | **Xcode 27** (27.2 at time of writing), iOS 27 SDK |
+| Expo 54 iOS build | Xcode 26 — it **breaks** against the iOS 27 SDK |
+
+Because the two cannot share a default, the migration is **phased**, and during the overlap
+one Mac can keep Xcode 26 as its default while a worktree pins Xcode 27 via a per-directory
+`DEVELOPER_DIR`. The repo runbook is the operational source of truth and worth reading in
+full before touching an iOS build:
+
+| Document | Covers |
+|---|---|
+| `traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md` | Day-to-day Xcode 27, proving a build really used the iOS 27 SDK, the phased plan, moving a Mac to macOS 27 |
+| `traxettle-app/docs/utility/EXPO_58_IOS_27_UPGRADE_PLAN.md` | The 905-line upgrade plan, approved with recommendations D1–D8, including how milestone A was built and what it found |
+| `traxettle-app/docs/runbook/EXPO_58_HAND_TEST.md` | The hand test that gated the upgrade — **passed on iOS and Android** |
+
+Related changes that came with it:
+
+- the **Android native project was regenerated** for SDK 58
+  (`chore(android): regenerate the native project for SDK 58`)
+- `react-native-purchases` moved to **^11.0.5**
+- the **Razorpay SDK was removed** along with its dormant checkout
+- `apps/mobile/scripts/ios-signing-info.sh` reports which signing identity and profile a
+  build will actually use
+- `build-ios.sh` gained an **`xcode` mode** that archives and uploads through Xcode, and
+  clearer guidance when a TestFlight upload fails
+
+> **If an iOS build fails right after a branch switch**, check the Xcode version before
+> anything else. A Debug simulator build on top of a Release/TestFlight build can also fail
+> to link — `06_staging_mobile.sh` detects this and regenerates the project.
+
+---
+
 ## 1. What builds what
 
 | Target | Command (from `apps/mobile`) | Task | Output |

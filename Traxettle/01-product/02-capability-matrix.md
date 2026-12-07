@@ -28,11 +28,11 @@ discrepancy is logged in
 | Mobile quick-unlock (PIN / biometrics) | ✅ | `SetupPinScreen`, `UnlockScreen`, `expo-local-authentication` |
 | Profile view / update | ✅ | `GET`/`PUT /api/users/profile` |
 | Payment-method details on profile | ✅ | UPI / bank / PayPal / Wise / SWIFT / other, per currency |
-| Account deletion | ✅ | `DELETE /api/users/account` |
+| Account deletion | ✅ | `DELETE /api/users/account`. Reworked: it **really deletes** the account, **keeps shared events intact** for everyone else, and **warns about unsettled amounts first** (`GET /api/users/account/outstanding`). Admins can close a leg whose counterparty deleted their account |
 | Mock auth for development | ✅ | `Bearer mock-<uid>`; refused outside local/test |
 | Phone OTP sign-in | ❌ | Endpoints exist but return "not available in phase 1" |
 | Microsoft OAuth | ❌ | `POST /api/auth/microsoft` returns 410 |
-| Apple sign-in | ❌ | — |
+| **Sign in with Apple** | ✅ | iOS. `POST /api/auth/apple`; setup in `docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md` |
 | Multi-factor authentication | ❌ | — |
 
 ## 2. Events
@@ -50,7 +50,9 @@ discrepancy is logged in
 | Closed-events history view + export | ✅ | CSV and printable, web and mobile |
 | Multi-currency settlement | ✅ | **Pro-gated server-side**; free users get `403 FEATURE_REQUIRES_PRO` on FX fields |
 | **Free-tier event limit: 3** | ✅ | A non-Pro user may hold at most **3 `active` or `closed` events**; a 4th returns `403 "Free users can have at most 3 active or closed events/trips"`. `mock-` users are exempt. A **lapsed** Pro (tier `pro`, status `expired`) counts as free |
-| Predefined or EOD FX rates | ✅ | `open.er-api.com` with Firestore caching and reverse lookup |
+| Predefined or EOD FX rates | ✅ | `open.er-api.com` with Firestore caching and reverse lookup. ExchangeRate-API is credited wherever rates are shown |
+| **Any ISO 4217 event currency** | ✅ | **TA-16.** An event may use any ISO 4217 code, validated server-side. Web and mobile show seven quick picks plus a searchable **"More…"** list on Create Event and Edit event. `SUPPORTED_CURRENCIES` is now a deprecated alias of the quick picks |
+| Required-field marking on Create Event | ✅ | **TA-15.** Mandatory fields carry a red asterisk, with a legend |
 | Backfill participant ids (repair) | ✅ | `POST /api/events/:id/backfill-participants` |
 | Event history by email | ✅ | `POST /api/events/history-email` |
 | Event search / filter | ❌ | — |
@@ -132,7 +134,12 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 |---|---|---|
 | Funding choice at event creation | ✅ | Split expenses (default) or Pool money → Several of us / Just me |
 | Five presets | ✅ | Kitty · Fund · Treasury · Collection · Budget |
-| "Several of us" pools in **production** | 🚧 | Held back for the first release: `CONTRIBUTOR_POOLS_IN_PRODUCTION = false`. Offered only when `APP_ENV` is `local`/`development`/`staging`/`internal`; a missing/unknown env counts as production. **Production users get "Just me" budgets only.** The API supports all five presets |
+| "Several of us" pools in **production** | ✅ | **Released** — `CONTRIBUTOR_POOLS_IN_PRODUCTION = true`, as a **Pro** feature. Only the pool's **creator** needs Pro; **everyone invited joins free**. Free users see it locked with a PRO badge. The API enforces Pro whatever the flag says |
+| Pool advances and returns | ✅ | **Phase 2:** hand cash to a spender and see who is holding pool money; record returns and early repayments. `POST /api/pools/event/:id/advances` |
+| Netting at settle-up | ✅ | Advances, returns, early repayments, refunds and unpaid claims net into **one** final set of payments (`pool-netting.ts`) |
+| Spender list and named approvers | ✅ | **Phase 3:** see every spender, and name approvers who check spends and claims |
+| Expenses in another currency | ✅ ⭐ | **Phase 3, Pro:** enter a cost in the currency you paid in; it converts to the event's currency and shows both. Needs the **organiser's** Pro — **everyone in their events can then use it**. `GET /api/events/:id/fx-preview` |
+| FX rate attribution | ✅ | ExchangeRate-API is credited wherever its rates are shown |
 | Self-approval of pool draws | ❌ | Deliberately blocked. A manager cannot approve their own pool expense (`403 POOL_SELF_APPROVAL`) — **except the custodian**, because it is their money. The same rule governs auto-approval |
 | Reimbursement progress states | ✅ | *To reimburse → Reimbursement sent → Reimbursed*, derived from the claim plus its settlement leg |
 | "Payments waiting on you" summary | ✅ | e.g. *"1 payment to confirm · 2 payments to make"*, on web and mobile |
@@ -172,6 +179,9 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | Invitations, closed events, unsettled payments, profile, Pro, help | ✅ | |
 | Guided onboarding tour | ✅ | `components/GuidedTour.tsx` |
 | Toast notifications; no browser `alert`/`confirm` anywhere | ✅ | |
+| Live updates refresh the event page in place | ✅ | **TA-17** — no full-page spinner on a socket refresh |
+| Invitations page ignores superseded answers | ✅ | **TA-17** |
+| Group payer ordering follows tick order | ✅ | **TA-17** |
 | Themed confirmation modals for destructive actions | ✅ | |
 | Consistent status badge colours across dashboard and detail | ✅ | |
 | Loading / error / empty states | ✅ | |

@@ -21,6 +21,7 @@ imported by API, web and mobile.
 | `settlements/{settlementId}` | settlement leg incl. `kind`, `poolCycleId`, audit trail | `settlement.service`, `pool.service` |
 | `poolCycles/{cycleId}` | pool accounting period | `pool.service` |
 | `poolContributions/{contributionId}` | money-in record | `pool.service` |
+| *pool advances* | `PoolAdvance` — cash handed out to a spender, returned, or an early repayment to a lender | `pool.service`, `pool-netting` |
 | *FX cache* | end-of-day rates | `fx-rate.service` |
 | *billing events* | processed RevenueCat events (idempotency) | `billing-events.service` |
 
@@ -57,7 +58,7 @@ interface UserProfile {
   entitlementExpiresAt?: Date | string | null;
   entitlementSource?: EntitlementSource;     // revenuecat | manual_override | system
   internalTester?: boolean;
-  capabilities: UserCapabilities;            // { multiCurrencySettlement } — DERIVED
+  capabilities: UserCapabilities;            // { multiCurrencySettlement, contributorPools?, otherCurrencyExpenses? } — DERIVED
   preferences: UserPreferences;              // { notifications, currency, timezone }
   paymentMethods?: UserPaymentMethod[];
 }
@@ -321,6 +322,46 @@ returns the contribution to `pending`.
 
 `PoolAuditEntry.action`: `created | marked_paid | confirmed | partially_confirmed |
 rejected | waived | amount_changed`.
+
+### PoolAdvance — Phase 2
+
+```ts
+type PoolAdvanceKind   = 'advance' | 'return' | 'repayment';
+type PoolAdvanceStatus = 'initiated' | 'confirmed' | 'rejected' | 'cancelled';
+
+interface PoolAdvance {
+  id: string; eventId: string; cycleId: string;
+  kind: PoolAdvanceKind;
+  fromUserId: string;   // advance/repayment: the custodian. return: the holder.
+  toUserId: string;     // advance: the spender. return: the custodian. repayment: the lender.
+  amountMinor: number; currency: string;
+  status: PoolAdvanceStatus;
+  note?: string | null;
+  proofUrl?: string | null;        // photo or PDF, as on contributions
+  rejectionReason?: string | null;
+  createdBy: string; createdAt: string;
+  confirmedAt?: string | null; updatedAt: string;
+  auditTrail: PoolAuditEntry[];
+}
+```
+
+**An advance does not change the pool balance** — it changes *who is holding* the money.
+Where it sits is derived, never stored:
+
+```
+withCustodianMinor + withSpendersMinor = remaining   (the cycle balance)
+```
+
+### Phase 3 config additions
+
+```ts
+type PoolSpendersMode = 'everyone' | 'listed';
+// on PoolConfig:
+spendersMode?: PoolSpendersMode;   // 'listed' ⇒ only named spenders may draw
+approverUserIds?: string[];        // may approve spends and claims without being custodian/admin
+```
+
+A sponsor Budget always uses a spender list (`usesSpenderList()`).
 
 ### PoolDrawState (embedded on the expense)
 

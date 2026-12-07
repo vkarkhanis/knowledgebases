@@ -42,8 +42,8 @@
 | Which file renders the web event page / pool tab / expense form? | [`02-architecture/04-web-codemap.md`](02-architecture/04-web-codemap.md) |
 | Which file is the mobile pool screen / expense screen? | [`02-architecture/05-mobile-codemap.md`](02-architecture/05-mobile-codemap.md) |
 | Where do shared types live? How do I add one? | [`02-architecture/06-shared-libraries.md`](02-architecture/06-shared-libraries.md) |
-| How does auth work? What is a `mock-` token? | `02-architecture/07-auth-and-security.md` |
-| Who can read an event? Who can approve a pool draw? | `02-architecture/07-auth-and-security.md` § Access control |
+| How does auth work? What is a `mock-` token? | `02-architecture/07-auth-and-security.md` **(private overlay)** |
+| Who can read an event? Who can approve a pool draw? | `02-architecture/07-auth-and-security.md` § Access control **(private overlay)** |
 | What WebSocket events are emitted and when? | [`02-architecture/08-realtime.md`](02-architecture/08-realtime.md) |
 
 ---
@@ -62,6 +62,7 @@
 | Upload a TestFlight build | [`03-operations/04-build-and-release.md`](03-operations/04-build-and-release.md) § iOS |
 | Bump the app version | [`03-operations/04-build-and-release.md`](03-operations/04-build-and-release.md) § Versioning |
 | **Step-by-step manual test scenarios to verify functionality** | ⭐ [`03-operations/03-staging-test-scenarios.md`](03-operations/03-staging-test-scenarios.md) |
+| Understand the **Expo SDK 58 / Xcode 27 / iOS 27 SDK** toolchain | [`03-operations/04-build-and-release.md`](03-operations/04-build-and-release.md) § Toolchain |
 | Build a signed Android `.aab` / iOS `.ipa` | [`03-operations/04-build-and-release.md`](03-operations/04-build-and-release.md) |
 | Know what to bump before a release | [`03-operations/04-build-and-release.md`](03-operations/04-build-and-release.md) § Version checklist |
 | Deploy the API / web to Cloud Run | [`03-operations/05-deployment.md`](03-operations/05-deployment.md) |
@@ -80,7 +81,7 @@
 | Add an API endpoint | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add an endpoint |
 | Add a pool policy or preset | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add a pool preset |
 | Add a screen / page | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add a surface |
-| Know what is already broken before I blame myself | `04-engineering/02-known-issues-and-debt.md` |
+| Know what is already broken before I blame myself | `04-engineering/02-known-issues-and-debt.md` **(private overlay)** |
 
 ---
 
@@ -94,7 +95,9 @@
 | Web (local) | `http://localhost:3000` |
 | Firebase projects | `traxettle-local` (emulated) · `traxettle-test` · `traxettle-staging` · `traxettle-prod` |
 | Mobile bundle id / package | `com.traxettle.app` |
-| Mobile version | `1.0.33` (`apps/mobile/app.json`) |
+| Mobile version | **1.2.2** (`apps/mobile/app.json`) |
+| Mobile toolchain | **Expo SDK ~58.0.26 · React Native 0.88.1 · React 19.3.0 · Xcode 27 / iOS 27 SDK** |
+| App Store | Live — `apps.apple.com/app/id6823113088`. Check the live version with the iTunes lookup, not a release checklist |
 | Ports | web 3000 · API 3001 · API-emulator-mode 3002 · Metro 8081 · Firestore 8080 · Auth 9099 · Storage 9199 · Emulator UI 4000 |
 | Health check | `GET /health` → `{"status":"OK"}` |
 | Runtime config | `GET /api/config` → env, apiUrl, firebaseConfig, revenueCatConfig |

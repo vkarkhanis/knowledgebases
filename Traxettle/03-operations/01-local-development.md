@@ -1,5 +1,13 @@
 # Local Development
 
+> **Every command in one place:** `traxettle-app/docs/runbook/COMMAND_REFERENCE.md` is the
+> repo's own consolidated reference for running, testing, building and deploying — organised
+> as building blocks plus recipes for common situations. Use it when you want the command;
+> use this document when you want to understand the mode.
+>
+> **On Expo 58 / Xcode 27**, see `docs/runbook/XCODE_27_AND_MACOS_27.md` for what to re-run
+> after a pull and how to keep Xcode 26 and 27 side by side.
+
 > **Run modes at a glance.** Modes 1–4 are the atomic scripts that start an API locally;
 > **mode 6** (`06_staging_mobile.sh`) runs the mobile app against the **deployed** staging API
 > with no local backend at all. Mode 0 is the no-Firebase fast path.

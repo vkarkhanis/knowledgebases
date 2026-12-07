@@ -44,6 +44,7 @@ Legend: 🔓 public · 🔐 authenticated · 👥 participant · 🛡 event admi
 | POST | `/bootstrap-firebase` | 🔐 | `{ password? }` — creates/links the Firebase Auth user for an existing account |
 | POST | `/send-otp` | 🔓 | ❌ returns "not available in phase 1" |
 | POST | `/verify-otp` | 🔓 | ❌ returns "not available in phase 1" |
+| POST | `/apple` | 🔓 | **Sign in with Apple** (iOS). Verifies Apple's identity token and upserts the user. Setup: `traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md` |
 | POST | `/microsoft` | 🔓 | ❌ returns **410** |
 
 Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
@@ -62,7 +63,8 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | POST | `/payment-methods` | 🔐 | `{ label, currency, type, details, isActive? }` — `type`: `upi\|bank\|paypal\|wise\|swift\|other` |
 | PUT | `/payment-methods/:methodId` | 🔐 | Partial update of the same fields |
 | DELETE | `/payment-methods/:methodId` | 🔐 | |
-| DELETE | `/account` | 🔐 | Account deletion with cascade over the user's events/expenses |
+| GET | `/account/outstanding` | 🔐 | Unsettled amounts the user still owes or is owed — shown as a **warning before account deletion** |
+| DELETE | `/account` | 🔐 | Account deletion. Reworked: it **really deletes** the account and **keeps shared events intact for everyone else**. See `services/account-deletion.service.ts` |
 | GET | `/debug/entitlement` | 🔐 | Diagnostic entitlement dump |
 
 ---
@@ -81,6 +83,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | DELETE | `/:eventId/participants/:userId` | 🛡 or self | Creator cannot be removed. In a pool, triggers `onMembershipChanged` |
 | PUT | `/:eventId/participants/:userId/role` | 🛡 | `{ role: 'admin'\|'member' }` |
 | POST | `/:eventId/backfill-participants` | 🛡 | Repair utility for legacy events |
+| GET | `/:eventId/fx-preview` | 👥 ⭐ | **Expenses in another currency**: what an amount entered in another currency comes to in the event currency, before saving. Needs the **organiser's** multi-currency Pro — everyone in their events can then use it. `services/expense-fx.service.ts` |
 | POST | `/history-email` | 🔐 | Emails event history to the caller |
 
 ### `CreateEventDto`
@@ -234,6 +237,7 @@ recording `emailSent` / `emailError` on the invitation.
 | POST | `/:settlementId/mark-paid-by-payee` | payee | `{ note? }` — payee records that money arrived |
 | POST | `/:settlementId/reject` | payee | `{ reason? }` → back to `pending` with `rejectionReason` |
 | POST | `/:settlementId/retry` | payer | `{ useRealGateway? }` — increments `retryCount` |
+| POST | `/:settlementId/close-deleted-user` | 🛡 | Lets an event admin close a leg whose counterparty **deleted their account**, so the event can still reach `settled` |
 | POST | `/:settlementId/upload-proof` | payer | `{ base64, contentType?, filename? }` → stored under `settlements/{id}/proofs` |
 | POST | `/:settlementId/create-razorpay-order` | payer | 🚧 pilot. `{ prefillName?, prefillEmail?, prefillContact? }` |
 | POST | `/:settlementId/verify-razorpay` | payer | 🚧 pilot. `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }` |
@@ -269,6 +273,7 @@ Every mutation emits `pool:updated` with a `reason`.
 |---|---|---|---|
 | PUT | `/event/:eventId/contributions` | 💰 | `{ contributions: [{ entityId, entityType, expectedMinor, dueDate? }] }` — 1–200 entries. This is how tiered dues are set |
 | POST | `/event/:eventId/top-ups` | 👥 | `{ amountMinor, note?, entityId?, entityType? }` — kind `top_up`. The custodian's own top-up self-confirms |
+| POST | `/event/:eventId/advances` | 💰 | **Phase 2:** record cash handed to a spender as an *advance*, so you can see who is holding pool money. Advances, returns and early repayments net into the final settlement (`services/pool-netting.ts`) |
 | POST | `/contributions/:id/mark-paid` | contributor | `{ amountMinor?, reference?, note?, proofUrl? }` → `initiated`. **The custodian's own contribution confirms immediately** |
 | POST | `/contributions/:id/confirm` | 💰 | `{ receivedMinor? }` → `confirmed`, or `partial` if less than expected |
 | POST | `/contributions/:id/reject` | 💰 | `{ reason? }` → back to `pending` |

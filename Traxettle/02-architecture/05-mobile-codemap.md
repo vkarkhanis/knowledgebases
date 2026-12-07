@@ -1,8 +1,17 @@
 # Mobile App — Code Map
 
-`apps/mobile` · `@traxettle/mobile` v**1.0.37** · React Native **0.81.5** / Expo SDK
-**~54** / React 19.1 · React Navigation 6 (native stack) · styled-components 6 ·
-Firebase JS SDK 10 (auth only) · `react-native-purchases` **^10.14** (RevenueCat).
+`apps/mobile` · `@traxettle/mobile` v**1.2.3** (iOS build `2612062234`, Android build `46`) ·
+React Native **0.88.1** / **Expo SDK ~58.0.26**
+/ React **19.3.0** · React Navigation 6 (native stack) · styled-components 6 ·
+Firebase JS SDK 10 (auth only) · `react-native-purchases` **^11.0.5** (RevenueCat).
+
+> **Toolchain:** Expo 58 requires **Xcode 27 / the iOS 27 SDK**, which App Store uploads
+> require from **April 2027**. An Expo 54 app cannot be built with the iOS 27 SDK, so the
+> migration is phased. See
+> [`../03-operations/04-build-and-release.md`](../03-operations/04-build-and-release.md)
+> § Toolchain, and the repo runbook `traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md`.
+>
+> The **Razorpay SDK has been removed** along with its dormant checkout.
 
 ```bash
 cd apps/mobile
@@ -75,6 +84,11 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | `components/EnvironmentBadge.tsx` | Orange **STAGE** badge when staging mode is on |
 | `components/GuidedWalkthrough.tsx` | Onboarding |
 | `components/PasswordInput.tsx` | Password field with visibility toggle |
+| `components/AppleSignInButton.tsx` | **Sign in with Apple** (iOS) |
+| `components/DateField.tsx` | Native date picker (`@react-native-community/datetimepicker`) for expense dates |
+| `components/OtherCurrency.tsx` | **Expenses in another currency** — enter what you paid, see the converted amount |
+| `components/FxRatesAttribution.tsx` | ExchangeRate-API credit, shown wherever its rates appear |
+| `components/PinScreenLayout.tsx` | Shared layout for the PIN set-up / unlock screens |
 | `examples/` | `DeveloperOptionsUsage.tsx`, `ProductionAPIErrorHandling.tsx` — reference patterns, not shipped UI |
 
 ## 4. Configuration
@@ -111,6 +125,10 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 | `services/app-rebootstrap.ts` | Full app re-bootstrap after an environment change, so Firebase is reinitialised against the right project |
 | `services/onboarding.ts` | Walkthrough state |
 | `services/purchases.ts` | RevenueCat configure / offerings / purchase / restore |
+| `services/appleSignIn.ts` | Sign in with Apple flow → `POST /api/auth/apple` |
+| `services/serverPro.ts` | Reads Pro from the server, so the UI shows Pro as soon as the purchase is confirmed |
+| `hooks/useContributorPoolsAvailable.ts` | Whether "Several of us" pools are offered in this build (now released in production) |
+| `utils/proFeatures.ts` | The Pro feature list as shown on the upgrade screen, Profile row, post-purchase message and Help |
 | `context/AuthContext.tsx` | Session, token persistence, entitlement hydration, lock state |
 | `context/PurchaseContext.tsx` | Purchase state and entitlement refresh |
 | `context/ThemeContext.tsx` | Theme selection |

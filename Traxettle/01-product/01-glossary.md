@@ -109,7 +109,17 @@ currencies (JPY, KRW, VND, CLP, ISK, UGX, XAF, XOF) have an exponent of 0.
 *Code: `toMinor()`, `fromMinor()`, `currencyExponent()` in `libraries/shared/src/pool.ts`.*
 Field names carrying minor units always end in `Minor` (`expectedMinor`, `balanceMinor`…).
 
-**Supported currencies** — `USD, EUR, GBP, INR, JPY, AUD, CAD`.
+**Supported currencies** — ⚠️ **any ISO 4217 currency** (TA-16). An event may use any code in
+`CURRENCIES`, validated server-side by `isCurrencyCode()`.
+
+`POPULAR_CURRENCIES` — the seven quick picks shown first: `USD, EUR, GBP, INR, JPY, AUD, CAD`.
+The pickers show these, then a searchable **"More…"** list of everything else.
+`SUPPORTED_CURRENCIES` is **deprecated** and now simply aliases `POPULAR_CURRENCIES` — do not
+treat it as the set of allowed currencies.
+
+*Code: `libraries/shared/src/currencies.ts` — `CURRENCIES`, `CurrencyInfo`,
+`isCurrencyCode()`, `currencyName()`, `currencyLabel()`, `currenciesPopularFirst()`,
+`searchCurrencies()`.*
 
 ---
 
@@ -252,6 +262,89 @@ plan without driving the lifecycle: `pool_reimbursement` (paying a claimant back
 **Pool payments** — the UI section listing pool side legs (reimbursements, cycle payouts,
 leaving settlements), which the custodian pays and the recipient confirms **without the
 event being settled or locked**.
+
+---
+
+## Money pooling — Phase 2 (advances, returns, repayments)
+
+**Advance** (`PoolAdvance`, kind `advance`) — cash the **custodian hands to a spender** so
+they can spend it. The money leaves the custodian's hands but stays inside the pool, so the
+pool balance does not change — only *who is holding it* does.
+*Firestore: a pool advance record. Statuses: `initiated` → `confirmed` | `rejected` |
+`cancelled`.*
+
+**Return** (kind `return`) — the opposite: a **holder gives unspent cash back to the
+custodian**.
+
+**Repayment** (kind `repayment`) — the **custodian paying a lender back early**. When someone
+top-ups the pool as a loan rather than a contribution, this settles it before the cycle
+closes and lowers the remaining amount owed.
+
+**Advance lifecycle** — the recorder marks it `initiated`; the **receiver confirms** it, or
+says it never arrived (`rejected`); the recorder may `cancel` it while waiting. Optional
+proof image or PDF, and a full audit trail — the same two-sided pattern as contributions and
+settlement legs.
+
+**Who holds the money** — derived, never stored:
+`withCustodianMinor + withSpendersMinor = remaining` (the cycle balance). This is what powers
+*"see who holds what"*.
+
+**Netting** — at settle-up, advances, returns, early repayments, refunds and unpaid claims are
+combined into **one** final set of payments rather than several rounds.
+*Code: `apps/api/src/services/pool-netting.ts`; `earlyRepaymentImpact()` in `pool-math.ts`.*
+
+**Repayment status** (`RepaymentStatus`) — `to_repay` → `repay_sent` → `in_settlement` →
+`repaid`.
+
+---
+
+## Money pooling — Phase 3 (spenders, approvers, other currency)
+
+**Spenders mode** (`PoolSpendersMode`) — `everyone` (any participant may draw) or `listed`
+(only named spenders may). A sponsor Budget always uses a list.
+*`usesSpenderList(config)` is true when `funderMode === 'sponsor'` **or**
+`spendersMode === 'listed'`.*
+
+**Spender list** — `authorizedSpenders` / `authorizedSpenderGroups`, with optional per-spender
+caps. The **Spenders** tab shows every spender, what they have spent, and what they are
+holding.
+
+**Approver** (`approverUserIds`) — a user named to **check spends and claims**, without being
+the custodian or an event admin. `isPoolApprover(config, userId)`. Approvers are subject to
+the same rule as everyone else: **nobody approves their own spend** except the custodian.
+
+**Expense in another currency** — an expense whose cost was **entered in a currency other than
+the event's**. The API converts it and stores both: what was entered, and the converted
+amount in the event currency. Gated on the **organiser's** Pro, not the person entering it —
+so everyone in a Pro user's events can use it.
+*Code: `apps/api/src/services/expense-fx.service.ts`,
+`GET /api/events/:eventId/fx-preview`, `OtherCurrency` components on web and mobile.*
+
+**FX attribution** — rates come from **ExchangeRate-API**, credited wherever they are shown
+(`FxRatesAttribution` on both clients).
+
+---
+
+## Capabilities & auth additions
+
+**Capability** — the server-authoritative Pro flags on `UserCapabilities`:
+`multiCurrencySettlement`, **`contributorPools`** (group pools), **`otherCurrencyExpenses`**.
+
+**Pro gate** — the single place the Pro checks live: `apps/api/src/utils/pro-gates.ts`.
+`groupPoolRefusal(uid)` returns `null` when the user has Pro, otherwise the `403` body
+(`code: FEATURE_REQUIRES_PRO`, `feature: contributor_pools`) the apps turn into *"Group pools
+are a Pro feature"*. **Only the person creating the pool is checked.**
+
+**Sign in with Apple** — iOS sign-in via Apple's identity token, verified server-side
+(`POST /api/auth/apple`, `apple-auth.service.ts`).
+
+**Expense visibility** — the shared rule for who may see an expense, covering private
+expenses and "paid on behalf of".
+*Code: `isExpenseVisibleTo(expense, viewer)` / `ExpenseViewer` in
+`libraries/shared/src/expense-visibility.ts` — shared so the API and both clients agree.*
+
+**Outstanding amounts** — what a user still owes or is owed across events, shown as a warning
+**before account deletion** (`GET /api/users/account/outstanding`).
 
 ---
 

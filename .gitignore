@@ -18,5 +18,6 @@
 # folder somewhere private — it is not under version control.
 __restricted__/
 
-# Agent skills: contain absolute local paths
-Traxettle/.devin/
+# Agent skills are committed: every path is derived from the skill's own
+# location, so they work from any clone. TRAXETTLE_REPO / TRAXETTLE_KB_RESTRICTED
+# override the derived roots if a checkout lives somewhere unusual.

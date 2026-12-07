@@ -62,6 +62,19 @@ contributor pools on a **staging or local** build, not a production one.
 
 ## 1. One-time prerequisites
 
+### 1.0 ⚠️ Xcode version, before anything else
+
+The mobile app is on **Expo SDK 58**, which needs **Xcode 27 / the iOS 27 SDK**. An Expo 54
+branch needs **Xcode 26** and breaks against the iOS 27 SDK. If you switch between them,
+confirm the active Xcode first:
+
+```bash
+xcode-select -p          # and/or echo $DEVELOPER_DIR
+```
+
+See `traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md` for running both side by side, and
+[`04-build-and-release.md`](04-build-and-release.md) § Toolchain for why.
+
 ### 1.1 Toolchain
 
 ```bash

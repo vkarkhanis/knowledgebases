@@ -171,6 +171,7 @@ for the per-environment secret file list.
 | `AUTH_ANDROID_PACKAGE_NAME`, `AUTH_ANDROID_MIN_VERSION`, `AUTH_IOS_BUNDLE_ID` | Email-link mobile handling |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` (or `SMTP_PASSWORD`), `SMTP_FROM`, `SMTP_SERVICE` | Email. **No `SMTP_HOST` ⇒ mock mode, messages logged to the console** |
 | `INTERNAL_TIER_SWITCH_ENABLED` | Enables `/api/internal/entitlements/*` (non-prod only) |
+| *(no env var)* | **Pro gating** is code, not configuration — `apps/api/src/utils/pro-gates.ts`, capabilities `multiCurrencySettlement` / `contributorPools` / `otherCurrencyExpenses`. The client-side `CONTRIBUTOR_POOLS_IN_PRODUCTION` only decides whether the apps *offer* group pools; the API enforces Pro regardless |
 | `REVENUECAT_WEBHOOK_SECRET` | Authenticates the webhook |
 | `REVENUECAT_PRO_ENTITLEMENT_ID` | default `pro`; staging uses `traxettle-pro` |
 | `REVENUECAT_OFFERING_ID` | default `default`; staging uses `traxettle-default` |

@@ -29,14 +29,36 @@ to do with settling an event.
 
 Two distinct mechanisms — a **capability** and a **quota**.
 
+All Pro checks now live in one place: **`apps/api/src/utils/pro-gates.ts`**.
+
 | | Limit | Enforcement |
 |---|---|---|
-| **Capability** `multiCurrencySettlement` | Setting a **settlement currency different from the event's expense currency**, and the FX fields that go with it (`settlementCurrency`, `fxRateMode`, `predefinedFxRates`) | Server-side on event create/update. A free user gets `403` with `code: "FEATURE_REQUIRES_PRO"` and `feature: "multi_currency_settlement"` |
-| **Quota** — free users may hold at most **3 events** | Counts events with status `active` **or** `closed`. A 4th returns `403 "Free users can have at most 3 active or closed events/trips"`. `mock-` users are exempt | `POST /api/events` in `apps/api/src/routes/events.ts` |
+| **Capability** `multiCurrencySettlement` | Setting a **settlement currency different from the event's expense currency**, and the FX fields that go with it (`settlementCurrency`, `fxRateMode`, `predefinedFxRates`) | Event create/update. Free users get `403` `FEATURE_REQUIRES_PRO`, `feature: "multi_currency_settlement"` |
+| **Capability** `contributorPools` | Creating a **"Several of us" group pool** — kitty, shared fund, club treasury, collection | `groupPoolRefusal(uid)` → `403` `FEATURE_REQUIRES_PRO`, `feature: "contributor_pools"`, which the apps render as *"Group pools are a Pro feature"* |
+| **Capability** `otherCurrencyExpenses` | **Entering an expense in a currency other than the event's** | Checked against the **organiser**, not the person entering it. Backs `GET /api/events/:id/fx-preview` |
+| **Quota** — free users may hold at most **3 events** | Counts events with status `active` **or** `closed`. A 4th returns `403 "Free users can have at most 3 active or closed events/trips"`. `mock-` users are exempt | `POST /api/events` |
 
-Notably **money pooling is not Pro-gated**. Consumption-weighted deficit sharing was
-considered as a natural Pro differentiator and deliberately left open as a product
-decision.
+### The gating rule that matters commercially
+
+Two of these are gated on **one person**, not everyone:
+
+- **Group pools** — only the person **creating** the pool needs Pro. *"Only you need Pro:
+  everyone you invite joins free."* Free users see the option locked with a **PRO** badge.
+- **Expenses in another currency** — only the **organiser** needs Pro. *"Everyone in the
+  events you create can use it."*
+
+So one subscriber unlocks a feature for their whole group. That is deliberate: it removes the
+"I'd have to make six friends subscribe" objection, and it turns each Pro user into a channel
+for the free users around them. See
+[`../04-engineering/01-change-playbooks.md`](../04-engineering/01-change-playbooks.md) if you
+add another capability — put the check in `pro-gates.ts`, and decide explicitly **whose** Pro
+is checked.
+
+**The API enforces Pro regardless of client flags.** `CONTRIBUTOR_POOLS_IN_PRODUCTION` (now
+`true`) only decides whether the apps *offer* the option and list it among Pro features.
+
+Consumption-weighted deficit sharing remains **not** Pro-gated — considered as a
+differentiator and deliberately left open.
 
 ### One rule for "is this Pro paid up?"
 
@@ -72,7 +94,7 @@ Stored on the user document (`users/{userId}`) and returned on
 | `entitlementExpiresAt` | ISO date \| `null` | When it lapses |
 | `entitlementSource` | `revenuecat` \| `manual_override` \| `system` | How it got set |
 | `internalTester` | boolean | Unlocks non-prod tier switching and real-gateway opt-in |
-| `capabilities` | `{ multiCurrencySettlement: boolean }` | **Derived, never stored** |
+| `capabilities` | `{ multiCurrencySettlement, contributorPools?, otherCurrencyExpenses? }` | **Derived, never stored** |
 
 **Pro is granted only when** `tier === 'pro'` **and** the status is `active` **or**
 `grace_period` (`hasActivePro()`). `billing_retry`, `expired` and `revoked` all drop the user

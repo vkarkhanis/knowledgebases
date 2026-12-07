@@ -20,10 +20,12 @@ is why the API, the web app and the mobile app can all depend on it.
 
 | File | Lines | Contents |
 |---|---|---|
-| `src/index.ts` | 577 | Core domain types, DTOs, enums, `ApiResponse`, `Balance`, `Settlement`, `isPoolSideLeg()`, `SUPPORTED_CURRENCIES`, `PaymentProvider`. Re-exports all three pool modules |
+| `src/index.ts` | ~700 | Core domain types, DTOs, enums, `ApiResponse`, `Balance`, `Settlement`, `isPoolSideLeg()`, `poolPaymentActions()`, `hasActivePro()`, `PaymentProvider`. Re-exports the pool modules, `currencies` and `expense-visibility` |
+| `src/currencies.ts` | — | **Every ISO 4217 currency** (TA-16): `CURRENCIES`, `CurrencyInfo`, `POPULAR_CURRENCIES` (the 7 quick picks), `isCurrencyCode()`, `currencyName()`, `currencyLabel()`, `currenciesPopularFirst()`, `searchCurrencies()` |
 | `src/pool.ts` | 512 | Pool types, `POOL_PRESETS`, `POOL_PRESET_LABELS`, `buildPoolConfig`, funding-model helpers, `entityKey`/`parseEntityKey`, `currencyExponent`/`toMinor`/`fromMinor` |
 | `src/pool-math.ts` | 531 | `allocateMinor`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `reconcileCycle`, `splitForMembershipChange` |
 | `src/pool-ui.ts` | 270 | Presentation helpers shared by both clients: formatting, refusal copy, receipt rule, meter geometry, the create-event funding choice |
+| `src/expense-visibility.ts` | — | Who may see which expense — the private-expense and "paid on behalf of" visibility rule, shared so the API and both clients agree |
 | `src/passwordRules.ts` | 8 | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 
 Tests (`src/__tests__/`): `index.test.ts` (615, with a snapshot), `pool.test.ts` (156),
@@ -57,7 +59,7 @@ the clients (rendering the balance meter), so both always agree."*
 | Expenses | `Expense`, `ExpenseSplit`, `SplitEntity`, `OnBehalfOfEntry`, `CreateExpenseDto`, `UpdateExpenseDto`, `ExpenseType`, `SplitType` |
 | Settlement | `Balance`, `Settlement`, `SettlementKind`, `isPoolSideLeg`, **`poolPaymentActions()`**, `SettlementAuditEntry`, `SettlementPlan`, `CreateSettlementDto`, `SettlementStatus` |
 | Invitations | `Invitation`, `CreateInvitationDto`, `InvitationStatus` |
-| Currency / FX | `SUPPORTED_CURRENCIES`, `SupportedCurrency`, `FxRate`, `FxRateMode`, `PaymentProvider` |
+| Currency / FX | `CURRENCIES`, `CurrencyInfo`, `POPULAR_CURRENCIES`, `PopularCurrency`, `isCurrencyCode`, `currencyName`, `currencyLabel`, `currenciesPopularFirst`, `searchCurrencies`, `FxRate`, `FxRateMode`, `PaymentProvider`. ⚠️ `SUPPORTED_CURRENCIES` / `SupportedCurrency` are **deprecated** aliases of the popular list — an event may use **any** ISO 4217 code |
 | Payments | `PaymentIntent`, `PaymentResult`, `UPIData`, `CardData`, `PaymentMethod`, `PaymentStatus` |
 | Notifications | `Notification`, `NotificationData`, `NotificationType` |
 | API | `ApiResponse`, `PaginatedResponse`, `TokenPair`, `ValidationError`, `LoginRequest`, `RegisterRequest` |

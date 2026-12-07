@@ -22,8 +22,10 @@ This knowledgebase is written to serve **three audiences at once**:
 | | |
 |---|---|
 | Repository | `/Users/vkarkhanis/workspace/Traxettle` (GitHub: `vkarkhanis/splitex-app`) |
-| Documented branch | `feature/money-pooling` |
-| Documented commit | `a65f586` — *feat: money pooling* (2026-10-11) |
+| Documented branch | `main` |
+| Documented commit | `b24b4434` (2026-11-26) |
+| Mobile app | **1.2.2** · Expo SDK ~58.0.26 · React Native 0.88.1 · Xcode 27 / iOS 27 SDK |
+| Published as | a docsify site from the `Knowledgebase` repo. Two sensitive documents live in a **private overlay** at `__restricted__/Traxettle/` and are not published |
 | Active monorepo | `traxettle-rush/` (Rush 5.167 + pnpm 9.15.9, Node ≥24.11.1 <25) |
 | In-repo docs | `traxettle-app/docs/` — this KB supersedes and reorganises them, and cites them where they remain the deepest source |
 | Packages | `@traxettle/api`, `@traxettle/web`, `@traxettle/mobile`, `@traxettle/shared`, `@traxettle/ui`, `@traxettle/doctor-tool`, `@traxettle/e2e` |
@@ -54,7 +56,7 @@ Traxettle/
 │   ├── 04-web-codemap.md           Next.js app: routes → files → responsibilities
 │   ├── 05-mobile-codemap.md        Expo app: screens → files → responsibilities
 │   ├── 06-shared-libraries.md      @traxettle/shared and @traxettle/ui
-│   ├── 07-auth-and-security.md     Token model, mock auth, access control, rules
+│   ├── 07-auth-and-security.md     Token model, mock auth, access control, rules   [PRIVATE]
 │   └── 08-realtime.md              Socket.IO rooms and every event name
 │
 ├── 03-operations/            RUN / BUILD / SHIP / TEST
@@ -70,7 +72,7 @@ Traxettle/
 ├── 04-engineering/           CONTRIBUTING
 │   ├── 00-conventions.md           Code style, patterns, idioms actually used here
 │   ├── 01-change-playbooks.md      "I need to add X" → the files to touch, in order
-│   └── 02-known-issues-and-debt.md Real defects, inconsistencies and traps found in the code
+│   └── 02-known-issues-and-debt.md Real defects, inconsistencies and traps          [PRIVATE]
 │
 └── .devin/skills/
     ├── traxettle-kb/              Skill: answer questions from this KB

@@ -159,6 +159,20 @@ Note the patterns worth copying:
 requireAuth → requireEventAccess → requireEditableEvent → assertCapability → zod parse → service
 ```
 
+### Pro gates live in one file
+
+New Pro checks go in **`apps/api/src/utils/pro-gates.ts`**, not inline in a route. The
+established shape returns `null` when allowed and the `403` `ApiResponse` otherwise, so the
+route stays two lines:
+
+```ts
+const refusal = await groupPoolRefusal(uid);
+if (refusal) return res.status(403).json(refusal);
+```
+
+Decide explicitly **whose** Pro is checked — Traxettle gates group pools on the pool's creator
+and other-currency expenses on the organiser, not on the caller.
+
 ### Typed errors
 
 ```ts

@@ -430,6 +430,50 @@ are refusals of an **action**, and are not overridable.
 
 ---
 
+## 12a. Phase 2 — handing cash around, and paying lenders back
+
+Phase 1 assumed the custodian held all the money. In practice they hand cash to the people
+doing the spending, and sometimes someone lends the pool money. Phase 2 records both.
+
+| Action | What it is | Effect on the balance |
+|---|---|---|
+| **Advance** | The custodian hands cash to a spender so they can spend it | **None.** The pool still has the money; it has just moved from the custodian to a spender |
+| **Return** | A holder hands unspent cash back to the custodian | None |
+| **Repayment** | The custodian pays a lender back **early**, before the cycle closes | Lowers what the pool still owes that lender |
+
+Each one is recorded, then **the receiver confirms it** — or says it never arrived. The
+recorder can cancel while waiting. Proof photos or PDFs are optional, and every step is in the
+audit trail. It is the same two-sided pattern as contributions and settlement payments, which
+is why it needed no new UI vocabulary.
+
+**"See who holds what."** The pool tab shows the remaining money split between *with the
+custodian* and *with spenders*. It is always derived from confirmed advances and returns, so
+it cannot drift.
+
+**One settle-up, not several.** At the end, advances, returns, early repayments, refunds and
+unpaid claims are **netted into one final set of payments**. Without this you would settle the
+pool, then settle the advances, then chase the repayments.
+
+## 12b. Phase 3 — who can spend, and who approves
+
+**Spenders.** A pool is either open to everyone in the event, or restricted to a **named
+list**. Sponsor Budgets are always a list. The **Spenders** tab shows every spender, what they
+have spent against any cap, and what they are currently holding.
+
+**Approvers.** You can now name people as **approvers** — they check spends and claims without
+being the custodian or an event admin. Useful when the person holding the money is not the
+person who should be signing things off.
+
+The self-approval rule still applies to everyone, approvers included: **nobody approves their
+own spend**, except the custodian, because it is their money.
+
+**Expenses in another currency.** Pay for dinner in dollars on a rupee trip: enter what you
+actually paid, and Traxettle converts it to the event's currency and shows **both** amounts.
+
+This is a **Pro** feature gated on the **organiser** — so if the person who created the event
+has Pro, *everyone in that event can use it*. Rates come from **ExchangeRate-API**, credited
+wherever they are shown.
+
 ## 13. Settle-up safety rails
 
 Two refusals exist specifically so an event cannot be settled with pool money unaccounted

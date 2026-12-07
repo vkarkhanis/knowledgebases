@@ -339,6 +339,60 @@ Reset to a clean state: Alice ₹10,000 confirmed, Bob ₹10,000 confirmed ⇒ b
 
 ---
 
+## G3 · Phase 2 — advances, returns, early repayments
+
+| # | Action | Expected |
+|---|---|---|
+| 1 | As the custodian, record an **advance** of ₹5,000 to Bob | ⚠️ **The pool balance does not change.** The "who holds what" figures move ₹5,000 from *with the custodian* to *with spenders* |
+| 2 | As Bob, **confirm** the advance | Status `confirmed`. Audit trail shows both steps |
+| 3 | As Bob, **reject** a different advance ("never arrived") | Status `rejected`; the holdings revert |
+| 4 | As the custodian, record an advance then **cancel** it while still `initiated` | Allowed; cancelling after confirmation is not |
+| 5 | Bob spends ₹3,000 of his advance as a pool expense | Pool balance drops ₹3,000; Bob's holding drops too |
+| 6 | Bob records a **return** of the remaining ₹2,000; custodian confirms | Holdings move back; balance unchanged |
+| 7 | Verify the invariant | ⚠️ `withCustodian + withSpenders == remaining` (the cycle balance) at every step |
+| 8 | Someone top-ups the pool as a **loan**; the custodian records a **repayment** before close | What the pool owes that lender drops. Status moves `to_repay → repay_sent → repaid` |
+| 9 | **Settle up** with outstanding advances, a return, an early repayment and an unpaid claim | ⚠️ **One** final set of payments covering all of it — not several rounds (`pool-netting.ts`) |
+| 10 | Attach a proof photo/PDF to an advance | Uploads and displays, as on contributions |
+
+## G4 · Phase 3 — spenders, approvers, other currency
+
+| # | Action | Expected |
+|---|---|---|
+| 1 | On a "Several of us" pool, set **spenders mode: listed** and name only Bob | ⚠️ Carol can no longer draw from the pool; Bob can |
+| 2 | Set it back to **everyone** | Any participant may draw |
+| 3 | Create a sponsor **Budget** | ⚠️ Always uses a spender list — there is no "everyone" option |
+| 4 | Open the **Spenders** tab | Every spender, what they spent against any cap, and what they are **holding** |
+| 5 | Name Carol as an **approver** (not custodian, not admin) | She can approve others' spends and claims |
+| 6 | As Carol, try to approve **her own** spend | ⚠️ Refused `403 POOL_SELF_APPROVAL` — approvers are bound by the rule too |
+| 7 | As the custodian, approve your own spend | Allowed — the custodian is the only exception |
+| 8 | **As a Pro organiser:** add an expense, switch the currency to USD on an INR event, enter 100 | ⚠️ A preview shows the converted INR amount before saving (`GET /api/events/:id/fx-preview`); the saved expense shows **both** amounts |
+| 9 | **As a free participant in that Pro organiser's event**, do the same | ⚠️ **Allowed** — the gate is on the organiser, so everyone in their events can use it |
+| 10 | **As a free organiser** of your own event, try it | ⚠️ Refused `403 FEATURE_REQUIRES_PRO` |
+| 11 | Check the FX attribution | ExchangeRate-API is credited wherever a rate is shown |
+
+## G5 · Pro gating and the free tier
+
+| # | Action | Expected |
+|---|---|---|
+| 1 | As a **free** user, Create event → **Pool money** | ⚠️ *Several of us* is **locked with a PRO badge**; *Just me* is available |
+| 2 | Force the API call anyway as a free user | `403` `FEATURE_REQUIRES_PRO` with `feature: "contributor_pools"` → *"Group pools are a Pro feature"* |
+| 3 | As **Pro**, create a "Several of us" kitty, invite two free users | ⚠️ **They join free and can do everything** — contribute, spend, claim, settle |
+| 4 | Open the Upgrade screen | Lists **Group pools** and **Expenses in Another Currency**; Analytics is marked *coming soon* |
+| 5 | On a **free** build where group pools were not released | ⚠️ Pro lists must **not** mention group pools (`proBadges(false)`) |
+| 6 | Buy Pro | ⚠️ Pro appears **as soon as the server confirms** — no manual refresh (`serverPro.ts`) |
+| 7 | **Restore Purchase** on a second account | ⚠️ Works — RevenueCat `TRANSFER` events are applied |
+
+## G6 · Sign in with Apple, and account deletion
+
+| # | Action | Expected |
+|---|---|---|
+| 1 | On iOS, **Sign in with Apple** | Signs in and upserts the user (`POST /api/auth/apple`) |
+| 2 | Sign out and back in with Apple | Same account, not a duplicate |
+| 3 | Open **Delete account** with money outstanding | ⚠️ **Warned about unsettled amounts first** (`GET /api/users/account/outstanding`) |
+| 4 | Confirm deletion | ⚠️ The account is **really gone** — signing in again creates a new one |
+| 5 | As another participant of a shared event, open that event | ⚠️ **Intact** — expenses and history survive the other person's deletion |
+| 6 | A settlement leg whose counterparty deleted their account | ⚠️ An **event admin can close it** (`POST /api/settlements/:id/close-deleted-user`) so the event can still reach `settled` |
+
 ## H · Cross-surface & real-time
 
 Run with web + iOS + Android all pointed at the same API (guide §5).
@@ -467,6 +521,10 @@ Details: [`06-testing-and-qa.md`](06-testing-and-qa.md).
 | B6 non-payer still owes | web | | |
 | C1–C4 sponsor budget | web | | |
 | C2a self-approval blocked | web | | |
+| G3 advances / returns / repayments | web | | |
+| G4 spenders, approvers, other currency | web | | |
+| G5 Pro gating + free tier | web + mobile | | |
+| G6 Apple sign-in + account deletion | iOS | | |
 | D1–D4 recurring fund | web | | |
 | E treasury | web | | |
 | F collection | web | | |

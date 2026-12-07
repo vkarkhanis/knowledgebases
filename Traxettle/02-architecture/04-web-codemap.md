@@ -85,6 +85,11 @@ not re-derive balances, headroom, captions or validation.
 | `components/WebAppShell.tsx` | Navigation shell: dashboard, invitations, profile, theme |
 | `components/GuidedTour.tsx` | Onboarding walkthrough |
 | `components/PasswordInput.tsx` | Password field with a visibility toggle |
+| `components/OtherCurrency.tsx` | **Expenses in another currency** — enter what you paid, see the converted amount via `GET /api/events/:id/fx-preview` |
+| `components/FxRatesAttribution.tsx` | ExchangeRate-API credit, shown wherever its rates appear |
+| `app/auth/email-link/page.tsx` + `EmailLinkLanding.tsx` | The email-link (passwordless) sign-in landing page |
+| `utils/email-link.ts` | Email-link helpers |
+| `utils/proFeatures.ts` | `proBadges(groupPools)` / `poolingHelpLine()` — the Pro list shown on `/pro` and Help. **Group pools appear only once released**, so Pro never advertises what users can't open |
 | `lib/StyledComponentsRegistry.tsx` | SSR style collection for styled-components |
 
 ## 4. Config, hooks, services, utils

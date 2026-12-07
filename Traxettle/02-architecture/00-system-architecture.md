@@ -108,7 +108,11 @@ Plus, outside `/api`:
 | `entitlement.service.ts` | Tier/status read, capability derivation, `assertCapability`, switch, RevenueCat apply |
 | `billing/revenuecat.service.ts` | Webhook payload → entitlement mapping |
 | `billing/billing-events.service.ts` | Idempotent webhook event store |
-| `payment.service.ts` | Gateway policy (mock vs real), Razorpay order/verify, provider availability |
+| `payment.service.ts` | Gateway policy (mock vs real), Razorpay order/verify, provider availability. **The mobile Razorpay SDK and its dormant checkout have been removed** |
+| `apple-auth.service.ts` | Verifies Apple's identity token for **Sign in with Apple** (`POST /api/auth/apple`) |
+| `account-deletion.service.ts` | Real account deletion that keeps shared events intact for the remaining participants, plus the outstanding-amount warning |
+| `expense-fx.service.ts` | **Expenses in another currency**: converts an amount entered in a currency other than the event's, and backs `GET /api/events/:id/fx-preview` |
+| `pool-netting.ts` | Nets pool advances, returns, early repayments and unpaid claims into the final settlement |
 
 ### Utilities & middleware
 
@@ -122,6 +126,8 @@ Plus, outside `/api`:
 | `utils/notification-helper.ts` | Email notification fan-out to event participants |
 | `utils/firestore-merge.ts` | Firestore's real write semantics, shared by the in-memory stand-ins (local mock mode and tests) — `set(data, {merge:true})` merges nested maps key by key (an **empty** map replaces the field), `update(data)` treats top-level keys as field paths and replaces each field outright. *"A stand-in that merges more loosely hides bugs that only appear against a real database."* |
 | `validation/pool.schemas.ts` | **zod** schemas for every pool write |
+| `utils/pro-gates.ts` | One place for the Pro checks — group pools, multi-currency, other-currency, the free event quota |
+| `utils/expense-order.ts` | Canonical expense ordering (expenses now carry a date) |
 | `config/firebase.ts` | Admin SDK init, emulator wiring, **in-memory Firestore fallback** |
 | `config/websocket.ts` | Socket.IO init, rooms, typed emitters |
 

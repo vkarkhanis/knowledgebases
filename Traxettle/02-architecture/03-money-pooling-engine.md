@@ -378,6 +378,64 @@ Two notes on intent:
 
 ---
 
+## 5a. Phase 2 — advances, returns, early repayments, netting
+
+Pool money can be **handed around inside the pool** without changing the balance. Only *who
+holds it* changes.
+
+```ts
+type PoolAdvanceKind   = 'advance' | 'return' | 'repayment';
+type PoolAdvanceStatus = 'initiated' | 'confirmed' | 'rejected' | 'cancelled';
+```
+
+| Kind | From → To | Effect |
+|---|---|---|
+| `advance` | custodian → spender | cash handed out so they can spend it. **Balance unchanged**; it moves from `withCustodian` to `withSpenders` |
+| `return` | holder → custodian | unspent cash handed back |
+| `repayment` | custodian → lender | paying a top-up back **early**; lowers the remaining amount owed |
+
+**Lifecycle** mirrors contributions and settlement legs: the recorder marks it `initiated`,
+the **receiver confirms** or rejects it (*"it never arrived"*), and the recorder may `cancel`
+while waiting. Optional `proofUrl`, and a full `auditTrail: PoolAuditEntry[]`.
+
+**Who holds the money** is derived, never stored:
+
+```
+withCustodianMinor + withSpendersMinor = remaining   (the cycle balance)
+```
+
+**Netting at settle-up** — `apps/api/src/services/pool-netting.ts` combines advances,
+returns, early repayments, refunds and unpaid claims into **one** final set of payments
+instead of several rounds. `earlyRepaymentImpact()` in `pool-math.ts` computes what an early
+repayment does to the figures, and `AdvanceLike` is the pure-maths input shape.
+
+Client-side status for a repayment (`pool-ui.ts`):
+`RepaymentStatus = 'to_repay' | 'repay_sent' | 'in_settlement' | 'repaid'`.
+
+API: `POST /api/pools/event/:eventId/advances`.
+
+## 5b. Phase 3 — spenders and approvers
+
+```ts
+type PoolSpendersMode = 'everyone' | 'listed';
+```
+
+| Config field | Meaning |
+|---|---|
+| `spendersMode` | `everyone` — any participant may draw. `listed` — only named spenders may |
+| `authorizedSpenders` / `authorizedSpenderGroups` | the list, with optional `spenderCapsMinor` |
+| `approverUserIds` | users who may **approve spends and claims** without being the custodian or an event admin |
+
+```ts
+usesSpenderList(config)  // funderMode === 'sponsor' || spendersMode === 'listed'
+isListedSpender(config, …)
+isPoolApprover(config, userId)  // approverUserIds includes userId
+```
+
+A sponsor Budget **always** uses a spender list. Approvers are bound by the same rule as
+everyone else: **nobody approves their own spend**, except the custodian
+(`canApproveDraw`, §6).
+
 ## 6. Funding-model & approval helpers
 
 ```ts

@@ -152,6 +152,24 @@ Never check `tier` directly at a call site — always go through a capability.
 
 ---
 
+## Playbook 6a — Add a Pro gate
+
+| # | File | Action |
+|---|---|---|
+| 1 | `libraries/shared/src/index.ts` | Add the flag to `UserCapabilities` (now `multiCurrencySettlement`, `contributorPools?`, `otherCurrencyExpenses?`) |
+| 2 | `apps/api/src/services/entitlement.service.ts` | Derive it in `computeCapabilities()` via `hasActivePro()`; add a code to `PRO_FEATURE_CODES` |
+| 3 | **`apps/api/src/utils/pro-gates.ts`** | Add the refusal helper here — **not** inline in the route. Follow `groupPoolRefusal(uid)`: return `null` when allowed, else the `403` `ApiResponse` with `code: 'FEATURE_REQUIRES_PRO'` and a `feature` code |
+| 4 | The route | Call the helper and return its body if non-null |
+| 5 | Clients | `apps/web/src/utils/proFeatures.ts` and `apps/mobile/src/utils/proFeatures.ts` — and **only list the feature once it is actually released**, as group pools do, so Pro never advertises what users can't open |
+| 6 | Tests | Free refused with the right `code`/`feature`; Pro allowed; a **lapsed** Pro (`tier: 'pro'`, status `expired`) refused |
+| 7 | This KB | `01-product/05-plans-entitlements-billing.md`, `02-capability-matrix.md`, `02-architecture/02-api-reference.md` |
+
+**Decide explicitly whose Pro is checked.** Traxettle gates group pools on the pool's
+**creator** and other-currency expenses on the **organiser**, so one subscriber unlocks the
+feature for their whole group. If you copy that pattern, also enforce membership on the caller
+and add a test — a gate checked against someone else is easy to call from a context you didn't
+intend.
+
 ## Playbook 7 — Add a real-time event
 
 | # | File |

@@ -1,5 +1,16 @@
 # Deployment
 
+> **Release checklists live in the repo** and are the operational source of truth for a given
+> release: `traxettle-app/docs/deployment/RELEASE_1.2.2_CHECKLIST.md` (current),
+> `RELEASE_1.1.0_CHECKLIST.md`, `RELEASE_MONEY_POOLING.md` (store text) and
+> `APP_REVIEW_RESPONSE.md`. They record what was **submitted**; to learn what is actually
+> **live**, probe the store:
+>
+> ```bash
+> curl -s "https://itunes.apple.com/lookup?id=6823113088&country=in" \
+>   | python3 -c "import json,sys;r=json.load(sys.stdin)['results'][0];print(r['version'],r['currentVersionReleaseDate'])"
+> ```
+
 | Component | Target |
 |---|---|
 | API | Google Cloud Run, `us-central1` — `traxettle-api-staging` / `traxettle-api-prod` |

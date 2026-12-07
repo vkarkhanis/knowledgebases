@@ -105,6 +105,17 @@ Symptom → cause → fix. Grouped by where you hit it.
 
 ---
 
+## Mobile — Expo 58 / Xcode 27 toolchain
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| iOS build fails right after switching branch | **Wrong Xcode.** Expo 58 needs Xcode 27 / the iOS 27 SDK; an Expo 54 branch needs Xcode 26 and **breaks** against the iOS 27 SDK | Check `xcode-select -p` / `DEVELOPER_DIR` first. See `docs/runbook/XCODE_27_AND_MACOS_27.md` |
+| Debug simulator build fails to link, e.g. `Undefined symbols … facebook::react::Sealable` | A Debug build on top of a Release/TestFlight build | `06_staging_mobile.sh` detects the `ios/.release-build` marker and regenerates the project; otherwise clear DerivedData and `npx expo prebuild --platform ios --clean` |
+| Not sure a build really used the iOS 27 SDK | — | The runbook has the verification step; `apps/mobile/scripts/ios-signing-info.sh` reports the identity and profile a build will use |
+| Android behaves oddly after the upgrade | The native project was regenerated for SDK 58 | Re-run `npx expo run:android`; clear `.expo` / Gradle caches |
+| Playwright fails on a fresh CI runner | Playwright 1.58 does not support Ubuntu 26.04 | CI pins **`ubuntu-24.04`** |
+| `version.sh` refuses to run | `version.mts` is TypeScript run directly by Node; needs ≥22.18 | Use the repo's Node 24 |
+
 ## Mobile — iOS
 
 | Symptom | Cause | Fix |

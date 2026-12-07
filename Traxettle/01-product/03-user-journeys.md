@@ -241,6 +241,32 @@ Released mobile builds default to **production**. To point the same bundle at st
 
 ---
 
+## 6a. Journey — Sign in with Apple (iOS)
+
+1. The user taps **Sign in with Apple** (`AppleSignInButton`).
+2. Apple returns an identity token; the app posts it to `POST /api/auth/apple`.
+3. The API verifies the token against Apple and upserts the user, returning the usual token
+   pair. From there the session behaves like any other provider.
+
+Setup, including the Apple keys and the App Review requirements:
+`traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md`.
+
+## 6b. Journey — deleting an account
+
+Reworked, because the old version left shared events broken and did not fully delete.
+
+1. The user opens **Delete account**.
+2. The app calls `GET /api/users/account/outstanding` and **warns about unsettled amounts**
+   first — money they still owe or are owed.
+3. On confirmation, `DELETE /api/users/account` **really deletes** the account.
+4. **Shared events survive for everyone else.** The other participants keep the event, its
+   expenses and its history.
+5. If a settlement leg's counterparty has deleted their account, an **event admin can close
+   that leg** (`POST /api/settlements/:id/close-deleted-user`) so the event can still reach
+   `settled` rather than being stuck forever.
+
+*Code: `apps/api/src/services/account-deletion.service.ts`.*
+
 ## 7. Access-control summary per action
 
 | Action | Who may do it |
