@@ -51,7 +51,7 @@ the pool ledger, it is an **integer minor-unit** field suffixed `Minor`.
 | 1 | `libraries/shared/src/index.ts` | Request/response types if they are shared |
 | 2 | `apps/api/src/validation/<domain>.schemas.ts` | A zod schema — `.strict()`, cap arrays and strings. **Mandatory for anything touching money** |
 | 3 | `apps/api/src/services/<domain>.service.ts` | The logic. Throw a typed error (`PoolError` etc.) with a `code` and structured `data` |
-| 4 | `apps/api/src/routes/<domain>.ts` | Register the route: `requireAuth` → `requireEventAccess` → `requireEditableEvent` → `parse(schema, …)` → service → emit → `{ success, data }`. Map errors in the existing `fail()` |
+| 4 | `apps/api/src/routes/<domain>.ts` | Register the route: `requireAuth` → `requireEventAccess` → `requireEditableEvent` → `parse(schema, …)` → service → emit → `{ success, data }`. Map errors in the existing `fail()`. A read that only needs the membership gate mounts `requireEventMember` (`middleware/event-member.ts`, TA-22) after `requireAuth`, which answers 404/403 itself |
 | 5 | `apps/api/src/config/websocket.ts` | Add the event name to `WsEventType` if you emit something new |
 | 6 | `apps/web/src/utils/<domain>-api.ts` | A client method |
 | 7 | `apps/mobile/src/services/<domain>.ts` | The mirroring client method |

@@ -181,6 +181,11 @@ Note the patterns worth copying:
 requireAuth → requireEventAccess → requireEditableEvent → assertCapability → zod parse → service
 ```
 
+For an `/:eventId` route that only needs the membership check, mount the
+`requireEventMember` middleware (`apps/api/src/middleware/event-member.ts`, TA-22) after
+`requireAuth`: it calls `requireEventAccess` and answers 404 (unknown event) / 403 (non-member)
+itself, so the handler doesn't map `EventAccessError`.
+
 ### Pro gates live in one file
 
 New Pro checks go in **`apps/api/src/utils/pro-gates.ts`**, not inline in a route. The
