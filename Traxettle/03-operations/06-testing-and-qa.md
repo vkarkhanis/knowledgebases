@@ -202,6 +202,13 @@ Runner behaviour (`maestro/scripts/run-maestro.sh`):
 | `MAESTRO_DEVICE` | `emulator-5556` (Android) | target device |
 | `RUN_ID` | `$(date +%s)` | artifact folder name |
 
+Also, on Android (TA-26), the runner turns **stylus handwriting off**
+(`adb shell settings put secure stylus_handwriting_enabled 0`) on `MAESTRO_DEVICE`, or on every
+attached Android device when none is named. It puts the old value back when the run ends. Ctrl-C
+or `kill` now ends the runner (exit 130/143) instead of cleaning up and carrying on. Metro is
+stopped through the runner's own process tree only: the old `pkill -f "expo start --port 8081"`
+could kill a later run's Metro.
+
 Firebase test data is cleaned **before and after** every run via
 `maestro/scripts/cleanup-firebase-maestro.js`. A seeded emulator snapshot lives in
 `maestro/.firebase-data/`.
@@ -233,10 +240,34 @@ Flows are confirmed passing **on Android as well as iOS**.
 > *Session lock and PIN*). The auth flow also checks that a wrong PIN is refused. With TA-25 the
 > **full suite passes 11/11 on iOS** (iPhone 17 Pro, iOS 26.5, 37 min).
 >
-> **Android, same day:** the runner's preflight stops before any flow ("the app's sign-in attempt
-> didn't reach the local API"). The password field is left empty and no `/api/auth/login` arrives.
-> It fails the same way on plain `stage` with the installed 1.2.2 Debug app on `emulator-5556`, so
-> it isn't caused by TA-25. Not yet investigated: rebuild the Android test app first.
+> **Android (TA-26, 2026-12-07/08): fixed, and the cause was the emulator, not the app.** The
+> preflight stopped ("the app's sign-in attempt didn't reach the local API"): the email was typed,
+> the password field was left empty, and no `/api/auth/login` arrived. The cause is **stylus
+> handwriting**. The emulator's touchscreens report `TOUCHSCREEN | STYLUS` (`adb shell dumpsys
+> input`), and on Android 14+ handwriting is on unless `secure stylus_handwriting_enabled` is 0
+> (here it was unset). So a touch on a text field can start handwriting: Gboard swaps the keyboard
+> for its floating handwriting toolbar (mic, backspace, ✓, emoji, menu down the left edge). The
+> first time, it shows a full-screen "Stylus" introduction, which swallowed the password and the
+> Sign In tap. Once the introduction was dismissed by hand the preflight passed, but flows still
+> failed: e.g. `pools/phase3-permissions`' invite sheet stayed open with the toolbar flickering
+> over it, and Send didn't register. Ruled out: networking (the emulator reaches `10.0.2.2:3001`,
+> `:9099` and `:8081`), Metro, and a stale build (the 1.2.2 Debug app passes once handwriting is
+> off, so no rebuild was needed). `run-maestro.sh` now turns handwriting off for the run (see the
+> runner notes above). Result: **11/11 flows on Android** (`emulator-5556`, AVD
+> `Maestro_Pixel_8_Pro`, Android 16 / API 36, 47 min), verified at
+> `fix/TA-26-android-maestro-preflight@208d72c` (PR #53). The same commit passes **11/11 on iOS**
+> (iPhone 17 Pro, iOS 26.5, 31 min; the simulator keychain was reset first, because `stage` doesn't
+> have TA-25 yet). During that iOS run, SpringBoard crashed in `XCTAutomationSupport`
+> (`-[XCTAutomationSession initWithAccessibilityFramework:dataSource:]`, `EXC_BAD_ACCESS`). That's
+> an Apple simulator/XCUITest bug Maestro's iOS driver triggers. It also happened during the TA-25
+> run, and the flows still pass. Dismiss the crash dialog. Testing by hand on the emulator with the
+> mouse also counts as stylus input, so expect the same toolbar there. To turn it off by hand:
+> `adb -s emulator-5556 shell settings put secure stylus_handwriting_enabled 0`.
+>
+> **Also on Android:** the Profile card's "(Production)" label is hard-coded. `ProfileScreen.tsx`
+> shows "(Staging)" when the staging toggle is on and "(Production)" otherwise, whatever the API
+> URL is. The Maestro test app uses the local API (`10.0.2.2:3001`) and the Firebase emulators
+> even though it says "(Production)".
 >
 > **Gotchas seen while rebuilding the iOS test app in a worktree:** `ios/` is generated, so run
 > `CI=1 npx expo prebuild --platform ios` first. `pod install` needs a UTF-8 locale
