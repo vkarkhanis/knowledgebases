@@ -112,8 +112,8 @@ Both `scripts/build-android.sh` and `scripts/build-ios.sh` follow the same five 
 | `debug` (both) | `local` | `http://localhost:3001` | `local` → `traxettle-test` | `rc_local` |
 | `debug:staging` (Android) | `staging` | `https://<staging-api-host>` | `staging` | `rc_staging` |
 | `staging` (Android) | `staging` | same staging URL | `staging` | `rc_staging` |
-| `production` (Android) | `production` | `EXPO_PUBLIC_API_URL` if set, else the prod URL | ⚠️ `staging` | ⚠️ `rc_production` (does not exist) |
-| `testflight` (iOS) | `production` | chosen at **runtime** (production by default) | ⚠️ `staging` | `rc_prod` |
+| `production` (Android) | `production` | `EXPO_PUBLIC_API_URL` if set, else the prod URL | `prod` (file compiled in, but see below) | `rc_production` |
+| `testflight` (iOS) | `production` | chosen at **runtime** (production by default) | `staging` (file compiled in, but see below) | `rc_production` (`prod` is normalised) |
 
 Override the production API URL explicitly:
 
@@ -122,22 +122,32 @@ EXPO_PUBLIC_API_URL=https://<prod-api-host> \
   bash scripts/build-android.sh production
 ```
 
-### ⚠️ Remaining production-profile gaps
+### What is baked into a release binary, and what is chosen at runtime
 
-See `../04-engineering/02-known-issues-and-debt.md`
-for the tracked list. Still open:
+**Design decision: one bundle for testing and production.** The build that goes to TestFlight
+is the same build promoted to the App Store; there is no separate production bundle. It
+starts against **production**, and testers switch it to **staging** by tapping "Traxettle"
+7 times on the sign-in screen. So nothing environment-specific that has to differ between
+staging and production may be baked in at build time. Here is what each piece actually does
+(verified in code at `stage@14fdcc3`, 2026-12-07):
 
-1. **Production uses the staging Firebase config.** Both scripts still set
-   `FIREBASE_ENV="staging"` for their production-grade profile, even though
-   `google-services.prod.json` and `GoogleService-Info.prod.plist` exist in the repo.
-2. **Production uses the staging Google OAuth client ids**, with an explicit
-   `warn "Using staging OAuth client IDs — replace with production IDs…"`. `app.json`
-   registers reversed-client-id URL schemes only for local and staging, so a production
-   client id needs a third entry.
-3. **`build-android.sh production` loads `rc_production.properties`**, but only
-   `rc_prod.properties` exists — `rc_require_nonempty` will abort the build.
-4. `eas.json` still carries `EXPO_PUBLIC_API_URL: "https://REPLACE_WITH_PRODUCTION_API_URL"`,
-   though `eas.json` is no longer on the build path for iOS.
+| Piece | Where it comes from | Used at runtime? |
+|---|---|---|
+| API URL | runtime (`RuntimeConfigManager`, production by default, staging after the 7-tap switch) | ✅ |
+| Firebase project for sign-in (JS SDK) | **runtime**: `/api/config` from whichever API is selected (`services/firebase.ts` → `initializeApp(config.firebaseConfig)`), re-initialised by `app-rebootstrap.ts` after a switch | ✅ follows the selected environment |
+| Compiled `GoogleService-Info.plist` / `google-services.json` | build time (`FIREBASE_ENV`) | **Effectively no.** The app has no native Firebase module (only the `firebase` JS SDK), and Google Sign-In gets its client ids explicitly (`App.tsx`), so the compiled file doesn't decide which project the app talks to. Which file gets compiled in (staging for iOS, prod for Android) therefore makes no functional difference today |
+| Google Sign-In client ids (`EXPO_PUBLIC_GOOGLE_*_CLIENT_ID`) | **build time** (`ENV` in `config/env.ts`), staging (`943648574702-…`) ids in both release profiles | ✅, and the **same ids in both environments**. The app sends the Google ID token to the API (`POST /api/auth/google`), which validates it itself, so a single set of client ids works against either API. Registering production client ids would need a reversed-client-id URL scheme in `app.json` and a way to choose ids at runtime |
+
+**Still open:**
+
+1. `build-android.sh` prints `Using staging OAuth client IDs — replace with production IDs…`.
+   Under the single-bundle design that's intended, not a bug, so the warning is misleading.
+   Either make "one set of Google client ids for all environments" an explicit decision and
+   drop the warning, or have runtime config supply the ids too.
+2. `eas.json` still carries `EXPO_PUBLIC_API_URL: "https://REPLACE_WITH_PRODUCTION_API_URL"`,
+   though `eas.json` is no longer on the build path for iOS. Fix it or delete it.
+
+See `../04-engineering/02-known-issues-and-debt.md` for the tracked list.
 
 Fixed since the previous KB revision: the iOS production profile no longer silently falls
 back to the staging API (that profile is gone), and the misleading

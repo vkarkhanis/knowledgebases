@@ -269,17 +269,19 @@ fastest possible confirmation that a pooling environment is wired correctly.
 
 ## 10. CI
 
-`.github/workflows/ci.yml`, on push to `main` and PRs to `main`/`stage`, Node 24:
+`.github/workflows/ci.yml` (repo root). It runs on **every pull request, whatever the target
+branch**, and on pushes to `main` and `stage`, using Node 24. Two jobs, both blocking
+(re-verified at `stage@14fdcc3`, 2026-12-07):
 
-```
-rush install
-rush build --to @traxettle/shared --to @traxettle/ui
-typecheck:  apps/api, apps/web, apps/mobile
-test:       libraries/shared, libraries/ui, apps/api, apps/web
-test:       apps/mobile   (continue-on-error)
-```
+| Job | Runs |
+|---|---|
+| **Type checks and unit tests** | `rush install`; build shared + ui; `tsc` for api, web and mobile; each package's own `npm test -- --ci` for shared, ui, api, web **and mobile** (mobile is blocking; no `continue-on-error`) |
+| **Browser tests (Playwright)** | on `ubuntu-24.04`: the full `e2e/` suite on Chromium. The API runs on `:3201` with the **in-memory store and mock sign-in**; the web app runs on `:3200`. On failure the report is uploaded as an artifact |
 
-**Not in CI:** Playwright, Maestro, mobile artefact builds, deploys.
+**Not in CI:** Maestro (needs a simulator, so run it locally with `rush test:regression:mobile`
+after `maestro/scripts/build-test-app.sh ios`), mobile artefact builds, deploys. Because CI
+uses the in-memory store, anything that only shows up against real Firestore or in a deployed
+service (startup config, `APP_ENV`, credentials) needs a staging check after deploy.
 
 ---
 
