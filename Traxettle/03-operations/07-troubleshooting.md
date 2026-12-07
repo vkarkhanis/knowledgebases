@@ -103,6 +103,7 @@ Symptom → cause → fix. Grouped by where you hit it.
 | Gradle release build fails on signing | Missing keystore or `gradle.properties.local` | See [`04-build-and-release.md`](04-build-and-release.md) §3 |
 | `rc_require_nonempty` aborts the build | A release profile requires a non-empty RevenueCat key | Populate `rc_<env>.properties` |
 | Play Console rejects the upload | `versionCode` not strictly incremented | Bump it in `android/app/build.gradle` |
+| A modal sheet (e.g. **Invite to Event**) **flickers** / jumps up and down while a field is focused, on the emulator or a stylus device | Gboard stylus handwriting is on: it shows a floating toolbar, and `keyboardDidShow` reports a **negative** height (`-24`). `KeyboardAvoidingView behavior="height"` inside a `Modal` then oscillates between two heights every frame. **An app bug, fixed by TA-28** | Use `components/KeyboardAvoidingSheet` (padding) for modal sheets. To check: `adb shell screenrecord`, then count encoded frames per second with `ffprobe` (an idle screen ≈ 2/s from the cursor blink, the loop = 60/s). To take handwriting out of the picture: `adb shell settings put secure stylus_handwriting_enabled 0` |
 
 ---
 

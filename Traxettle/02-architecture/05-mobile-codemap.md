@@ -89,6 +89,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | `components/OtherCurrency.tsx` | **Expenses in another currency** — enter what you paid, see the converted amount |
 | `components/FxRatesAttribution.tsx` | ExchangeRate-API credit, shown wherever its rates appear |
 | `components/PinScreenLayout.tsx` | Shared layout for the PIN set-up / unlock screens |
+| `components/KeyboardAvoidingSheet.tsx` | Lifts a modal's bottom sheet above the keyboard, with `behavior="padding"` on **both** platforms (TA-28). Used by the event's *Invite to Event* sheet. **Don't use `KeyboardAvoidingView behavior="height"` inside a `Modal` on Android.** A modal's first layout isn't its final one (923 then 997 dp on a Pixel 8 Pro). When the keyboard reports a negative height, which Gboard does while stylus handwriting is on (`height: -24`), RN's height sum feeds back on itself, and the sheet jumps between 899 and 997 dp every frame. The full-screen users of `"height"` (Login, Register, PIN, Create/Edit Expense, Create Event, Forgot Password) don't loop: Login and Register were checked with handwriting on, at 2 frames/s. *Verified at `fix/TA-28-invite-sheet-flicker@a8b776e`.* |
 | `examples/` | `DeveloperOptionsUsage.tsx`, `ProductionAPIErrorHandling.tsx` — reference patterns, not shipped UI |
 
 ## 4. Configuration

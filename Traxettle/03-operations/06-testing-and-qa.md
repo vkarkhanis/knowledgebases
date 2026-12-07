@@ -264,6 +264,23 @@ Flows are confirmed passing **on Android as well as iOS**.
 > mouse also counts as stylus input, so expect the same toolbar there. To turn it off by hand:
 > `adb -s emulator-5556 shell settings put secure stylus_handwriting_enabled 0`.
 >
+> **The flickering *Invite to Event* sheet was an app bug (TA-28, 2026-12-08).** The sheet jumping
+> up and down under the handwriting toolbar wasn't just the toolbar redrawing. While handwriting is
+> on, Gboard's `keyboardDidShow` reports `height: -24`. The sheet's
+> `KeyboardAvoidingView behavior="height"` (Android), inside a `Modal` whose first layout (923 dp) isn't
+> its final one (997 dp), then switched between 899 and 997 dp every ~16 ms. That was logged in the
+> app, and `screenrecord` encoded 60 frames/s for 40 s against ~2/s (cursor blink) with handwriting
+> off. So real stylus users with Gboard saw it too. Fixed with `components/KeyboardAvoidingSheet`
+> (`behavior="padding"`). After the fix, handwriting on or off, it stays at ~2 frames/s and the
+> sheet still sits above the keyboard. Login and Register (full-screen `"height"`) don't loop.
+> **How to measure a flicker:** `adb shell screenrecord`, then
+> `ffprobe -select_streams v -show_entries packet=pts_time` and count packets per second.
+> Suites at `fix/TA-28-invite-sheet-flicker`: Android 10/11 in the full run (handwriting off). The one
+> failure was `pools/other-currency`: the expense title was saved with every character doubled
+> ("VViissaa  ffeeee…"), Maestro's `inputText` on Android, in Create Expense. It passed when rerun
+> alone. **iOS: 11/11** (iPhone 17 Pro, 31 min, simulator keychain reset first). Verified at
+> `fix/TA-28-invite-sheet-flicker@a8b776e`.
+>
 > **Profile environment badge (fixed in TA-27):** it used to say "(Production)" whenever the
 > staging toggle was off, so the Maestro test app (local API `10.0.2.2:3001` + Firebase emulators)
 > claimed to be production. It now follows the API the app really uses (`utils/backendLabel.ts`):
