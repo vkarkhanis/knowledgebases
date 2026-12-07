@@ -65,6 +65,7 @@ SMTP credentials for deploys: `api-deployment/smtp_{staging,prod}.local.properti
 | `FIREBASE_STORAGE_BUCKET` | `traxettle-staging.firebasestorage.app` |
 | `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY_FILE` | **must be supplied** (placeholders otherwise) |
 | `JWT_SECRET`, `JWT_REFRESH_SECRET` | **must be supplied** |
+| `GOOGLE_ALLOWED_CLIENT_IDS` | from `google-client-ids.sh` (staging + production Google client ids; an explicit value in the environment or `.traxettle/api-*.env` wins). Goes into the API config secret. The script stops if it ends up empty. `deploy-prod.sh` uses the same file |
 | Optional | `FIREBASE_WEB_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_APP_ID`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_MEASUREMENT_ID`, `AUTH_EMAIL_LINK_CONTINUE_URL`, `AUTH_ANDROID_PACKAGE_NAME`, `AUTH_IOS_BUNDLE_ID`, `APP_URL`, `DOMAIN_NAME` |
 | SMTP | `SMTP_SERVICE=gmail` + `SMTP_USER` + `SMTP_PASS` (as a **secret**, not a plain env var) + `SMTP_FROM` |
 | RevenueCat | loaded from `rc_<env>.properties` via `load-rc-config.sh` |
@@ -155,6 +156,7 @@ bash scripts/web-deployment/deploy-web-prod.sh
 | ☐ | `ALLOW_MOCK_AUTH` **unset** | otherwise every account is impersonable |
 | ☐ | `INTERNAL_TIER_SWITCH_ENABLED` unset or `false` | the route refuses in prod anyway, but defence in depth |
 | ☐ | `JWT_SECRET` and `JWT_REFRESH_SECRET` set | the API throws without them rather than using a dev default |
+| ☐ | `GOOGLE_ALLOWED_CLIENT_IDS` set in the API config secret and includes the **staging** client ids (`943648574702-…`) | without it, native Google sign-in fails for every mobile user; without the staging ids, it fails for the released app, which bakes them in |
 | ☐ | Firebase credentials valid | otherwise the API refuses to start and the revision fails (TA-20; before that it silently fell back to an in-memory store) |
 | ☐ | `SETTLEMENT_GATEWAY_PILOT_ENABLED` off | keeps Razorpay/BillDesk hidden |
 | ☐ | `PAYMENT_ALLOW_REAL_IN_NON_PROD` irrelevant/false | |

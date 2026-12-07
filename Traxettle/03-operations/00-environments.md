@@ -165,6 +165,7 @@ for the per-environment secret file list.
 | `FIREBASE_AUTH_EMULATOR_HOST` / `FIRESTORE_EMULATOR_HOST` / `STORAGE_EMULATOR_HOST` | Emulator endpoints (`127.0.0.1:9099` / `:8080` / `:9199`) |
 | `JWT_SECRET`, `JWT_REFRESH_SECRET` | **Required** outside local/test — the API throws without them |
 | `ALLOW_MOCK_AUTH` | Force-enable `mock-` tokens. **Never in a deployed environment** |
+| `GOOGLE_ALLOWED_CLIENT_IDS` | Comma-separated Google OAuth client ids that native Google Sign-In ID tokens (`POST /api/auth/google`) may be issued to (the token's `aud`). **Required on deployed APIs: with it unset or empty, the API refuses native Google sign-in.** Local/test default to every Traxettle client id (`TRAXETTLE_GOOGLE_CLIENT_IDS` in `apps/api/src/services/google-auth.service.ts`). The deploy scripts set it from `scripts/api-deployment/google-client-ids.sh`, to the staging **and** production ids on both APIs, because the one release bundle bakes in the staging ids. Web sign-in uses Firebase ID tokens and doesn't depend on it ([TA-24](https://vkarkhanis.atlassian.net/browse/TA-24)) |
 | `APP_URL` | Base URL used in invitation emails |
 | `MOBILE_DEEP_LINK_SCHEME` / `MOBILE_APP_SCHEME` | default `com.traxettle.app` |
 | `AUTH_EMAIL_LINK_CONTINUE_URL` | Must be an authorised domain in Firebase Auth |
