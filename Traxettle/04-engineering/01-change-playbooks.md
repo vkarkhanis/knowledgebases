@@ -17,6 +17,9 @@ node common/scripts/install-run-rush.js build --to @traxettle/shared --to @traxe
 (cd libraries/shared && npm test) && (cd apps/api && npm test) && (cd apps/web && npm test)
 ```
 
+Lint the packages you touched (`cd apps/api && npm run lint`, same for `apps/web`); the
+baseline isn't clean, so check you added no new problems. See conventions §1, "Linting".
+
 ---
 
 ## Playbook 1 — Add a field to an existing entity

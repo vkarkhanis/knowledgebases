@@ -34,6 +34,28 @@ change will stand out.
   // ── Overdraft ─────────────────────────────────────────────────────────────
   ```
 
+### Linting (TA-23)
+
+Formatting in practice: 2-space indent, single quotes, **semicolons**, trailing commas in
+multi-line literals, final newline. There is no Prettier.
+
+| Package | ESLint | Config | Run |
+|---|---|---|---|
+| `apps/api` | 8.57 (eslintrc) | `apps/api/.eslintrc.json` (`root: true`) | `cd apps/api && npm run lint` |
+| `apps/web` | 9 (flat) | `apps/web/eslint.config.mjs` (next core-web-vitals + typescript) | `cd apps/web && npm run lint` |
+| `tools/doctor-tool` | 9 (flat) | `tools/doctor-tool/eslint.config.mjs` (next core-web-vitals) | `cd tools/doctor-tool && npm run lint` |
+
+`apps/mobile`, `libraries/shared` and `libraries/ui` have no lint script. **CI does not run
+lint**, and none of the three packages is clean yet. Counts at TA-23 (PR vkarkhanis/splitex-app#49, commit 17373e4): api 719 errors /
+1,214 warnings (mostly `explicit-function-return-type`, `no-non-null-assertion`,
+`no-var-requires`), web 204 / 35 (mostly `no-explicit-any`), doctor-tool 4 / 10. Don't add
+new violations in files you touch; don't mass-fix in an unrelated change.
+
+Before TA-23 the API config lived at `traxettle-rush/.eslintrc.json` and never loaded
+(bad `extends`, uninstalled plugins, a non-existent rule, and `semi`/`eol-last`/`comma-dangle`
+set to the opposite of the code). It moved next to the API because pnpm only installs the
+`@typescript-eslint` plugin there and ESLint 8 resolves plugins from the config's folder.
+
 ---
 
 ## 2. Naming
@@ -341,5 +363,5 @@ TA-4: handled auth expiry properly
 **Sources:** `apps/api/src/routes/pools.ts` · `apps/api/src/services/pool.service.ts` ·
 `libraries/shared/src/{pool,pool-math,pool-ui}.ts` ·
 `apps/api/src/validation/pool.schemas.ts` · `apps/web/src/components/pool/*` ·
-`apps/mobile/src/{api.ts,services/pool.ts}` · `.eslintrc.json` · `.gitignore` ·
+`apps/mobile/src/{api.ts,services/pool.ts}` · `apps/api/.eslintrc.json` · `apps/web/eslint.config.mjs` · `tools/doctor-tool/eslint.config.mjs` · `.gitignore` ·
 `git log` · `traxettle-app/docs/utility/MONEY_POOLING_DESIGN.md`
