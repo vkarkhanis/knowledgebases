@@ -25,7 +25,8 @@ Symptom → cause → fix. Grouped by where you hit it.
 | `401 AUTH_MISSING` | No / malformed `Authorization: Bearer <token>` header | Send the header |
 | `401 AUTH_INVALID` on a `mock-` token | `APP_ENV` is not `local` and `NODE_ENV` is not `test`/`development` | Start the API with `APP_ENV=local`. **Never** set `ALLOW_MOCK_AUTH=true` on a deployed service |
 | `401 AUTH_SESSION_REVOKED` | The session was revoked (`/api/auth/revoke-sessions`) or deleted | Sign in again |
-| API starts but every write vanishes on restart | ⚠️ No Firebase credentials ⇒ **silent** in-memory Firestore fallback | Check `GET /api/config` → `firebaseConfig.projectId`; set `FIREBASE_PRIVATE_KEY_FILE` (or `FIREBASE_CLIENT_EMAIL` + `FIREBASE_PRIVATE_KEY`) |
+| API starts but every write vanishes on restart | Local/test only: no Firebase credentials ⇒ in-memory Firestore (logged as `falling back to in-memory mock services`) | Expected for Mode 0. For persistence set `FIREBASE_PRIVATE_KEY_FILE` (or `FIREBASE_CLIENT_EMAIL` + `FIREBASE_PRIVATE_KEY`), or use the emulator |
+| API exits at startup with `Firebase is unavailable (…) and the in-memory fallback is disabled` | Not local/test (`APP_ENV`/`NODE_ENV` unset, staging or production) and credentials missing, broken, or the emulator failed | Locally: start with `APP_ENV=local` (the `scripts/local-dev` scripts do). Deployed: fix the service account in `API_CONFIG_SECRET` |
 | `JWT_SECRET is not configured` | Required outside local/test/development — it refuses to use a dev default | Set `JWT_SECRET` and `JWT_REFRESH_SECRET` |
 | Invitation emails never arrive | No `SMTP_HOST` ⇒ email service runs in **mock mode** and logs to the console | Configure SMTP; check `emailSent` / `emailError` on the invitation document |
 | Email-link completion fails | `FIREBASE_WEB_API_KEY` missing — Identity Toolkit REST needs it | Set it from `fb-web-configs/<project>.env` |
@@ -149,7 +150,7 @@ Symptom → cause → fix. Grouped by where you hit it.
 |---|---|---|
 | Deployed API returns 404 for `/api/pools/...` | That branch isn't deployed | [`05-deployment.md`](05-deployment.md) §2 |
 | Deployed API accepts `mock-` tokens | ⚠️ `ALLOW_MOCK_AUTH=true` or `APP_ENV` not set to staging/production | **Fix immediately** — every account is impersonable |
-| Deployed API loses data | ⚠️ Broken credentials ⇒ silent in-memory fallback | Verify `GET /api/config` → `projectId` and do a real write |
+| Deployed revision fails to start after a credential change | Broken credentials ⇒ the API refuses the in-memory fallback (TA-20) | Read the revision logs for `Firebase is unavailable`, fix the service account, redeploy |
 | Tier never upgrades in production | Webhook secret missing, URL not registered, or `REVENUECAT_PRO_ENTITLEMENT_ID` mismatched | Check `GET /api/billing/revenuecat/webhook-debug` and the RevenueCat dashboard |
 | Emails silently not sent | No `SMTP_HOST` ⇒ mock mode | Configure SMTP on the service |
 | CORS problems | `cors()` is wide open (`origin: '*'`) — unlikely to be the cause | Look elsewhere; and note this as a hardening item |

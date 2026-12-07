@@ -221,14 +221,17 @@ decides between three backends:
 |---|---|---|
 | **Real** | service-account credentials present | Admin SDK against the real project |
 | **Emulator** | `FIREBASE_USE_EMULATOR=true` + `FIREBASE_AUTH_EMULATOR_HOST` / `FIRESTORE_EMULATOR_HOST` / `STORAGE_EMULATOR_HOST` | Admin SDK against the local Emulator Suite (project `traxettle-local`) |
-| **In-memory** | no credentials at all | A hand-rolled in-memory Firestore (`__tests__/helpers/memoryFirestore.ts` mirrors it for tests), both sharing `utils/firestore-merge.ts` so merge semantics match the real SDK. **Data is lost on restart.** |
+| **In-memory** | local/test only (`APP_ENV=local` or `NODE_ENV=test\|development`): no credentials, credentials or emulator fail to initialise, or `FIREBASE_USE_MOCK=true` | A hand-rolled in-memory Firestore (`__tests__/helpers/memoryFirestore.ts` mirrors it for tests), both sharing `utils/firestore-merge.ts` so merge semantics match the real SDK. **Data is lost on restart.** |
 
 Credentials can be supplied either as `FIREBASE_PROJECT_ID` + `FIREBASE_CLIENT_EMAIL` +
 `FIREBASE_PRIVATE_KEY`, or as a path in `FIREBASE_PRIVATE_KEY_FILE` pointing at a
 service-account JSON (what the local-dev scripts use, from `fb-service-accounts/`).
 
-> ⚠️ The in-memory fallback is **silent**, including in production. See
-> `../04-engineering/02-known-issues-and-debt.md`.
+> Outside local/test (staging, production, or no environment set) there is **no** fallback:
+> a missing or broken service account, or a failing emulator, makes `config/firebase.ts`
+> throw at startup, so the process exits non-zero and Cloud Run fails the revision (TA-20).
+> `FIREBASE_USE_MOCK` is ignored there. The local/test rule lives in `config/environment.ts`
+> (`isLocalOrTestEnvironment()`), shared with mock auth and the JWT dev-secret defaults.
 
 ## 7. Real-time
 

@@ -378,10 +378,10 @@ Node ≥24.11.1 <25.
 `APP_ENV=local`, `NODE_ENV=test|development`, or `ALLOW_MOCK_AUTH=true`. Refused everywhere
 else, including when the environment is unset.
 
-**In-memory Firestore** — without Firebase credentials the API silently falls back to an
-in-memory store. Extremely convenient locally; see
-`../04-engineering/02-known-issues-and-debt.md`
-for why it is a hazard in production.
+**In-memory Firestore** — in a local/test environment (`APP_ENV=local`, `NODE_ENV=test|development`)
+the API falls back to an in-memory store when Firebase credentials are missing or fail to
+initialise. Extremely convenient locally; data is lost on restart. Anywhere else (staging,
+production, or no environment set) the API **refuses to start** instead (TA-20).
 
 **Runtime config** (`GET /api/config`) — how a client discovers its API URL, Firebase client
 config and RevenueCat keys at run time instead of at build time. This is what makes the

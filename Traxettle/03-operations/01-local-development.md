@@ -79,8 +79,11 @@ by all four run scripts.
 
 ### Mode 0 — in-memory API, no Firebase at all *(fastest; best for UI work)*
 
-With no Firebase credentials the API falls back to an in-memory Firestore and, with
-`APP_ENV=local`, accepts `Bearer mock-<id>` tokens. **Data is lost when the API restarts.**
+With no Firebase credentials and `APP_ENV=local`, the API falls back to an in-memory Firestore
+and accepts `Bearer mock-<id>` tokens. **Data is lost when the API restarts.** `APP_ENV=local`
+(or `NODE_ENV=test|development`) is required: without it the API refuses to start rather than
+silently using memory (TA-20). `FIREBASE_USE_MOCK=true` forces this mode even when `.env.local`
+holds real credentials.
 
 ```bash
 # Terminal 1 — API on :3001

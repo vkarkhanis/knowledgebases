@@ -155,7 +155,7 @@ bash scripts/web-deployment/deploy-web-prod.sh
 | ☐ | `ALLOW_MOCK_AUTH` **unset** | otherwise every account is impersonable |
 | ☐ | `INTERNAL_TIER_SWITCH_ENABLED` unset or `false` | the route refuses in prod anyway, but defence in depth |
 | ☐ | `JWT_SECRET` and `JWT_REFRESH_SECRET` set | the API throws without them rather than using a dev default |
-| ☐ | Firebase credentials valid | ⚠️ otherwise the API **silently** falls back to an in-memory store and loses every write |
+| ☐ | Firebase credentials valid | otherwise the API refuses to start and the revision fails (TA-20; before that it silently fell back to an in-memory store) |
 | ☐ | `SETTLEMENT_GATEWAY_PILOT_ENABLED` off | keeps Razorpay/BillDesk hidden |
 | ☐ | `PAYMENT_ALLOW_REAL_IN_NON_PROD` irrelevant/false | |
 | ☐ | `RAZORPAY_LIVE_APPROVED` / `BILLDESK_LIVE_APPROVED` false | |
@@ -164,8 +164,10 @@ bash scripts/web-deployment/deploy-web-prod.sh
 | ☐ | SMTP configured | ⚠️ no `SMTP_HOST` ⇒ mock mode, invitation emails silently go to the console |
 | ☐ | `APP_URL` / `AUTH_EMAIL_LINK_CONTINUE_URL` point at production and are authorised domains in Firebase Auth | |
 
-The silent-Firebase-fallback hazard is the one to be most careful about — verify with a real
-write after any credential change:
+A broken Firebase credential now fails the deploy loudly: the revision logs
+`❌ Firebase is unavailable (…) and the in-memory fallback is disabled outside local and test
+environments` and never becomes ready, so traffic stays on the previous revision. Still verify
+the project id and a real write after any credential change:
 
 ```bash
 curl -s $BASE/api/config | python3 -c "import json,sys; print(json.load(sys.stdin)['data']['firebaseConfig']['projectId'])"
