@@ -65,7 +65,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | **Pool** | `screens/PoolScreen.tsx` | **580 lines.** Test ids: `pool-summary`, `pool-title`, `pool-arrears`, `pool-add-money`, `pool-set-amounts`, `pool-close-cycle`, `pool-settle-up` (labelled *"Finish & report"* for sponsors), `pool-pending-approvals`, `pool-payments`, `pool-contributions`, `pool-spender-permissions`, `pool-spenders`, `pool-ledger`, `pool-cycles`, `pool-add-expense` (FAB) |
 | CreateEvent | `screens/CreateEventScreen.tsx` | Event form incl. the funding choice and Pro-gated FX fields |
 | CreateExpense / EditExpense | `screens/{CreateExpense,EditExpense}Screen.tsx` | Entity selection, split calculation, on-behalf-of, **Paid with**, *Take photo / Choose photo* receipts |
-| Profile | `screens/ProfileScreen.tsx` | Profile, payment methods, theme, local security, environment badge, the hidden 7-tap trigger |
+| Profile | `screens/ProfileScreen.tsx` | Profile, payment methods, theme, local security, environment badge (see `utils/backendLabel.ts`), the hidden 7-tap trigger |
 | Invitations | `screens/InvitationsScreen.tsx` | Accept / decline |
 | ClosedEvents | `screens/ClosedEventsScreen.tsx` | History + export/share |
 | UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs |
@@ -128,6 +128,7 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 | `services/appleSignIn.ts` | Sign in with Apple flow → `POST /api/auth/apple` |
 | `services/serverPro.ts` | Reads Pro from the server, so the UI shows Pro as soon as the purchase is confirmed |
 | `hooks/useContributorPoolsAvailable.ts` | Whether "Several of us" pools are offered in this build (now released in production) |
+| `utils/backendLabel.ts` | The Profile card's environment badge (`testID=profile-env-label`), from the API base URL the app really resolves (`getResolvedApiBaseUrl()`), compared by host: production API → no badge; staging API → "(Staging)"; anything else in a local-like build (`isLocalLikeEnv()`) → "(Local)", or "(Local · emulators)" with the Firebase-emulator dev option on; anything else in a release build → no badge. Replaced the old badge that said "(Production)" whenever the staging toggle was off (TA-27). Tested by `src/__tests__/backendLabel.test.ts`. Verified at `fix/TA-27-profile-env-label` (from `stage@14fdcc3`), 2026-12-08 |
 | `utils/proFeatures.ts` | The Pro feature list as shown on the upgrade screen, Profile row, post-purchase message and Help |
 | `context/AuthContext.tsx` | Session, token persistence, entitlement hydration, lock state |
 | `context/PurchaseContext.tsx` | Purchase state and entitlement refresh |

@@ -264,10 +264,13 @@ Flows are confirmed passing **on Android as well as iOS**.
 > mouse also counts as stylus input, so expect the same toolbar there. To turn it off by hand:
 > `adb -s emulator-5556 shell settings put secure stylus_handwriting_enabled 0`.
 >
-> **Also on Android:** the Profile card's "(Production)" label is hard-coded. `ProfileScreen.tsx`
-> shows "(Staging)" when the staging toggle is on and "(Production)" otherwise, whatever the API
-> URL is. The Maestro test app uses the local API (`10.0.2.2:3001`) and the Firebase emulators
-> even though it says "(Production)".
+> **Profile environment badge (fixed in TA-27):** it used to say "(Production)" whenever the
+> staging toggle was off, so the Maestro test app (local API `10.0.2.2:3001` + Firebase emulators)
+> claimed to be production. It now follows the API the app really uses (`utils/backendLabel.ts`):
+> "(Local)" / "(Local · emulators)", "(Staging)", and nothing in production.
+> `flows/auth/auth-and-profile.yaml` asserts `profile-env-label` reads `(Local…)` and that
+> "(Production)" is not shown.
+> Verified at `fix/TA-27-profile-env-label@10edb29`: the flow passes on Android (`emulator-5556`).
 >
 > **Gotchas seen while rebuilding the iOS test app in a worktree:** `ios/` is generated, so run
 > `CI=1 npx expo prebuild --platform ios` first. `pod install` needs a UTF-8 locale
