@@ -38,7 +38,7 @@ node common/scripts/install-run-rush.js build --to @traxettle/shared --to @traxe
 (cd libraries/ui && npm test)
 (cd apps/api && npm test)
 (cd apps/web && npm test)
-(cd apps/mobile && npm test)       # 2 known pre-existing failures
+(cd apps/mobile && npm test)       # 30 suites / 221 tests pass (2026-12-07, TA-25)
 
 # coverage
 (cd apps/api && npm run test:coverage)
@@ -221,12 +221,28 @@ and `maestro/screenshots/app-store.yaml` — **App Store screenshots are generat
 
 Flows are confirmed passing **on Android as well as iOS**.
 
-> **Run on 2026-12-07 (iOS, iPhone 17 Pro, `stage@14fdcc3` plus PRs #47–#50): 10 of 11 flows
-> pass.** `flows/auth/auth-and-profile.yaml` fails **on plain `stage` too**, so it is
-> pre-existing and not caused by those PRs. After *Lock session*, the unlock screen rejects the
-> flow's PIN `1234` with "Incorrect PIN. Try again.", so `unlock-pin-input` never goes away.
-> The installed Debug app was a 1.2.2 native build with the JS served from Metro. Not yet
-> investigated.
+> **Run on 2026-12-07 (iOS, iPhone 17 Pro).** `stage@14fdcc3` plus PRs #47–#50 passed 10 of 11
+> flows. `flows/auth/auth-and-profile.yaml` failed on plain `stage` too, because after *Lock session*
+> the unlock screen rejected PIN `1234`. **Fixed by TA-25 (PR #52), which was an app bug, not a
+> test bug.** The PIN was one plain-text, device-wide keychain item that sign-out never cleared, and
+> the iOS keychain survives `clearState` and reinstall. So the freshly registered test user skipped
+> PIN set-up and was checked against a PIN left on the simulator that wasn't `1234`. A fresh 1.2.3
+> Debug native build failed the same way on plain stage, which ruled out a stale build. The PIN is
+> now hashed and tied to its account (see
+> [`../02-architecture/05-mobile-codemap.md`](../02-architecture/05-mobile-codemap.md) §5,
+> *Session lock and PIN*). The auth flow also checks that a wrong PIN is refused. With TA-25 the
+> **full suite passes 11/11 on iOS** (iPhone 17 Pro, iOS 26.5, 37 min).
+>
+> **Android, same day:** the runner's preflight stops before any flow ("the app's sign-in attempt
+> didn't reach the local API"). The password field is left empty and no `/api/auth/login` arrives.
+> It fails the same way on plain `stage` with the installed 1.2.2 Debug app on `emulator-5556`, so
+> it isn't caused by TA-25. Not yet investigated: rebuild the Android test app first.
+>
+> **Gotchas seen while rebuilding the iOS test app in a worktree:** `ios/` is generated, so run
+> `CI=1 npx expo prebuild --platform ios` first. `pod install` needs a UTF-8 locale
+> (`LANG=en_US.UTF-8`), or CocoaPods crashes with `Encoding::CompatibilityError`. After the build,
+> `expo run:ios` leaves an *"Open in Traxettle app?"* system dialog on the simulator that hides
+> the app from Maestro's preflight, so dismiss it before running the flows.
 
 ### Also new
 

@@ -139,6 +139,38 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 | `utils.ts`, `utils/errorMessages.ts`, `utils/openFile.ts`, `utils/passwordRules.ts` | Helpers |
 | `theme.ts`, `types.ts` | Theme tokens and local types |
 
+### Session lock and PIN (`services/local-session.ts`, `context/AuthContext.tsx`)
+
+Verified at `fix/TA-25-pin-unlock` (from `stage@14fdcc3`), 2026-12-07.
+
+- **Gate.** `App.tsx` shows `SetupPin` while `user && pinSetupRequired`, and `Unlock` while
+  `user && sessionLocked`. The session locks after **5 minutes in the background**
+  (`AppState` listener) or from Profile → developer options → **Lock Session Now**
+  (`profile-lock-session-button`). `sessionLocked` is in-memory React state only.
+- **Storage (since TA-25).** One SecureStore record, `traxettle.pin.v2` = JSON
+  `{ owner: userId, salt, hash }`, where `hash = SHA-256(salt + ":" + pin)` (expo-crypto)
+  and `salt` is a fresh `randomUUID()` on every save. It's stored with
+  `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`. The PIN itself is never stored or logged. The biometrics choice is
+  `traxettle.biometrics.enabled` (`'true'`/`'false'`).
+- **The PIN belongs to one account.** `prepareLocalUnlockFor(userId)` runs on every user
+  change (`syncLocalUnlockState`). It returns whether that account has a PIN and **clears** any
+  record owned by someone else, an unreadable record, or an unclaimed legacy PIN, together with
+  the biometrics choice, so the account is sent to `SetupPin`. `verifyPin(userId, pin)` only
+  matches the owner's record. **Sign-out** (`logout`, including the 401 handler) calls
+  `clearLocalUnlockSecrets()`.
+- **Legacy PIN (≤ 1.2.3).** Earlier releases stored the plain PIN under `traxettle.pin`, with no
+  owner, and never cleared it on sign-out. At launch, `loadUser({ restoredSession: true })`
+  hashes it into a record for the **restored** session's user (`claimLegacyPin`), so an update
+  keeps that user's PIN. Any later sign-in discards it.
+- **Why the owner matters (TA-25).** The iOS keychain outlives sign-out, app reinstall and
+  Maestro's `clearState`. Before TA-25 a new account on the device skipped PIN set-up and was
+  asked, once locked, for the previous account's PIN. That's what broke
+  `flows/auth/auth-and-profile.yaml` on 2026-12-07.
+- **Known gaps (not changed by TA-25):** relaunching the app clears `sessionLocked`. The
+  Unlock screen has no "forgot PIN / sign out" escape. A salted SHA-256 of a 4-digit PIN can be
+  brute-forced offline by anyone who can read the keychain item. It protects against
+  plain-text exposure, not against that.
+
 ### The HTTP client (`src/api.ts`)
 
 - Tokens in AsyncStorage: `@traxettle_token`, `@traxettle_refresh_token`.
@@ -180,13 +212,13 @@ a mismatch is the cause of Google Sign-In **Error 10 / DEVELOPER_ERROR**.
 
 ## 7. Tests
 
-`src/__tests__/` — `context/` (AuthContext entitlement hydration and switching),
-`hooks/`, `services/pool.test.ts` (127 lines), plus snapshots.
+`src/__tests__/` — `context/` (AuthContext entitlement hydration and switching, and the
+TA-25 PIN ownership cases), `services/local-session.test.ts` (PIN hash, owner, legacy
+migration, sign-out clear), `screens/PinScreens.test.tsx`, `hooks/`, plus snapshots.
 
-> Two **pre-existing, known** failures, unrelated to pooling, are why CI runs mobile tests
-> as non-blocking: `firebase.test.ts` expects a stale emulator project id, and
-> `App.test.tsx` cannot be parsed by Jest. See
-> `../04-engineering/02-known-issues-and-debt.md`.
+> At `fix/TA-25-pin-unlock` (2026-12-07), `npm test -- --ci` passes **30 suites / 221 tests**
+> and CI's *Test mobile* step is blocking. The two failures this page used to list
+> (`firebase.test.ts`, `App.test.tsx`) no longer occur.
 
 ---
 
