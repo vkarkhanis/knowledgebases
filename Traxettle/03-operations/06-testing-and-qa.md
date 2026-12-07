@@ -221,6 +221,13 @@ and `maestro/screenshots/app-store.yaml` — **App Store screenshots are generat
 
 Flows are confirmed passing **on Android as well as iOS**.
 
+> **Run on 2026-12-07 (iOS, iPhone 17 Pro, `stage@14fdcc3` plus PRs #47–#50): 10 of 11 flows
+> pass.** `flows/auth/auth-and-profile.yaml` fails **on plain `stage` too**, so it is
+> pre-existing and not caused by those PRs. After *Lock session*, the unlock screen rejects the
+> flow's PIN `1234` with "Incorrect PIN. Try again.", so `unlock-pin-input` never goes away.
+> The installed Debug app was a 1.2.2 native build with the JS served from Metro. Not yet
+> investigated.
+
 ### Also new
 
 - **Regression suite + runner**, with CI on every PR — `docs/runbook/REGRESSION_SUITE.md`
