@@ -166,6 +166,11 @@ Verified at `fix/TA-36-keep-pin-on-signout@843e450` (PR #58 into `release/1.2.4`
 - **Forgot PIN (TA-36).** The Unlock screen's **Forgot PIN?** (`unlock-forgot-pin-button`) asks to
   confirm, then `forgotPin()` calls `clearLocalUnlockSecrets()` and `logout()`. The next sign-in goes
   to `SetupPin`. It's the only way to reset a forgotten PIN.
+- **Change PIN (TA-37, PR #59 into `stage`, `feat/TA-37-change-pin@d7a88da`).** Profile → Security → **Change PIN**
+  (`profile-change-pin-button`) opens `ChangePinScreen` (route `ChangePin`): current PIN, new PIN,
+  confirm. `changePin(current, next)` throws *Current PIN is incorrect.* unless `verifyPin` matches,
+  then saves the new PIN with a fresh salt and keeps the **stored** biometrics choice. Maestro:
+  `flows/auth/change-pin.yaml`.
 - **Legacy PIN (≤ 1.2.3).** Earlier releases stored the plain PIN under `traxettle.pin`, with no
   owner, and never cleared it on sign-out. At launch, `loadUser({ restoredSession: true })`
   hashes it into a record for the **restored** session's user (`claimLegacyPin`), so an update
