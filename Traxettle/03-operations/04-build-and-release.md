@@ -215,6 +215,12 @@ Files it writes (and that you must commit): `apps/mobile/app.json`, `package.jso
 `TRAXETTLE_MOBILE_DIR` points it at another `apps/mobile` directory (used by its tests,
 `src/__tests__/version-script.test.ts`).
 
+**An upload counts as shipped.** Once a version has gone to TestFlight or Play internal testing,
+any later change to the app, however small, ships as a **new** version (the patch number goes
+up), even if that version was never released to users. 1.2.4 → 1.2.5 (TA-36) is the example.
+The same holds for the release checklist: a change after the upload means renumbering the
+checklist, tags, store texts and Jira fix version, not reusing the uploaded number.
+
 ---
 
 ## 3. Android signing
@@ -369,9 +375,27 @@ CI does **not** build mobile artefacts, run Playwright, or run Maestro.
 | ☐ | `bash scripts/doctor.sh production --non-interactive` clean |
 | ☐ | No `.env` or `buildEnv.ts` accidentally committed (`git status` after a build) |
 | ☐ | `app.json`, `package.json`, `android/app/build.gradle` and `release-versions.json` committed after a store build |
+| ☐ | Everything in §9a "Unreleased on stage" is covered by this release's diff, hand tests and store text; then clear those rows |
 | ☐ | Decide deliberately whether `CONTRIBUTOR_POOLS_IN_PRODUCTION` should still be `false` for this release |
 
 Also see `traxettle-app/docs/deployment/FIRST_RELEASE_CHECKLIST.md`.
+
+---
+
+## 9a. Unreleased on stage
+
+App changes merged into `stage` that no store release contains yet. The release tags are the
+source of truth (`git log --oneline ios-v<last>..origin/stage`); this list is the reminder, so
+whoever writes the next release checklist doesn't miss a feature that was merged between releases.
+
+- **Add a row** when a PR with a user-visible app change merges into `stage` (not into a release branch).
+- **Clear the rows** that a release covers, once it is tagged.
+- Give each issue the Jira **fix version** of the release it is planned for (project TA; "1.2.6" was its first version, created 2026-12-09).
+
+| Jira | PR | Change | Merged | Planned for |
+|---|---|---|---|---|
+| TA-37 | #59 | Change PIN in Profile → Security | not yet (PR open into `stage`) | 1.2.6 (Jira fix version) |
+
 
 ---
 
