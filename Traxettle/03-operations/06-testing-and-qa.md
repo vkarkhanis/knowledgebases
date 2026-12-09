@@ -219,7 +219,7 @@ The earlier gap is closed. `maestro/flows/pools/` has **`kitty.yaml`**,
 **`other-currency.yaml`** and **`phase3-permissions.yaml`**, and the suite was restructured
 around a reusable **`subflows/`** library (`sign-in`, `sign-up`, `sign-out`,
 `create-split-event`, `add-expense`, `invite`, `accept-invitation`, `open-event`, `set-pin`,
-`switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`) plus `flows/config.yaml` and
+`switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`, `enter-pin`) plus `flows/config.yaml` and
 `preflight.yaml`.
 
 Supporting scripts: `maestro/scripts/build-test-app.sh` (builds a Debug app for the local
@@ -288,6 +288,25 @@ Flows are confirmed passing **on Android as well as iOS**.
 > `flows/auth/auth-and-profile.yaml` asserts `profile-env-label` reads `(Local…)` and that
 > "(Production)" is not shown.
 > Verified at `fix/TA-27-profile-env-label@10edb29`: the flow passes on Android (`emulator-5556`).
+>
+> **PIN keystrokes lost after an iOS system sheet (TA-38, 2026-12-10).** Regression run
+> `20261209-234255` (iOS, `release/1.2.4@c1070fb`) failed `auth/auth-and-profile.yaml` at its last
+> step, TA-36's Forgot PIN → sign in → `subflows/set-pin.yaml`. The test tapped "Save password? →
+> Not Now", and 74 ms later typed `1234` into `setup-pin-input` while the sheet was still closing.
+> Every keystroke was lost. The confirm field then got its `1234`, so Continue stayed disabled and
+> the dashboard wait timed out. Rerunning the flow alone passed, so it was timing, not an app bug.
+> **Fix:** every PIN entry now goes through **`subflows/enter-pin.yaml`** (env `FIELD`, `PIN`). It
+> waits for animations to end, taps, types, and checks that the field holds four characters: regex
+> `[•0-9]{4}`. A secure field reports its text as `••••` in the hierarchy on iOS **and Android**, so
+> nothing platform-specific is needed. If the PIN didn't arrive it clears the field (`eraseText`),
+> taps and types once more, then asserts. `set-pin` also waits for Continue to be `enabled` before
+> tapping it. It's used by `set-pin`, the unlock steps in `after-sign-in`/`sign-out`, and the PIN
+> entries in `auth-and-profile` and `change-pin`. **Write new PIN steps with `enter-pin`, not a bare
+> `tapOn` + `inputText`.** The retry path was checked with a scratch flow that typed `12` and
+> then nothing. Both retried and passed on iOS and Android. In normal runs it never fires.
+> (`screenshots/subflows/sign-in-demo.yaml` still types its PIN without the check. It's not in the
+> regression run.)
+> Verified at `test/TA-38-harden-set-pin-maestro@634306a` (PR #60): mobile unit 235 passed; iOS (iPhone 17 Pro) full suite 12/12 (47 min) and the auth flows 2/2 in two more runs; Android (`emulator-5556`) auth flows 2/2.
 >
 > **Gotchas seen while rebuilding the iOS test app in a worktree:** `ios/` is generated, so run
 > `CI=1 npx expo prebuild --platform ios` first. `pod install` needs a UTF-8 locale
