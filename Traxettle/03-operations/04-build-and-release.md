@@ -5,7 +5,8 @@
 > In brief: deploy the **API** (TA-19, TA-20, TA-22, TA-24) with the deploy scripts only, because TA-24 needs
 > `GOOGLE_ALLOWED_CLIENT_IDS` in the config secret or every native Google sign-in fails. **No web deploy**:
 > `apps/web` and `libraries` are unchanged since `ios-v1.2.3`. Then the iOS build 1.2.4 and Android 1.2.4 / versionCode 47
-> (no version bump needed), a hand test of the PIN migration (TA-25), **tag on the branch, then merge**.
+> (no version bump needed), a hand test of the PIN migration (TA-25) and of sign-out keeping the PIN /
+> Forgot PIN (TA-36), **tag on the branch, then merge**.
 > Store rollout starts at 20% on Android because of the PIN change.
 
 ---

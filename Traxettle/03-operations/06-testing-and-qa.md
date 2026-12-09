@@ -38,7 +38,7 @@ node common/scripts/install-run-rush.js build --to @traxettle/shared --to @traxe
 (cd libraries/ui && npm test)
 (cd apps/api && npm test)
 (cd apps/web && npm test)
-(cd apps/mobile && npm test)       # 30 suites / 221 tests pass (2026-12-07, TA-25)
+(cd apps/mobile && npm test)       # 32 suites / 233 tests pass (2026-12-09, TA-36)
 
 # coverage
 (cd apps/api && npm run test:coverage)

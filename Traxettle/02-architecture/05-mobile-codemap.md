@@ -143,7 +143,7 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 
 ### Session lock and PIN (`services/local-session.ts`, `context/AuthContext.tsx`)
 
-Verified at `fix/TA-25-pin-unlock` (from `stage@14fdcc3`), 2026-12-07.
+Verified at `fix/TA-36-keep-pin-on-signout@843e450` (PR #58 into `release/1.2.4`), 2026-12-09.
 
 - **Gate.** `App.tsx` shows `SetupPin` while `user && pinSetupRequired`, and `Unlock` while
   `user && sessionLocked`. The session locks after **5 minutes in the background**
@@ -158,8 +158,14 @@ Verified at `fix/TA-25-pin-unlock` (from `stage@14fdcc3`), 2026-12-07.
   change (`syncLocalUnlockState`). It returns whether that account has a PIN and **clears** any
   record owned by someone else, an unreadable record, or an unclaimed legacy PIN, together with
   the biometrics choice, so the account is sent to `SetupPin`. `verifyPin(userId, pin)` only
-  matches the owner's record. **Sign-out** (`logout`, including the 401 handler) calls
-  `clearLocalUnlockSecrets()`.
+  matches the owner's record.
+- **Sign-out keeps the PIN (since TA-36).** `logout` (including the 401 handler) leaves the record,
+  so the same account signing back in isn't asked for a new PIN and keeps its biometrics choice; a
+  different account clears it through `prepareLocalUnlockFor`. Between TA-25 and TA-36 (never
+  released) sign-out cleared it.
+- **Forgot PIN (TA-36).** The Unlock screen's **Forgot PIN?** (`unlock-forgot-pin-button`) asks to
+  confirm, then `forgotPin()` calls `clearLocalUnlockSecrets()` and `logout()`. The next sign-in goes
+  to `SetupPin`. It's the only way to reset a forgotten PIN.
 - **Legacy PIN (≤ 1.2.3).** Earlier releases stored the plain PIN under `traxettle.pin`, with no
   owner, and never cleared it on sign-out. At launch, `loadUser({ restoredSession: true })`
   hashes it into a record for the **restored** session's user (`claimLegacyPin`), so an update
@@ -168,8 +174,8 @@ Verified at `fix/TA-25-pin-unlock` (from `stage@14fdcc3`), 2026-12-07.
   Maestro's `clearState`. Before TA-25 a new account on the device skipped PIN set-up and was
   asked, once locked, for the previous account's PIN. That's what broke
   `flows/auth/auth-and-profile.yaml` on 2026-12-07.
-- **Known gaps (not changed by TA-25):** relaunching the app clears `sessionLocked`. The
-  Unlock screen has no "forgot PIN / sign out" escape. A salted SHA-256 of a 4-digit PIN can be
+- **Known gaps:** relaunching the app clears `sessionLocked`. There's no limit on wrong PIN
+  attempts. A salted SHA-256 of a 4-digit PIN can be
   brute-forced offline by anyone who can read the keychain item. It protects against
   plain-text exposure, not against that.
 
@@ -216,9 +222,9 @@ a mismatch is the cause of Google Sign-In **Error 10 / DEVELOPER_ERROR**.
 
 `src/__tests__/` — `context/` (AuthContext entitlement hydration and switching, and the
 TA-25 PIN ownership cases), `services/local-session.test.ts` (PIN hash, owner, legacy
-migration, sign-out clear), `screens/PinScreens.test.tsx`, `hooks/`, plus snapshots.
+migration, clear), `context/AuthContext.test.tsx` also covers TA-36 (PIN kept on sign-out, Forgot PIN), `screens/PinScreens.test.tsx`, `hooks/`, plus snapshots.
 
-> At `fix/TA-25-pin-unlock` (2026-12-07), `npm test -- --ci` passes **30 suites / 221 tests**
+> At `fix/TA-36-keep-pin-on-signout` (2026-12-09), `npm test` passes **32 suites / 233 tests**
 > and CI's *Test mobile* step is blocking. The two failures this page used to list
 > (`firebase.test.ts`, `App.test.tsx`) no longer occur.
 
