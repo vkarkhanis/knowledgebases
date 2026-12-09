@@ -4,7 +4,7 @@
 > 1.2.4 (iOS build `2612081605`, Android 47) was uploaded to TestFlight and Play internal testing but
 > never released. TA-36 (PR #58) then changed the app, and `version.sh` treats an uploaded version as
 > shipped, so the rebuild is **iOS 1.2.5 / Android 1.2.5, versionCode 48**, tagged `*-v1.2.5`. Never tag or
-> submit 1.2.4. Branch `release/1.2.4` (cut from `stage@3eb6a9a`), PR #57 into `stage`. Follow the repo's
+> submit 1.2.4. Branch `release/1.2.4` (cut from `stage@3eb6a9a`; PR #58 merged at `c1070fb`), PR #57 into `stage`. Follow the repo's
 > `traxettle-app/docs/deployment/RELEASE_1.2.4_CHECKLIST.md`, starting at its section R.
 > In brief: deploy the **API** (TA-19, TA-20, TA-22, TA-24) with the deploy scripts only, because TA-24 needs
 > `GOOGLE_ALLOWED_CLIENT_IDS` in the config secret or every native Google sign-in fails. **No web deploy**:
@@ -394,7 +394,7 @@ whoever writes the next release checklist doesn't miss a feature that was merged
 
 | Jira | PR | Change | Merged | Planned for |
 |---|---|---|---|---|
-| TA-37 | #59 | Change PIN in Profile → Security | not yet (PR open into `stage`) | 1.2.6 (Jira fix version) |
+| TA-37 | #59 | Change PIN in Profile → Security | 2026-12-09, `stage@c4d002d` | 1.2.6 (Jira fix version) |
 
 
 ---
