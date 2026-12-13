@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "description": "Machine-readable mapping from each knowledgebase document to the source files it describes. Used by .devin/skills/traxettle-kb-refresh/scripts/check-staleness.mjs to detect staleness.",
   "createdAt": "2026-10-11",
-  "lastVerifiedAt": "2026-12-07T07:54:10.119Z",
+  "lastVerifiedAt": "2026-12-13T19:38:39.359Z",
   "repo": {
     "name": "Traxettle",
     "remote": "https://github.com/vkarkhanis/splitex-app",
     "rootRelativeToKb": "../../Traxettle",
     "monorepo": "traxettle-rush",
-    "pinnedBranch": "stage",
-    "pinnedCommit": "4e155ae820f33d6318623323d50cd8ec274d1bce",
-    "pinnedCommittedAt": "2026-12-07T00:26:16+05:30"
+    "pinnedBranch": "release/1.2.4",
+    "pinnedCommit": "e6f89c56640155432198a4da442c97020c582aa8",
+    "pinnedCommittedAt": "2026-12-10T04:08:39+05:30"
   },
   "criticality": {
     "critical": "A behavioural contract. If the source changed, the document is probably wrong and someone will act on it.",
@@ -30,15 +30,15 @@
         "traxettle-rush/apps/mobile/app.json",
         "traxettle-rush/libraries/shared/src/pool.ts"
       ],
-      "digest": "eb9d3b3953e2fe2faf6d0081fb2f8200cdd2fdb9003878632651239dbe95433c",
+      "digest": "556f4a6f94d460bda21af805ed0cc453be88b1454e17ed8e761ea8fa68688506",
       "fileHashes": {
         "README.md": "3330b430d3070431e8c259cc9783440f3a9ee331076342c626f08a24b8574133",
-        "traxettle-app/docs/app/Functional.md": "805cb43cf22901b1c2dd6b5483622be36aea9fe1c1f58acc6e72a79a3f4d15fe",
-        "traxettle-rush/apps/mobile/app.json": "ae5ebfc141c6fe1583df7f372ebe38d4734116da5990ce36b0d64055c3b8c628",
+        "traxettle-app/docs/app/Functional.md": "9f85a48ec8a0cf9869fb7b49ffaecf34fbc60a583f14d27e0f12b89c9972b05f",
+        "traxettle-rush/apps/mobile/app.json": "d0e73850091ce25e00079a3568fc020928f989e36200821c0f90b10b3f295694",
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a",
         "traxettle-rush/rush.json": "2b06b548548323b48e5dd21059fef7e02d2537851a587b714f8fc9bab64c4bf9"
       },
-      "pinnedAt": "2026-12-07T07:54:10.116Z"
+      "pinnedAt": "2026-12-13T19:38:39.358Z"
     },
     "01-product/01-glossary.md": {
       "criticality": "high",
@@ -51,16 +51,16 @@
         "traxettle-rush/apps/api/src/middleware/auth.ts",
         "traxettle-rush/libraries/shared/src/currencies.ts"
       ],
-      "digest": "17c97865a54bd8e2fffb4a998e5ec10508a00bebb0b20801a3532b52e2fe0777",
+      "digest": "3d243d289bc59ebae6434a6ca2486d93d9c7a9c5136eedd819551813a26292e7",
       "fileHashes": {
-        "traxettle-rush/apps/api/src/middleware/auth.ts": "dec27d2c55400bddf6b12a92644b59e0496f3992eb1cd6a01d392a7d871b4015",
+        "traxettle-rush/apps/api/src/middleware/auth.ts": "5a71a8a7e7e5529ff9a7a32a9ba53e36020e78499106ac8be59a697b4d013ce5",
         "traxettle-rush/apps/api/src/services/pool.service.ts": "35cd892ed636a746f68ea0c9fb9eded475db52c580a8af0565dcabb2ed19d822",
         "traxettle-rush/libraries/shared/src/currencies.ts": "1ce6aff1a2ff6eb0dad9cd93af84f9acfb75dcbd9cefa5637266a496851aff75",
         "traxettle-rush/libraries/shared/src/index.ts": "d7e1f4e491140e8c4724cf8fdaa5813bfebb3e825b60bdfd087cca14eb97a852",
         "traxettle-rush/libraries/shared/src/pool-math.ts": "c555b63682b2eb1da120d50768ba0a2163783b4108f7b8f1696197dd61141017",
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.358Z"
     },
     "01-product/02-capability-matrix.md": {
       "criticality": "critical",
@@ -80,18 +80,18 @@
         "traxettle-rush/libraries/shared/src/expense-visibility.ts",
         "traxettle-rush/libraries/shared/src/currencies.ts"
       ],
-      "digest": "88048e2b387aa7b24a0fe768ee52998964abbb8d5d8ce8a9b9168491fa28a8ac",
+      "digest": "7653c871836bc07b163f03962d570cbab409e4fc9b85e183092c1bf0124138b3",
       "fileHashes": {
-        "traxettle-app/docs/app/Functional.md": "805cb43cf22901b1c2dd6b5483622be36aea9fe1c1f58acc6e72a79a3f4d15fe",
-        "traxettle-rush/apps/api/src/routes/auth.ts": "889e9b313138d46483504054770307859d2ad9a730156eef70af4b4c39d1d5aa",
+        "traxettle-app/docs/app/Functional.md": "9f85a48ec8a0cf9869fb7b49ffaecf34fbc60a583f14d27e0f12b89c9972b05f",
+        "traxettle-rush/apps/api/src/routes/auth.ts": "7d25eb9a7545b6b9bc55f354e30b894bd0fe8160b580d1696f2f2d8e2be0c944",
         "traxettle-rush/apps/api/src/routes/billing.ts": "472d1280f6c538c1a320411bfa5a67c3378f159232d31d939b0864ded5af15d6",
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
         "traxettle-rush/apps/api/src/routes/expenses.ts": "4f515fcbe9f3d98d96ba672cf389d8492cc121d3078e48551ea7d8b231adf572",
-        "traxettle-rush/apps/api/src/routes/groups.ts": "077e94f53b5973664e21bfb1537b4308af6904c61962acf83fa19229e82323e2",
+        "traxettle-rush/apps/api/src/routes/groups.ts": "757faf03eeb733e63a8724124877a3f90a2c7616180377b033823edad2e8a635",
         "traxettle-rush/apps/api/src/routes/internal-entitlements.ts": "d61a368d6dc98e7b43134e402ca68f7d713683117f7b16d7d83eca70de217c61",
-        "traxettle-rush/apps/api/src/routes/invitations.ts": "a17f02479be9bacfd68bcd03947d800fc296d4900df2f998b1c5052fabe8f75c",
+        "traxettle-rush/apps/api/src/routes/invitations.ts": "1e2a484d4b681597755ea65eed56bf713bc4fd15a5b65634c7f6a50264c2dd2c",
         "traxettle-rush/apps/api/src/routes/pools.ts": "39661a0da644e19a28e2fd52a84a07eefa88ba3f535b2a748e9124a6176a1810",
-        "traxettle-rush/apps/api/src/routes/settlements.ts": "2517c6a81361c7e60353f43e4a1d24669ccb8636105b8e4d37f5050fd26c664b",
+        "traxettle-rush/apps/api/src/routes/settlements.ts": "d241ba1ab9a436f594aae0f521796f897358b9aa2ca5172df123a09ae91d5722",
         "traxettle-rush/apps/api/src/routes/uploads.ts": "db5e0f2e8eade97c3451c30157e822df0373100e3e81acbe9d56759ae2f41cbf",
         "traxettle-rush/apps/api/src/routes/users.ts": "c76ae843f509d27386b54bca398cd768d36cfd7d9269f10a9cf070841a66d721",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts": "bc075375faedb0f110c0ffe15ffee083dda50f48811cad72e126213e9d153642",
@@ -102,17 +102,17 @@
         "traxettle-rush/apps/mobile/src/screens/CreateExpenseScreen.tsx": "89193f669a48ee11292e28ba7b3108e95f1f51a594249b911667c9b5d750b163",
         "traxettle-rush/apps/mobile/src/screens/DashboardScreen.tsx": "897d30ddc8febefc6d7a3aea563138b5f978861e1f5ad15e7d688c1de964e861",
         "traxettle-rush/apps/mobile/src/screens/EditExpenseScreen.tsx": "3bb28b071e6bb7a358559a0cd42ba962bcdc78db914950cd61dd02fe22309c52",
-        "traxettle-rush/apps/mobile/src/screens/EventDetailScreen.tsx": "6b68c25b15530225becf28ecf68013ce15b38321b1649452586e4e83704d2b32",
+        "traxettle-rush/apps/mobile/src/screens/EventDetailScreen.tsx": "8aee1166be89538594f9f93e7fdde496938cfd4fdef8afbbe25a4adbfd5a43b2",
         "traxettle-rush/apps/mobile/src/screens/ForgotPasswordScreen.tsx": "93f7fde501223415d471da771e5f1a6e1e0f97008d3659226d4929a45d1f1924",
         "traxettle-rush/apps/mobile/src/screens/HelpScreen.tsx": "ce5f990bcf56ce6d5d1f594b66b03ef2ec51adda876517fc716cb0b5c4a61db8",
         "traxettle-rush/apps/mobile/src/screens/InvitationsScreen.tsx": "d7d64af9b363fea73d4ef7bb9f1eede8f8aed0786d1dbd242cc6f1f40dec0b79",
         "traxettle-rush/apps/mobile/src/screens/LoginScreen.tsx": "d44406fa7a80298696c83e2a4d9088e734089ec25c67aad944450def44ae37c0",
         "traxettle-rush/apps/mobile/src/screens/PoolScreen.tsx": "18a9c9bfe675a3050a49dc6a73cfbfc4f4c079532a2384c266580216cd0bcae9",
         "traxettle-rush/apps/mobile/src/screens/ProUpgradeScreen.tsx": "c058dec96bfa10ea38ec65ea8836d6f90ae1a21094530a2d565c8d49cd0d9a85",
-        "traxettle-rush/apps/mobile/src/screens/ProfileScreen.tsx": "00ed4289601b47ee9b97e3db57dc9e8cf03d530178187b3cd644d160791fc943",
+        "traxettle-rush/apps/mobile/src/screens/ProfileScreen.tsx": "e9713d281ff59faa5417d10bca42d5a1dfcbd2be59617211963f790d8391357c",
         "traxettle-rush/apps/mobile/src/screens/RegisterScreen.tsx": "3cab95c6fd74a75581db285e55a2cdbb11cc0e1dfb59bb8b13177dfab2ad7ed0",
         "traxettle-rush/apps/mobile/src/screens/SetupPinScreen.tsx": "923bbc88ece597203fa308ee23c7e712425820928d98587cc4a813ce2be0cfdc",
-        "traxettle-rush/apps/mobile/src/screens/UnlockScreen.tsx": "37dab6c57f0308d210c19e4abe27c38a14a3d62b854281376ddae8f6983948c0",
+        "traxettle-rush/apps/mobile/src/screens/UnlockScreen.tsx": "dab1afbe1b916f2f952a2ec22b9bf6a95b758938fff5f0ca9f4220b808020470",
         "traxettle-rush/apps/mobile/src/screens/UnsettledPaymentsScreen.tsx": "5f8cf0ea02ffd49a7c3cd11beec1ab7353719b7103d77b1a82a437f0a1652876",
         "traxettle-rush/apps/mobile/src/utils/proFeatures.ts": "9bfd33edd37523840be49de5ec0759b2c5fb378cad3e35fd59318d55122b1a5e",
         "traxettle-rush/apps/web/src/app/auth/email-link/EmailLinkLanding.tsx": "0aab7be4a96be517478e778277af2fe9af71f3be6d63c9c8424481c8425a8f3b",
@@ -153,7 +153,7 @@
         "traxettle-rush/libraries/ui/src/components/Tabs.tsx": "8af41c7c77fc0903b49f81139d67ba0083a3e1ab71e37be92e81343c91fed708",
         "traxettle-rush/libraries/ui/src/components/TextArea.tsx": "a3e3370a3eddf94050ebebd3f509404cd4a163e8ebbd00d9f95adcd74bf67c2f"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.358Z"
     },
     "01-product/03-user-journeys.md": {
       "criticality": "critical",
@@ -171,11 +171,11 @@
         "traxettle-rush/apps/api/src/services/apple-auth.service.ts",
         "traxettle-rush/libraries/shared/src/expense-visibility.ts"
       ],
-      "digest": "21199e640a478f332b3f971e770528a62790fbf8b4a224a7bb8a75e1e9d9a51d",
+      "digest": "3b1ce7c7a173a67f5a78387b389eeafee38e901cbee3d76de67c9899180cca41",
       "fileHashes": {
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
-        "traxettle-rush/apps/api/src/routes/invitations.ts": "a17f02479be9bacfd68bcd03947d800fc296d4900df2f998b1c5052fabe8f75c",
-        "traxettle-rush/apps/api/src/routes/settlements.ts": "2517c6a81361c7e60353f43e4a1d24669ccb8636105b8e4d37f5050fd26c664b",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
+        "traxettle-rush/apps/api/src/routes/invitations.ts": "1e2a484d4b681597755ea65eed56bf713bc4fd15a5b65634c7f6a50264c2dd2c",
+        "traxettle-rush/apps/api/src/routes/settlements.ts": "d241ba1ab9a436f594aae0f521796f897358b9aa2ca5172df123a09ae91d5722",
         "traxettle-rush/apps/api/src/services/account-deletion.service.ts": "cdfea354537cdc9220f85e7a66629aba039774e7a9ec7f5520bebec47a458acb",
         "traxettle-rush/apps/api/src/services/apple-auth.service.ts": "a66db04105f7c776ea866af9ff0874b863177025018cec5921774fa50a92f4d5",
         "traxettle-rush/apps/api/src/services/event.service.ts": "76a7503c011ec9087e4dc6b04b64050a6f98f4ee838ea1bd8b7c88ac71d33124",
@@ -185,7 +185,7 @@
         "traxettle-rush/apps/api/src/utils/event-guards.ts": "624c54626b7f3b64e61696be934faf56c26a0f85707f74e18008784a74321106",
         "traxettle-rush/libraries/shared/src/expense-visibility.ts": "ef984d8f4f3146da6521d3296dc5b38c6cff4dcdfd3d44b000dcc78810293a58"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.358Z"
     },
     "01-product/04-money-pooling-functional.md": {
       "criticality": "critical",
@@ -211,7 +211,7 @@
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77",
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "01-product/05-plans-entitlements-billing.md": {
       "criticality": "high",
@@ -232,10 +232,10 @@
         "traxettle-rush/apps/mobile/src/services/serverPro.ts",
         "traxettle-rush/apps/web/src/utils/proFeatures.ts"
       ],
-      "digest": "272817530c8320d49f03def24daede7965147d29c781e6808d0af1a7865010cc",
+      "digest": "f9f638eb3304a2488749edec4317b4d0a9e0f52f7c06002271d65b5ee033d049",
       "fileHashes": {
         "traxettle-rush/apps/api/src/routes/billing.ts": "472d1280f6c538c1a320411bfa5a67c3378f159232d31d939b0864ded5af15d6",
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
         "traxettle-rush/apps/api/src/routes/internal-entitlements.ts": "d61a368d6dc98e7b43134e402ca68f7d713683117f7b16d7d83eca70de217c61",
         "traxettle-rush/apps/api/src/services/billing/billing-events.service.ts": "5f218dd91676f659e3e00868e2ef15b79e5e30b0eb03f2e0cbaf034f8d6254d1",
         "traxettle-rush/apps/api/src/services/billing/revenuecat.service.ts": "2aa2e4b15422dcf352ab93893c1af20dc39a1460dd6f1e65094fceb6f09ffb57",
@@ -254,7 +254,7 @@
         "traxettle-rush/scripts/revenuecat/load-rc-config.sh": "d1c6ef0fe1b99bfc86c25e64765af5950445f55417f5db4ca2c225759cf8eac2",
         "traxettle-rush/scripts/revenuecat/smoke-webhook.sh": "bbca3d398a203f2bf77bb8edf6ed24cc10c5d135440e5f5082361a44caabb734"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/00-system-architecture.md": {
       "criticality": "high",
@@ -278,13 +278,14 @@
         "traxettle-rush/apps/api/src/utils/expense-order.ts",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts"
       ],
-      "digest": "cc98972be5831ab8461eafc3b2fe568afc4b23230480470be737579543bd6d5d",
+      "digest": "17d148a8d7edab37f6af6e3a200460e03d5d95c651726378a4fe0ac299ca4c56",
       "fileHashes": {
-        "traxettle-rush/apps/api/src/config/firebase.ts": "0f56c288eeb43a3d2f4743615659b22debe4fa12763c83c3b597d45f0f2f4ed3",
+        "traxettle-rush/apps/api/src/config/firebase.ts": "2cf7d093285d571e6925b0d5314b8378119ffcccec9a62d58a5034a54528c73d",
         "traxettle-rush/apps/api/src/config/websocket.ts": "1caa5437d76914906f162b7e4d3a86004d9e617df77225b53eda2ce7d291dcc8",
         "traxettle-rush/apps/api/src/index.ts": "d7f1417fa48184aad1a810ef7f0ff3fcbd586d99327babc41353be0af616742a",
-        "traxettle-rush/apps/api/src/middleware/auth.ts": "dec27d2c55400bddf6b12a92644b59e0496f3992eb1cd6a01d392a7d871b4015",
+        "traxettle-rush/apps/api/src/middleware/auth.ts": "5a71a8a7e7e5529ff9a7a32a9ba53e36020e78499106ac8be59a697b4d013ce5",
         "traxettle-rush/apps/api/src/middleware/errorHandler.ts": "c4ff8895d91c57f8b45a1fdadf7b3a7051156874e4f7686895ca880c2b7f749a",
+        "traxettle-rush/apps/api/src/middleware/event-member.ts": "7ab9d126ea0fa02db4b171e487db631d51350cb84ad70ec0e78b2bbf5a4e355a",
         "traxettle-rush/apps/api/src/middleware/logger.ts": "15032609298081ad66458fc18285e8060330a556bcb53ba0ab975fab3d9a93ff",
         "traxettle-rush/apps/api/src/services/account-deletion.service.ts": "cdfea354537cdc9220f85e7a66629aba039774e7a9ec7f5520bebec47a458acb",
         "traxettle-rush/apps/api/src/services/apple-auth.service.ts": "a66db04105f7c776ea866af9ff0874b863177025018cec5921774fa50a92f4d5",
@@ -302,7 +303,7 @@
         "traxettle-rush/firestore.rules": "9388eded24ecc48852b4fdfdae0164ec13f09692d70cab8ef78089a0179b0ab1",
         "traxettle-rush/rush.json": "2b06b548548323b48e5dd21059fef7e02d2537851a587b714f8fc9bab64c4bf9"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/01-data-model.md": {
       "criticality": "critical",
@@ -322,9 +323,9 @@
         "traxettle-rush/libraries/shared/src/expense-visibility.ts",
         "traxettle-rush/libraries/shared/src/currencies.ts"
       ],
-      "digest": "89b489d92bff8cabc834b18aaa7663b8141db598be7b57d88ac1a40aa4cdf978",
+      "digest": "37b0e8767865b3b4de8135ce55e69eeaf79362c1d9abbd0ea47a1209ea3975c0",
       "fileHashes": {
-        "traxettle-rush/apps/api/src/services/auth.service.ts": "8b952d180f923e51da09a5db96110b9470e34aea8ea6414f5094d65ce2e7a7f9",
+        "traxettle-rush/apps/api/src/services/auth.service.ts": "d631b61a61eca0fde785a5712f7ba96583842dd5502196ff440f4003adccdaab",
         "traxettle-rush/apps/api/src/services/event.service.ts": "76a7503c011ec9087e4dc6b04b64050a6f98f4ee838ea1bd8b7c88ac71d33124",
         "traxettle-rush/apps/api/src/services/expense.service.ts": "fa443c3f3911821109bed77379fa41c1f4a8a2a491a659879989deb00cb81b0d",
         "traxettle-rush/apps/api/src/services/pool.service.ts": "35cd892ed636a746f68ea0c9fb9eded475db52c580a8af0565dcabb2ed19d822",
@@ -338,7 +339,7 @@
         "traxettle-rush/libraries/shared/src/pool-math.ts": "c555b63682b2eb1da120d50768ba0a2163783b4108f7b8f1696197dd61141017",
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/02-api-reference.md": {
       "criticality": "critical",
@@ -354,19 +355,19 @@
         "traxettle-rush/apps/api/src/services/expense-fx.service.ts",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts"
       ],
-      "digest": "d89a28affba0fac14f10e22404bf10614617efe7ef2e915b9cd56777866a78f9",
+      "digest": "b8867d9d23fbb54d66428efca2479cce547fa65763fd6f3a474151c4cce4ce71",
       "fileHashes": {
         "traxettle-rush/apps/api/src/index.ts": "d7f1417fa48184aad1a810ef7f0ff3fcbd586d99327babc41353be0af616742a",
-        "traxettle-rush/apps/api/src/middleware/auth.ts": "dec27d2c55400bddf6b12a92644b59e0496f3992eb1cd6a01d392a7d871b4015",
-        "traxettle-rush/apps/api/src/routes/auth.ts": "889e9b313138d46483504054770307859d2ad9a730156eef70af4b4c39d1d5aa",
+        "traxettle-rush/apps/api/src/middleware/auth.ts": "5a71a8a7e7e5529ff9a7a32a9ba53e36020e78499106ac8be59a697b4d013ce5",
+        "traxettle-rush/apps/api/src/routes/auth.ts": "7d25eb9a7545b6b9bc55f354e30b894bd0fe8160b580d1696f2f2d8e2be0c944",
         "traxettle-rush/apps/api/src/routes/billing.ts": "472d1280f6c538c1a320411bfa5a67c3378f159232d31d939b0864ded5af15d6",
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
         "traxettle-rush/apps/api/src/routes/expenses.ts": "4f515fcbe9f3d98d96ba672cf389d8492cc121d3078e48551ea7d8b231adf572",
-        "traxettle-rush/apps/api/src/routes/groups.ts": "077e94f53b5973664e21bfb1537b4308af6904c61962acf83fa19229e82323e2",
+        "traxettle-rush/apps/api/src/routes/groups.ts": "757faf03eeb733e63a8724124877a3f90a2c7616180377b033823edad2e8a635",
         "traxettle-rush/apps/api/src/routes/internal-entitlements.ts": "d61a368d6dc98e7b43134e402ca68f7d713683117f7b16d7d83eca70de217c61",
-        "traxettle-rush/apps/api/src/routes/invitations.ts": "a17f02479be9bacfd68bcd03947d800fc296d4900df2f998b1c5052fabe8f75c",
+        "traxettle-rush/apps/api/src/routes/invitations.ts": "1e2a484d4b681597755ea65eed56bf713bc4fd15a5b65634c7f6a50264c2dd2c",
         "traxettle-rush/apps/api/src/routes/pools.ts": "39661a0da644e19a28e2fd52a84a07eefa88ba3f535b2a748e9124a6176a1810",
-        "traxettle-rush/apps/api/src/routes/settlements.ts": "2517c6a81361c7e60353f43e4a1d24669ccb8636105b8e4d37f5050fd26c664b",
+        "traxettle-rush/apps/api/src/routes/settlements.ts": "d241ba1ab9a436f594aae0f521796f897358b9aa2ca5172df123a09ae91d5722",
         "traxettle-rush/apps/api/src/routes/uploads.ts": "db5e0f2e8eade97c3451c30157e822df0373100e3e81acbe9d56759ae2f41cbf",
         "traxettle-rush/apps/api/src/routes/users.ts": "c76ae843f509d27386b54bca398cd768d36cfd7d9269f10a9cf070841a66d721",
         "traxettle-rush/apps/api/src/services/expense-fx.service.ts": "67bce1e588d4e3c69005686776cf6e3519320e6da8a3cc7ba976f9564db04119",
@@ -376,7 +377,7 @@
         "traxettle-rush/libraries/shared/src/index.ts": "d7e1f4e491140e8c4724cf8fdaa5813bfebb3e825b60bdfd087cca14eb97a852",
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/03-money-pooling-engine.md": {
       "criticality": "critical",
@@ -400,7 +401,7 @@
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77",
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/04-web-codemap.md": {
       "criticality": "high",
@@ -474,7 +475,7 @@
         "traxettle-rush/apps/web/src/utils/unsettled-export.ts": "c6ca5a1729df154ce6ea327e7727e474e07cb7c8b723d224422ddef474c6f91e",
         "traxettle-rush/libraries/shared/src/currencies.ts": "1ce6aff1a2ff6eb0dad9cd93af84f9acfb75dcbd9cefa5637266a496851aff75"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/05-mobile-codemap.md": {
       "criticality": "high",
@@ -498,11 +499,11 @@
         "traxettle-rush/apps/mobile/scripts/ios-signing-info.sh",
         "traxettle-rush/libraries/shared/src/currencies.ts"
       ],
-      "digest": "bab2e8986f025a876109d4d3b16eebb6362e2d20cc2ab73f71727dddbd56335e",
+      "digest": "a379b6178085bc5e563e5b2742234d392296e5e935521b685fcc614b3bcffc0d",
       "fileHashes": {
-        "traxettle-rush/apps/mobile/app.json": "ae5ebfc141c6fe1583df7f372ebe38d4734116da5990ce36b0d64055c3b8c628",
+        "traxettle-rush/apps/mobile/app.json": "d0e73850091ce25e00079a3568fc020928f989e36200821c0f90b10b3f295694",
         "traxettle-rush/apps/mobile/eas.json": "40b282a2c74e099bb97e41566b30666fc4bea269837d3983e149d75aaf2d6873",
-        "traxettle-rush/apps/mobile/package.json": "aecf9b9d083c08fbfda67be8827b76d0ac3c9201153377a9bf4ac1201bd06bc7",
+        "traxettle-rush/apps/mobile/package.json": "debab49fcc1b3cab62bd656f94c7f8d4a98904f0eea1e92b90ca158480d91780",
         "traxettle-rush/apps/mobile/scripts/ios-signing-info.sh": "6e60a820a4f91073a3704ef534adacaecb72700b0089f34854194e269c47f4b9",
         "traxettle-rush/apps/mobile/src/App.tsx": "7a4d9d59bda69b3774cc51a4d2def39a2cf3c9602185b05688693a9881254150",
         "traxettle-rush/apps/mobile/src/api.ts": "10db94a15380777a59c9366d2135e89013451832946e4ccc5ff1f326249851e5",
@@ -516,6 +517,7 @@
         "traxettle-rush/apps/mobile/src/components/FieldLabel.tsx": "3efe000489bf39a6e27f11fb33d318e3690c9314c03dfe170787a06bbec98e29",
         "traxettle-rush/apps/mobile/src/components/FxRatesAttribution.tsx": "39dd83e21963293a57f1db9ce7fab65070e1430b547342af0935fcb6014a71d9",
         "traxettle-rush/apps/mobile/src/components/GuidedWalkthrough.tsx": "ccf32763e0d04528a8760e9363f24c0c107a0a5a04acc5a325769cc78c4249c6",
+        "traxettle-rush/apps/mobile/src/components/KeyboardAvoidingSheet.tsx": "b50d35ab890c0d27355d6806dffce2db3cfb2ea1e936b58b9750c110fa911e42",
         "traxettle-rush/apps/mobile/src/components/OtherCurrency.tsx": "befc9fad0b7b924cb4dc50bd1fdff29da71b22e4cfea3bd53a77e314376fbcea",
         "traxettle-rush/apps/mobile/src/components/PasswordInput.tsx": "280653a61b6b08c0a93e0ebc8917564d37a47f5d1203f7d9e1446c7fc4ec84f6",
         "traxettle-rush/apps/mobile/src/components/PinScreenLayout.tsx": "c0b11b0a3373e9a6a9fba7db5fc261eaade95107cc02582374459b632e4fef17",
@@ -523,7 +525,7 @@
         "traxettle-rush/apps/mobile/src/config/buildEnv.ts": "1837a217d085d77e4e56b8151b9bc9202856587dd94ccd43825e6a879d0fdd7e",
         "traxettle-rush/apps/mobile/src/config/env.ts": "afa643edd3b90254efea3186a9675c71650aa84d31d94855661d5c96679959f8",
         "traxettle-rush/apps/mobile/src/config/runtime.ts": "ee9d4630ec216603ffa86684fe30d34f3173d741e7a24baeafadffd9870e1041",
-        "traxettle-rush/apps/mobile/src/context/AuthContext.tsx": "9ed16d2c175ee39e802f30e5baad86770e6760de12800a2be0d48714a0ba7c1b",
+        "traxettle-rush/apps/mobile/src/context/AuthContext.tsx": "160d6fe7ca325c4702bd2f3436c8400e9cba4ee8205b6fadc22c1a38dcc69a4e",
         "traxettle-rush/apps/mobile/src/context/FeedbackContext.tsx": "2597dc0a4d912e53b55127476d0a45abcb562cf68078ee29c8573adf0ad1b7c7",
         "traxettle-rush/apps/mobile/src/context/PurchaseContext.tsx": "39404b6e7d481639af64515784b2ea8cc4bacf0d9cd514e4ed14b18a14ef2bd1",
         "traxettle-rush/apps/mobile/src/context/ThemeContext.tsx": "3ee1017c1516b1ad2037560285ea1379f6e9a888552a9ba74891471fd517a484",
@@ -537,23 +539,23 @@
         "traxettle-rush/apps/mobile/src/screens/CreateExpenseScreen.tsx": "89193f669a48ee11292e28ba7b3108e95f1f51a594249b911667c9b5d750b163",
         "traxettle-rush/apps/mobile/src/screens/DashboardScreen.tsx": "897d30ddc8febefc6d7a3aea563138b5f978861e1f5ad15e7d688c1de964e861",
         "traxettle-rush/apps/mobile/src/screens/EditExpenseScreen.tsx": "3bb28b071e6bb7a358559a0cd42ba962bcdc78db914950cd61dd02fe22309c52",
-        "traxettle-rush/apps/mobile/src/screens/EventDetailScreen.tsx": "6b68c25b15530225becf28ecf68013ce15b38321b1649452586e4e83704d2b32",
+        "traxettle-rush/apps/mobile/src/screens/EventDetailScreen.tsx": "8aee1166be89538594f9f93e7fdde496938cfd4fdef8afbbe25a4adbfd5a43b2",
         "traxettle-rush/apps/mobile/src/screens/ForgotPasswordScreen.tsx": "93f7fde501223415d471da771e5f1a6e1e0f97008d3659226d4929a45d1f1924",
         "traxettle-rush/apps/mobile/src/screens/HelpScreen.tsx": "ce5f990bcf56ce6d5d1f594b66b03ef2ec51adda876517fc716cb0b5c4a61db8",
         "traxettle-rush/apps/mobile/src/screens/InvitationsScreen.tsx": "d7d64af9b363fea73d4ef7bb9f1eede8f8aed0786d1dbd242cc6f1f40dec0b79",
         "traxettle-rush/apps/mobile/src/screens/LoginScreen.tsx": "d44406fa7a80298696c83e2a4d9088e734089ec25c67aad944450def44ae37c0",
         "traxettle-rush/apps/mobile/src/screens/PoolScreen.tsx": "18a9c9bfe675a3050a49dc6a73cfbfc4f4c079532a2384c266580216cd0bcae9",
         "traxettle-rush/apps/mobile/src/screens/ProUpgradeScreen.tsx": "c058dec96bfa10ea38ec65ea8836d6f90ae1a21094530a2d565c8d49cd0d9a85",
-        "traxettle-rush/apps/mobile/src/screens/ProfileScreen.tsx": "00ed4289601b47ee9b97e3db57dc9e8cf03d530178187b3cd644d160791fc943",
+        "traxettle-rush/apps/mobile/src/screens/ProfileScreen.tsx": "e9713d281ff59faa5417d10bca42d5a1dfcbd2be59617211963f790d8391357c",
         "traxettle-rush/apps/mobile/src/screens/RegisterScreen.tsx": "3cab95c6fd74a75581db285e55a2cdbb11cc0e1dfb59bb8b13177dfab2ad7ed0",
         "traxettle-rush/apps/mobile/src/screens/SetupPinScreen.tsx": "923bbc88ece597203fa308ee23c7e712425820928d98587cc4a813ce2be0cfdc",
-        "traxettle-rush/apps/mobile/src/screens/UnlockScreen.tsx": "37dab6c57f0308d210c19e4abe27c38a14a3d62b854281376ddae8f6983948c0",
+        "traxettle-rush/apps/mobile/src/screens/UnlockScreen.tsx": "dab1afbe1b916f2f952a2ec22b9bf6a95b758938fff5f0ca9f4220b808020470",
         "traxettle-rush/apps/mobile/src/screens/UnsettledPaymentsScreen.tsx": "5f8cf0ea02ffd49a7c3cd11beec1ab7353719b7103d77b1a82a437f0a1652876",
         "traxettle-rush/apps/mobile/src/services/app-rebootstrap.ts": "7cd25e0f1bcc897d85f2e2a33205d6cf664448c212b949551102bc8262bff6e8",
         "traxettle-rush/apps/mobile/src/services/appleSignIn.ts": "34330a1d3658a95de39dbdbeb6da18f51579841836054e75aa279e3666dcb294",
         "traxettle-rush/apps/mobile/src/services/environment-switch.ts": "9df29490229898afcaec0feaf607852c9c87ae058ae65f926c31f25a5db35eeb",
         "traxettle-rush/apps/mobile/src/services/firebase.ts": "b579e67199c63375a59377e1e52dd93aa60d55c7612ad959c380bcb1ae44bf18",
-        "traxettle-rush/apps/mobile/src/services/local-session.ts": "cdc4b91597004dd63ca887d25633512293ee5d8fcff607e19f8cbf47cf7f1006",
+        "traxettle-rush/apps/mobile/src/services/local-session.ts": "1391816f8d52dd1eb91ba94d1edf38b152469fbec2b7fd1031bc6979ac097898",
         "traxettle-rush/apps/mobile/src/services/onboarding.ts": "0911522d1d9e72c31c86645e4dbf9c5a1d3195f2d0e7f279e157bb43ddae0994",
         "traxettle-rush/apps/mobile/src/services/pool.ts": "88e2cab0b064cd603417550cc274f411bd94956702e3e89aca326b3464b62aac",
         "traxettle-rush/apps/mobile/src/services/purchases.ts": "b794a2f03758f99eae673f5cab010fd7a8e603f9a73de5535895555329e32879",
@@ -561,7 +563,7 @@
         "traxettle-rush/apps/mobile/src/utils/proFeatures.ts": "9bfd33edd37523840be49de5ec0759b2c5fb378cad3e35fd59318d55122b1a5e",
         "traxettle-rush/libraries/shared/src/currencies.ts": "1ce6aff1a2ff6eb0dad9cd93af84f9acfb75dcbd9cefa5637266a496851aff75"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/06-shared-libraries.md": {
       "criticality": "high",
@@ -614,7 +616,7 @@
         "traxettle-rush/libraries/ui/src/toast/ToastProvider.tsx": "d27f0eae8ffcf78e391679bb2f8be1330d7d41d4f382bf86ccb4cd2b46c404eb",
         "traxettle-rush/libraries/ui/src/types/styled.d.ts": "a48b705187c0bae756b68f236c7ac604839d879d1f3af6e33d78c394cef2d7da"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/07-auth-and-security.md": {
       "criticality": "critical",
@@ -640,28 +642,28 @@
         "traxettle-app/docs/utility/EMAIL_LINK_SIGN_IN.md"
       ],
       "restricted": true,
-      "digest": "896de4c4bdeac1ccb05046a5e1ddfe04201b9d08602f2f3b7500be7cf4af8cb8",
+      "digest": "d3b2a0303d67d9d7c2ed93c285bdedba0c4cb39e20812d68867a795de9bcdb4d",
       "fileHashes": {
         "traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md": "885f93390482f56f93f966da6dd338eeb7cfb7f9d81632b76cdff86f101ddbd4",
         "traxettle-app/docs/utility/EMAIL_LINK_SIGN_IN.md": "661eae8e9b3716553d31e8a371fb95acd24a14ace5cadfad028e88772b2f5b32",
-        "traxettle-rush/apps/api/src/middleware/auth.ts": "dec27d2c55400bddf6b12a92644b59e0496f3992eb1cd6a01d392a7d871b4015",
-        "traxettle-rush/apps/api/src/routes/auth.ts": "889e9b313138d46483504054770307859d2ad9a730156eef70af4b4c39d1d5aa",
+        "traxettle-rush/apps/api/src/middleware/auth.ts": "5a71a8a7e7e5529ff9a7a32a9ba53e36020e78499106ac8be59a697b4d013ce5",
+        "traxettle-rush/apps/api/src/routes/auth.ts": "7d25eb9a7545b6b9bc55f354e30b894bd0fe8160b580d1696f2f2d8e2be0c944",
         "traxettle-rush/apps/api/src/routes/uploads.ts": "db5e0f2e8eade97c3451c30157e822df0373100e3e81acbe9d56759ae2f41cbf",
         "traxettle-rush/apps/api/src/services/account-deletion.service.ts": "cdfea354537cdc9220f85e7a66629aba039774e7a9ec7f5520bebec47a458acb",
         "traxettle-rush/apps/api/src/services/apple-auth.service.ts": "a66db04105f7c776ea866af9ff0874b863177025018cec5921774fa50a92f4d5",
-        "traxettle-rush/apps/api/src/services/auth.service.ts": "8b952d180f923e51da09a5db96110b9470e34aea8ea6414f5094d65ce2e7a7f9",
+        "traxettle-rush/apps/api/src/services/auth.service.ts": "d631b61a61eca0fde785a5712f7ba96583842dd5502196ff440f4003adccdaab",
         "traxettle-rush/apps/api/src/services/entitlement.service.ts": "12fb0b9090fbf889445c9e91740c047006dc9ccbb36ed87cc81436cce93627f7",
         "traxettle-rush/apps/api/src/services/upload.service.ts": "5ef351d1b7b5e07df1def82c39f6dd4c5d945d3fa9e11469a6d7f2f5dc08e81b",
         "traxettle-rush/apps/api/src/utils/event-access.ts": "0c2c638f777d61b62b5290dce7868097f6ef31f0a21bddbd8f57459ea9310b1a",
         "traxettle-rush/apps/api/src/utils/event-guards.ts": "624c54626b7f3b64e61696be934faf56c26a0f85707f74e18008784a74321106",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts": "bc075375faedb0f110c0ffe15ffee083dda50f48811cad72e126213e9d153642",
-        "traxettle-rush/apps/mobile/app.json": "ae5ebfc141c6fe1583df7f372ebe38d4734116da5990ce36b0d64055c3b8c628",
+        "traxettle-rush/apps/mobile/app.json": "d0e73850091ce25e00079a3568fc020928f989e36200821c0f90b10b3f295694",
         "traxettle-rush/firestore.rules": "9388eded24ecc48852b4fdfdae0164ec13f09692d70cab8ef78089a0179b0ab1",
         "traxettle-rush/libraries/shared/src/expense-visibility.ts": "ef984d8f4f3146da6521d3296dc5b38c6cff4dcdfd3d44b000dcc78810293a58",
         "traxettle-rush/scripts/local-dev/bootstrap.sh": "a21b0f2ceab61fd6905b3abdf87f4f32a8391e5a192c2d7d9dd1f039a5c67d5b",
         "traxettle-rush/storage.rules": "22b6d7bf50a4abaf96057c96550cfdf2286b0ffeb5fe34e2a4e3cebd30f31a07"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "02-architecture/08-realtime.md": {
       "criticality": "high",
@@ -677,19 +679,19 @@
         "traxettle-rush/apps/web/src/hooks/useSocket.ts",
         "traxettle-rush/apps/mobile/src/hooks/useSocket.ts"
       ],
-      "digest": "97c02f2da15b68568c0e1e69723037d6ccad6d593022b97333cb228d3121e977",
+      "digest": "8f836d52f31fcffe02fd03796d23a0ca135ee3797643c96c18ae8ab633dc5d08",
       "fileHashes": {
         "traxettle-rush/apps/api/src/config/websocket.ts": "1caa5437d76914906f162b7e4d3a86004d9e617df77225b53eda2ce7d291dcc8",
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
         "traxettle-rush/apps/api/src/routes/expenses.ts": "4f515fcbe9f3d98d96ba672cf389d8492cc121d3078e48551ea7d8b231adf572",
-        "traxettle-rush/apps/api/src/routes/groups.ts": "077e94f53b5973664e21bfb1537b4308af6904c61962acf83fa19229e82323e2",
-        "traxettle-rush/apps/api/src/routes/invitations.ts": "a17f02479be9bacfd68bcd03947d800fc296d4900df2f998b1c5052fabe8f75c",
+        "traxettle-rush/apps/api/src/routes/groups.ts": "757faf03eeb733e63a8724124877a3f90a2c7616180377b033823edad2e8a635",
+        "traxettle-rush/apps/api/src/routes/invitations.ts": "1e2a484d4b681597755ea65eed56bf713bc4fd15a5b65634c7f6a50264c2dd2c",
         "traxettle-rush/apps/api/src/routes/pools.ts": "39661a0da644e19a28e2fd52a84a07eefa88ba3f535b2a748e9124a6176a1810",
-        "traxettle-rush/apps/api/src/routes/settlements.ts": "2517c6a81361c7e60353f43e4a1d24669ccb8636105b8e4d37f5050fd26c664b",
+        "traxettle-rush/apps/api/src/routes/settlements.ts": "d241ba1ab9a436f594aae0f521796f897358b9aa2ca5172df123a09ae91d5722",
         "traxettle-rush/apps/mobile/src/hooks/useSocket.ts": "a6998664c7f2c8a4af41557a0704de2d76b13132d60a02e3b1057da32622bedc",
         "traxettle-rush/apps/web/src/hooks/useSocket.ts": "44bf184da2f6ae171d97adc9a577bcf2388cfad95e6b92197fdd2d4a4e2546bb"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/00-environments.md": {
       "criticality": "critical",
@@ -709,16 +711,16 @@
         "traxettle-rush/apps/mobile/release-versions.json",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts"
       ],
-      "digest": "94579b1fd44f2f8a9fe6c59b2ff2f450289f61eca4be4dbd32c79cd1aec544e4",
+      "digest": "9cdc410a3a1683c6792702a6d67264f863ac96fe9f336ba4edf931d7a5da1571",
       "fileHashes": {
         "traxettle-app/docs/utility/ENVIRONMENT_SETUP.md": "52eafe841fb1db80732e2ffbea5ca681dcfe992d89d0099aee8e62069937c247",
         "traxettle-rush/.env.example": "375c1d7cab6cbaa389c7ca319c0ed4c1a6a1dfd76ed3bbfaebb0eda3c4ddf245",
         "traxettle-rush/.firebaserc": "76aa2605975c68166fdfc36127702be994249f0e393a3d47c6b7149f03cab1d5",
-        "traxettle-rush/apps/api/src/config/firebase.ts": "0f56c288eeb43a3d2f4743615659b22debe4fa12763c83c3b597d45f0f2f4ed3",
+        "traxettle-rush/apps/api/src/config/firebase.ts": "2cf7d093285d571e6925b0d5314b8378119ffcccec9a62d58a5034a54528c73d",
         "traxettle-rush/apps/api/src/index.ts": "d7f1417fa48184aad1a810ef7f0ff3fcbd586d99327babc41353be0af616742a",
-        "traxettle-rush/apps/api/src/middleware/auth.ts": "dec27d2c55400bddf6b12a92644b59e0496f3992eb1cd6a01d392a7d871b4015",
+        "traxettle-rush/apps/api/src/middleware/auth.ts": "5a71a8a7e7e5529ff9a7a32a9ba53e36020e78499106ac8be59a697b4d013ce5",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts": "bc075375faedb0f110c0ffe15ffee083dda50f48811cad72e126213e9d153642",
-        "traxettle-rush/apps/mobile/release-versions.json": "c94a2115be6f227d13142e268c4cca85f94138799617044fbbbfec8af5fc4d3a",
+        "traxettle-rush/apps/mobile/release-versions.json": "28141a941208e1e78fbb370eb4ab5b12fb805c545425c9de4e052cf94700300b",
         "traxettle-rush/apps/mobile/src/config/env.ts": "afa643edd3b90254efea3186a9675c71650aa84d31d94855661d5c96679959f8",
         "traxettle-rush/apps/mobile/src/config/runtime.ts": "ee9d4630ec216603ffa86684fe30d34f3173d741e7a24baeafadffd9870e1041",
         "traxettle-rush/firebase.json": "831ccabf3cf4606343c193089cc913f66ae64b17d73b456ae96590555b0c2ddd",
@@ -732,7 +734,7 @@
         "traxettle-rush/scripts/local-dev/bootstrap.sh": "a21b0f2ceab61fd6905b3abdf87f4f32a8391e5a192c2d7d9dd1f039a5c67d5b",
         "traxettle-rush/scripts/local-dev/pool-smoke.mjs": "70e2cbfaf5b8972c9fa1fd320a1e803fcdd87bea07d11136b12851702059c380"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/01-local-development.md": {
       "criticality": "critical",
@@ -751,13 +753,13 @@
         "traxettle-app/docs/runbook/COMMAND_REFERENCE.md",
         "traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md"
       ],
-      "digest": "cab7c8912b044e1eb6a4d5c7919e1aae8fed2bcbd80df685fad8e5e868185a68",
+      "digest": "ddce07e2fb44147ecd483ee1d5ddd292be5a45fb2495862d85301f3c7f7a3162",
       "fileHashes": {
         "traxettle-app/docs/runbook/COMMAND_REFERENCE.md": "aa6be283eaab3957753c4f4028ba47a21ca02196cfe373a7818f2b0e1e6798a6",
         "traxettle-app/docs/runbook/LOCAL_DEVELOPMENT.md": "5305833ad710a8190a0eea91128a72d12d1a9c3551aab208b5dd6b4cc8a0eb52",
         "traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md": "a511d27e47aa316876e9fe712110303ae22f2d740d865b4b11facc701f890aa8",
-        "traxettle-rush/apps/api/package.json": "f05925213570c1f163afaf920e8f5f96ffb9f71a0bfbd0f650ffd03a363f4312",
-        "traxettle-rush/apps/mobile/package.json": "aecf9b9d083c08fbfda67be8827b76d0ac3c9201153377a9bf4ac1201bd06bc7",
+        "traxettle-rush/apps/api/package.json": "14ac9c375ff4744d96316169dc3bcddb3cb2f8b481a3b881f009fd0073916894",
+        "traxettle-rush/apps/mobile/package.json": "debab49fcc1b3cab62bd656f94c7f8d4a98904f0eea1e92b90ca158480d91780",
         "traxettle-rush/apps/web/package.json": "bb7574ace0726858281239ad63187fdb093490c44e2c556faae69d497d93fcf8",
         "traxettle-rush/common/config/rush/command-line.json": "caf8d2fbd110370895b73e15639a090ebacedb9e777de8ee0464b1ee34116d1c",
         "traxettle-rush/libraries/shared/package.json": "5b02cb4813feae1404ee7a1428914455d68993dd1f829fa6b92fe7cc7e0d9852",
@@ -776,7 +778,7 @@
         "traxettle-rush/scripts/local-dev/bootstrap.sh": "a21b0f2ceab61fd6905b3abdf87f4f32a8391e5a192c2d7d9dd1f039a5c67d5b",
         "traxettle-rush/scripts/local-dev/pool-smoke.mjs": "70e2cbfaf5b8972c9fa1fd320a1e803fcdd87bea07d11136b12851702059c380"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/02-staging-verification-guide.md": {
       "criticality": "critical",
@@ -799,10 +801,10 @@
         "traxettle-rush/apps/mobile/scripts/version.mts",
         "traxettle-rush/libraries/shared/src/pool-ui.ts"
       ],
-      "digest": "12ef715c0802c01cfd3c664579a44ebe54f9d0c71083209ff159bac91f2a3b07",
+      "digest": "256685f69fe55927fe1b182fe196fac2f8f4ba4209394500f0dad1d313b5aa11",
       "fileHashes": {
         "traxettle-rush/apps/mobile/eas.json": "40b282a2c74e099bb97e41566b30666fc4bea269837d3983e149d75aaf2d6873",
-        "traxettle-rush/apps/mobile/package.json": "aecf9b9d083c08fbfda67be8827b76d0ac3c9201153377a9bf4ac1201bd06bc7",
+        "traxettle-rush/apps/mobile/package.json": "debab49fcc1b3cab62bd656f94c7f8d4a98904f0eea1e92b90ca158480d91780",
         "traxettle-rush/apps/mobile/scripts/build-android.sh": "6054177499b6e67fe41647c4dd6d9fdcdf93afacb3f705217889c4779098d4ae",
         "traxettle-rush/apps/mobile/scripts/build-ios.sh": "a861210b5675cfd6a0c9b6ffc9eac449343cc4f98368ffad4f46a90c29f14678",
         "traxettle-rush/apps/mobile/scripts/version.mts": "28bc2695fe652f5a1d6e3f0f232f84904168db7b0339a076abc5cc86f5146a01",
@@ -810,7 +812,7 @@
         "traxettle-rush/apps/mobile/src/config/env.ts": "afa643edd3b90254efea3186a9675c71650aa84d31d94855661d5c96679959f8",
         "traxettle-rush/apps/mobile/src/config/runtime.ts": "ee9d4630ec216603ffa86684fe30d34f3173d741e7a24baeafadffd9870e1041",
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77",
-        "traxettle-rush/scripts/api-deployment/deploy-staging.sh": "9810175ce3496696a360c4cb8d72daa66898fef33af234b8cf6704adc6f59d5c",
+        "traxettle-rush/scripts/api-deployment/deploy-staging.sh": "d96f28c292d8b3eb143187a057bf9d80bafefac16ed69b96451eff9d7dbc76f8",
         "traxettle-rush/scripts/local-dev/03_real_mobile.sh": "34ccbf49850dd18f1cf13fe8c42bece7e8cbdb560c6a6e16b93f1bf9ebee167b",
         "traxettle-rush/scripts/local-dev/04_real_web.sh": "abb008c1eb39b83f224a5b3b7b00497eaf8c5e81eb18b836e7a3042952c568ca",
         "traxettle-rush/scripts/local-dev/05_set-flags.sh": "3e1ffd1e1a6e00b4fc66580b76db5b3e7233176fd6cfa86c810b1a37bd45d31a",
@@ -818,7 +820,7 @@
         "traxettle-rush/scripts/local-dev/bootstrap.sh": "a21b0f2ceab61fd6905b3abdf87f4f32a8391e5a192c2d7d9dd1f039a5c67d5b",
         "traxettle-rush/scripts/local-dev/pool-smoke.mjs": "70e2cbfaf5b8972c9fa1fd320a1e803fcdd87bea07d11136b12851702059c380"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/03-staging-test-scenarios.md": {
       "criticality": "critical",
@@ -859,7 +861,7 @@
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a",
         "traxettle-rush/scripts/local-dev/pool-smoke.mjs": "70e2cbfaf5b8972c9fa1fd320a1e803fcdd87bea07d11136b12851702059c380"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/04-build-and-release.md": {
       "criticality": "critical",
@@ -885,19 +887,19 @@
         "traxettle-app/docs/deployment/RELEASE_1.2.2_CHECKLIST.md",
         "traxettle-rush/apps/mobile/scripts/ios-signing-info.sh"
       ],
-      "digest": "ca3a2650f81675fb45cc2b92b19394228d76d86f2295b8c76aa3b1b1e140db32",
+      "digest": "0bc1bdc8d52600c3c803b1e3d431776d8aaa6ed19970dc2e92f4d6451685cb8a",
       "fileHashes": {
         ".github/workflows/ci.yml": "848f7a8aa6c0c4f9c5d2b720107bb5acaff17da64fdf81f9326d63bc2702f349",
-        "traxettle-app/docs/deployment/DEPLOYMENT_CHANNELS.md": "8ca0c0a658befe2907ed50b35e2d5118af75646771e82855f966fd68d6cae65c",
+        "traxettle-app/docs/deployment/DEPLOYMENT_CHANNELS.md": "14f5da88dd441eec9219927893a322b11757b3a8bfd7c46a6910a3d77db0996d",
         "traxettle-app/docs/deployment/FIRST_RELEASE_CHECKLIST.md": "e790272c8676950565da2f47065dd2607d0dd360e69bbc04969bf844b12ac708",
         "traxettle-app/docs/deployment/RELEASE_1.2.2_CHECKLIST.md": "7cad6f696f0268d569e7219c52dc246e2d4775bf8f1c8b4cf818b3fd4f1858cf",
         "traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md": "a511d27e47aa316876e9fe712110303ae22f2d740d865b4b11facc701f890aa8",
         "traxettle-app/docs/utility/EXPO_58_IOS_27_UPGRADE_PLAN.md": "7c9a248dbf75dbbe09d6b0f6446e288ae77ea120471cdc8798201b5014a89417",
-        "traxettle-rush/apps/mobile/app.json": "ae5ebfc141c6fe1583df7f372ebe38d4734116da5990ce36b0d64055c3b8c628",
+        "traxettle-rush/apps/mobile/app.json": "d0e73850091ce25e00079a3568fc020928f989e36200821c0f90b10b3f295694",
         "traxettle-rush/apps/mobile/eas.json": "40b282a2c74e099bb97e41566b30666fc4bea269837d3983e149d75aaf2d6873",
-        "traxettle-rush/apps/mobile/package.json": "aecf9b9d083c08fbfda67be8827b76d0ac3c9201153377a9bf4ac1201bd06bc7",
+        "traxettle-rush/apps/mobile/package.json": "debab49fcc1b3cab62bd656f94c7f8d4a98904f0eea1e92b90ca158480d91780",
         "traxettle-rush/apps/mobile/plugins/ios-release-signing.js": "d35daaeb11dd99dcd666ae231fc1b620c2a5c443f8cad7edd3c124c83ca9f570",
-        "traxettle-rush/apps/mobile/release-versions.json": "c94a2115be6f227d13142e268c4cca85f94138799617044fbbbfec8af5fc4d3a",
+        "traxettle-rush/apps/mobile/release-versions.json": "28141a941208e1e78fbb370eb4ab5b12fb805c545425c9de4e052cf94700300b",
         "traxettle-rush/apps/mobile/scripts/build-android.sh": "6054177499b6e67fe41647c4dd6d9fdcdf93afacb3f705217889c4779098d4ae",
         "traxettle-rush/apps/mobile/scripts/build-ios.sh": "a861210b5675cfd6a0c9b6ffc9eac449343cc4f98368ffad4f46a90c29f14678",
         "traxettle-rush/apps/mobile/scripts/ios-signing-info.sh": "6e60a820a4f91073a3704ef534adacaecb72700b0089f34854194e269c47f4b9",
@@ -907,7 +909,7 @@
         "traxettle-rush/scripts/local-dev/06_staging_mobile.sh": "9fe6cc1ce7310994f1e7f6c66d167a6d705f06c4d3cdec20b6a81a8dc149bfa9",
         "traxettle-rush/scripts/revenuecat/load-rc-config.sh": "d1c6ef0fe1b99bfc86c25e64765af5950445f55417f5db4ca2c225759cf8eac2"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/05-deployment.md": {
       "criticality": "high",
@@ -921,7 +923,7 @@
         "traxettle-rush/firebase.json",
         "traxettle-app/docs/deployment/DEPLOYMENT_RUNBOOK.md"
       ],
-      "digest": "355378c4518a96b5c5301cf46025ff36d11ae7481f7c438717dc1cb571cd2d7a",
+      "digest": "2a2c912d125ff60d53d93f65bfb83fb8cf6a77826c7ff45357b8983bb82f8c96",
       "fileHashes": {
         "traxettle-app/docs/deployment/DEPLOYMENT_RUNBOOK.md": "bfc767c0b4fcb9faa342c08a35b14f08bc36e876b5823bb894dbb6ad8945b150",
         "traxettle-rush/Dockerfile": "3f088ae26836933b996f8aedbf8cbbfd128b06694c970b4a24e0590ed45104f8",
@@ -931,9 +933,10 @@
         "traxettle-rush/scripts/api-deployment/configure-prod.sh": "0b89cbb023cb546aa1fcc11bca4929540cdf1812862d1e8735fd59db2bb75919",
         "traxettle-rush/scripts/api-deployment/configure-staging.sh": "77c89923b14fff259795fff544d43fd7b421adea8a0ebea627ee24e559d8013b",
         "traxettle-rush/scripts/api-deployment/deploy-prod-gmail.sh": "6cacc6991028e0de356e89ccced656e29647467297464acab1917106849496b1",
-        "traxettle-rush/scripts/api-deployment/deploy-prod.sh": "f550c277ec09cb811f60a3ddb7f7d6306fc86b689d46b26984d8d77474797bbb",
+        "traxettle-rush/scripts/api-deployment/deploy-prod.sh": "ef21b8cb79c6c565b80adcdb468717facc212948ab7a621e7dd81b5bc575db29",
         "traxettle-rush/scripts/api-deployment/deploy-staging-gmail.sh": "1e670e85176ef4802f32318e577de5dda3d8fe2fb8ba36a97f8aa199b35e0017",
-        "traxettle-rush/scripts/api-deployment/deploy-staging.sh": "9810175ce3496696a360c4cb8d72daa66898fef33af234b8cf6704adc6f59d5c",
+        "traxettle-rush/scripts/api-deployment/deploy-staging.sh": "d96f28c292d8b3eb143187a057bf9d80bafefac16ed69b96451eff9d7dbc76f8",
+        "traxettle-rush/scripts/api-deployment/google-client-ids.sh": "85bdf90540e9c0c912037546be6958e5d57ff13d0cf49d905cedc597d9c8ea3c",
         "traxettle-rush/scripts/api-deployment/smtp_local.properties.example": "b2cae0c77117883b95c9fc09f1a8126130671ed07c95ce285e5a20f0bf53ac42",
         "traxettle-rush/scripts/api-deployment/smtp_prod.local.properties": "bb3f94f861b1c25ad281edf2c0e09c6c60a570b61fbfe3d6e1cf2e32fbbf8680",
         "traxettle-rush/scripts/api-deployment/smtp_staging.local.properties": "f4ec8af7027643f100846f0e8b43717c3971d583ce6f1514643fc50d07311cca",
@@ -947,7 +950,7 @@
         "traxettle-rush/scripts/web-deployment/deploy-web-prod.sh": "d86c87a547da616793964f0367aa14c2a4f4c6c68d4998d390bc18bd48eddf82",
         "traxettle-rush/scripts/web-deployment/deploy-web-staging.sh": "eaae988b863fec0d646893b212240a7058f6e5bb383963eb8f9726f68210384e"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/06-testing-and-qa.md": {
       "criticality": "high",
@@ -970,26 +973,29 @@
         "traxettle-app/docs/runbook/EXPO_58_HAND_TEST.md",
         "traxettle-rush/apps/mobile/maestro/subflows"
       ],
-      "digest": "de05197e1cc885c28c0f11c2cb5e2eed529e3af9a63c045467c50973470d8e9e",
+      "digest": "b1ceae3454a62297e08890cf8d14f976b04f1137010b79e41a25184d3c25c03e",
       "fileHashes": {
         ".github/workflows/ci.yml": "848f7a8aa6c0c4f9c5d2b720107bb5acaff17da64fdf81f9326d63bc2702f349",
         "traxettle-app/docs/runbook/EXPO_58_HAND_TEST.md": "c278af937624a845931580864383190ecb2a98a141fa76584b3aa6310a065090",
         "traxettle-app/docs/runbook/REGRESSION_SUITE.md": "8bc33e1ba9841ff0e54e3fb918bc655eedbb9a230b9b1e32b0da6cb1eb1f6632",
-        "traxettle-rush/apps/api/src/__tests__/config/firebase.test.ts": "ee756a2d8799ebbc931d13129b13e9002a4a11677ec807fddd065c070eb3b6e5",
+        "traxettle-rush/apps/api/src/__tests__/config/environment.test.ts": "03c5bde0732508e124dcd674f8360fb4af2b9016e0bfa1c3b07cbfb5b85e7590",
+        "traxettle-rush/apps/api/src/__tests__/config/firebase.test.ts": "fcd85c15d836546c50f1b8e5f3eab85b1a357803221092f51ee6b4cc1ca33c5c",
         "traxettle-rush/apps/api/src/__tests__/config/websocket.test.ts": "e4f0cf25737f47844c0a9116ed686fa2d1928ed2ea74772b822d2cbb98f4c29e",
         "traxettle-rush/apps/api/src/__tests__/helpers/memoryFirestore.ts": "ac6f0b2e8d76195f12569ecdaecae45e171490bfe08a8d30bcabc56ce7608b82",
         "traxettle-rush/apps/api/src/__tests__/helpers/poolHarness.ts": "f68124744e24ec4f5777e3a26ec4cbfa536138107b2a80a43a1768a66e0882f4",
         "traxettle-rush/apps/api/src/__tests__/middleware/auth.test.ts": "d059d736fd0b25cbaa045023883d290930f00ca2fea6d462fa07092ca4ab0670",
-        "traxettle-rush/apps/api/src/__tests__/regression.test.ts": "98f41c6e9c990db792c55655b2377e193a10b8f6854a99150963b5bdab99078c",
+        "traxettle-rush/apps/api/src/__tests__/regression.test.ts": "30fa33343ffc5264bf8f2a893e767b4bebe99aaefa9968cb8a68fbbe49f13183",
         "traxettle-rush/apps/api/src/__tests__/routes/auth.apple.test.ts": "acb9c957eb52ac116cbb73d4ccba8a2d4aa506b54ec63579ea1a013d591aa95e",
+        "traxettle-rush/apps/api/src/__tests__/routes/auth.google.test.ts": "10970b711292a08a6a8345fed1052679ce04d197bc8f36b575b02fb235e35017",
         "traxettle-rush/apps/api/src/__tests__/routes/billing.test.ts": "2708ea31d9ec8cefe334ab8f6c9dbb9b6cc8cbcec965433e4b85c2ca38ba36b2",
+        "traxettle-rush/apps/api/src/__tests__/routes/event-scoped-reads.test.ts": "318dce8e29c5670352bfbeac2352d3aa0d1d80387c5338fda45b5a298cf5b792",
         "traxettle-rush/apps/api/src/__tests__/routes/events.pro-gating.test.ts": "42a2c84c099819c1c7c4fa3a0ad57d2a1ae7dff4fc207cc2189b305c186df930",
-        "traxettle-rush/apps/api/src/__tests__/routes/events.test.ts": "1cc8542d07a6a2417f3721b72eae5649c72592c3ddf9109a1fc8f29c62443256",
+        "traxettle-rush/apps/api/src/__tests__/routes/events.test.ts": "ee3d03d5f44d9bde5ae9c7c712dcab0dac0a5a3b398921c0552b46f4ad10e1ff",
         "traxettle-rush/apps/api/src/__tests__/routes/expenses.test.ts": "71365907d0f6343d88df1ef199f74d8c1cdfb37caeb05084da04d92b5574ecc3",
-        "traxettle-rush/apps/api/src/__tests__/routes/groups.test.ts": "5dda8ac61e47e0ef5d50f19c400bf4decc14317b37da821b71b6184c3af35e78",
+        "traxettle-rush/apps/api/src/__tests__/routes/groups.test.ts": "23c98ed940cb950a4f0cda43e94cef18164e6c21ba405198dd6a331686923bff",
         "traxettle-rush/apps/api/src/__tests__/routes/health.test.ts": "5f5ffda68342e4c4d778d64e7a717f3cd6435aae6e0c3a6c678d16a53d75ba2c",
         "traxettle-rush/apps/api/src/__tests__/routes/internal-entitlements.test.ts": "2c845f2845d20e5d3f9a20be79989420a5fde582e85cb5c694bf21946bb464d3",
-        "traxettle-rush/apps/api/src/__tests__/routes/invitations.test.ts": "b72c2baa00f2ab2cd63958b3b02006ef1cb1a46536ba8f3ff4cb7732603993ed",
+        "traxettle-rush/apps/api/src/__tests__/routes/invitations.test.ts": "21e500b2af836997ae05196eec80620cc4d870746625e4f38f293431702efb95",
         "traxettle-rush/apps/api/src/__tests__/routes/pools.advances.test.ts": "f71266b742fd0c28c4d2b676bfa15cd0b3efd1c73bc8126c84d9cb4cbd500b69",
         "traxettle-rush/apps/api/src/__tests__/routes/pools.flows.test.ts": "831c433754c7a975e8ec28166e99b0eaf1b49c3d0bd5ab30cf1882a9d1052d82",
         "traxettle-rush/apps/api/src/__tests__/routes/pools.phase3.test.ts": "1e8de5b283577e891b0f6e0172cfc22aa51d16e9cd03dc1eaa1f2266289e2cf2",
@@ -1000,13 +1006,14 @@
         "traxettle-rush/apps/api/src/__tests__/services/account-deletion.service.test.ts": "0dfe083d8ab0e566383699874a1af9d735c4620007a7407a7f196d91c7d06306",
         "traxettle-rush/apps/api/src/__tests__/services/apple-auth.service.test.ts": "7847b3e786c83b7748f87f2a3cd306ad2ee34436173eb6bee473603854fea1c3",
         "traxettle-rush/apps/api/src/__tests__/services/auth.apple.test.ts": "01af758407023cbf4a8db7c93da2107e4b98df58992383aae5b4856094ba9b1d",
-        "traxettle-rush/apps/api/src/__tests__/services/auth.service.test.ts": "f8180a1c07812aafb845722921b520d951103947024a1f967a60f03989d7fed9",
+        "traxettle-rush/apps/api/src/__tests__/services/auth.service.test.ts": "182620b88a3b01bbf71c440f2092d09f79ee363a00ece7cb964a1fb24a1e0227",
         "traxettle-rush/apps/api/src/__tests__/services/billing-events.service.test.ts": "94c7ad25f31179425ee675a17a1d63ff1643151692218bb64b1e724535770bbd",
         "traxettle-rush/apps/api/src/__tests__/services/email.service.test.ts": "9f314a63ee5f76040cfca03d201f861e79022c24e1530dbc97308481903cfeed",
         "traxettle-rush/apps/api/src/__tests__/services/entitlement.service.test.ts": "a7631482ed3b323d49bf8c94d51041c5e1459b5c7dfa1f3bf81835e82ae92de7",
         "traxettle-rush/apps/api/src/__tests__/services/event.service.test.ts": "a1eb36b976a0eb09f8b0283d0f864045eb87bd4d7b754ba1f07f06d14154c34f",
         "traxettle-rush/apps/api/src/__tests__/services/expense.service.test.ts": "ae2f0d412875f463ac97bb8528286ba7c1b88db1fdb8bc61ff2bf9b50079ffeb",
         "traxettle-rush/apps/api/src/__tests__/services/fx-rate.service.test.ts": "028d0df7758f6eea148564f015620231592051f820d77003e6fb2954fa3b0d4c",
+        "traxettle-rush/apps/api/src/__tests__/services/google-auth.service.test.ts": "13b64cc3e607bfac4315ad01230f59aec7985f11dd1f57eb87c5de31e6713829",
         "traxettle-rush/apps/api/src/__tests__/services/group.service.test.ts": "f93dc115025acb6fdaa40c3f6658ba6a9c883d6322a21546fb70f3b352c98774",
         "traxettle-rush/apps/api/src/__tests__/services/invitation.service.test.ts": "00d950d2d91f012a1f9f230d7220a8b30668875101210ec700e6342500ee1bb7",
         "traxettle-rush/apps/api/src/__tests__/services/payment.service.test.ts": "823f7f35a28bd2f707fbf2a5d5c13fd57735f1320a94add49738270a7190ebbf",
@@ -1022,8 +1029,8 @@
         "traxettle-rush/apps/api/src/__tests__/utils/expense-order.test.ts": "816af499d73668c45b6b516cff895ab10a8bceaaee1779a996104b8b9410b45c",
         "traxettle-rush/apps/api/src/__tests__/utils/firestore-merge.test.ts": "042520b971886f68f4c4bdea8a14c661263eb8fa410430c9e26b88e148c014a8",
         "traxettle-rush/apps/api/src/__tests__/utils/notification-helper.test.ts": "28a0ab2100ee3e760a8709fac1b46f24f94d06221cb73fd9dddbdddb698043d8",
-        "traxettle-rush/apps/mobile/maestro/README.md": "eddb1bf91bb0fd7706e37bf1ac9bfa4b9e6fa3f679d38e76b10fe0c2fa97236c",
-        "traxettle-rush/apps/mobile/maestro/flows/auth/auth-and-profile.yaml": "7a4ae490a4f3e6179520ef7847e23969f10ad420bf76b60f6376d401f27bb0e7",
+        "traxettle-rush/apps/mobile/maestro/README.md": "038f34ba350ff2afdfa4688d0cda7ee7ab45fda4237200c87e7772ecdcb43092",
+        "traxettle-rush/apps/mobile/maestro/flows/auth/auth-and-profile.yaml": "cb8e8621999cb1c20f8a7e1f8fc39237b48c73fe6ad18ed14beb4f58e717538b",
         "traxettle-rush/apps/mobile/maestro/flows/config.yaml": "43f944b2bec3d929baa7027ca2460e5adc7d021825945fd7929eb63eba2c787e",
         "traxettle-rush/apps/mobile/maestro/flows/events/any-currency.yaml": "639fcbe749ef81385c024d7172d284ce8c7b4c3069afa7a6f0478a2e40c8ea15",
         "traxettle-rush/apps/mobile/maestro/flows/events/create-and-manage.yaml": "4bb8bd601608f0cd16773a22ea441ff3878768e8b41c7c4a801bc89137f6614a",
@@ -1039,7 +1046,7 @@
         "traxettle-rush/apps/mobile/maestro/scripts/capture-screenshots.sh": "7d0375a0ce528bdbb826966f3ea6bd78238514b5d0dd560d7ef6c4416c116add",
         "traxettle-rush/apps/mobile/maestro/scripts/cleanup-firebase-maestro.js": "8cc4400266338688a117f21b06c84d141ea553c818ff0455f0c3de99724444ed",
         "traxettle-rush/apps/mobile/maestro/scripts/png-orientation.js": "1b9f57150a2443720487997dcaab99e580e821d1676c488835b4c654f14e6733",
-        "traxettle-rush/apps/mobile/maestro/scripts/run-maestro.sh": "eca4d289ae030ca62b2e284ac53e79afb3ddb4f5574c7eaefc00900166172ccf",
+        "traxettle-rush/apps/mobile/maestro/scripts/run-maestro.sh": "47c7094606038eed227a85431841b2e75f8051e88829f8fb00127c153635a21c",
         "traxettle-rush/apps/mobile/maestro/scripts/seed-screenshots.js": "24b2b38ee10dd0740dd423b46c87a7e9335a514ddd87a3d3a19b81cbb339e946",
         "traxettle-rush/apps/mobile/maestro/scripts/user-id.js": "34ce1dbb8a715db0ea5a8e89cc10c95cd1b8113c113a2a8c2d37644f56fae915",
         "traxettle-rush/apps/mobile/maestro/subflows/accept-invitation.yaml": "49f3923cfb49c041016fc7a7080ddd4a2af99c5cfbe00f813bc592df2a48b203",
@@ -1059,10 +1066,12 @@
         "traxettle-rush/apps/mobile/src/__tests__/App.test.tsx": "216df4c8a22d6a8f864f90719f9bb573afb466ebe21a7b2187c8fbeb793c567c",
         "traxettle-rush/apps/mobile/src/__tests__/__snapshots__/theme.test.ts.snap": "11c3b4fb7f1baf27f90d038e266f053819569a3b883115454d08f9afbe1f6643",
         "traxettle-rush/apps/mobile/src/__tests__/api.test.ts": "364c5f36b20a4c3c329d795ebb8cd996e1dabf98256cfee0e96770bc4e55bfa6",
+        "traxettle-rush/apps/mobile/src/__tests__/backendLabel.test.ts": "d9b8b7d5fca5ddfbb3ddec40078d6faff43bcdb000ba79437def7125de3d37d0",
         "traxettle-rush/apps/mobile/src/__tests__/components/CurrencyChooser.test.tsx": "fae500c1b4be08ce4418d21d674e8c982f18e9a1a333d8f7b345628f5abfea0b",
         "traxettle-rush/apps/mobile/src/__tests__/components/FundingStepView.test.tsx": "1dac56738918c9ccec0503f02b29c67c9ea335d16dbb8a972ffcda6a3191bb48",
+        "traxettle-rush/apps/mobile/src/__tests__/components/KeyboardAvoidingSheet.test.tsx": "45d1cc020d9b2ebc8ab2a3bb72deaac2a1ea9d149c5e72680cd68159b935823c",
         "traxettle-rush/apps/mobile/src/__tests__/context/AuthContext.override.test.tsx": "5ac450b0a7a96b5da08027dc81f05b648beb273f509e80143df36001549516df",
-        "traxettle-rush/apps/mobile/src/__tests__/context/AuthContext.test.tsx": "30190a52c8dc29a438dee747a1c49102340c70316859fa8e20577b538a9e4740",
+        "traxettle-rush/apps/mobile/src/__tests__/context/AuthContext.test.tsx": "58ce42ac1d9db26ea001844b0b1835ee550bceacb63dbce9ccb3675eee2dc05d",
         "traxettle-rush/apps/mobile/src/__tests__/context/FeedbackContext.test.tsx": "ae5ca0c74e6c3db5c6becccddeaa92968abde02adbc7efe689a37fa07aa76089",
         "traxettle-rush/apps/mobile/src/__tests__/context/PurchaseContext.test.tsx": "ca3d17b74b77ef35125e8f73377e9acc44c2d4d01b0713aa98cc054460edcb74",
         "traxettle-rush/apps/mobile/src/__tests__/context/ThemeContext.test.tsx": "def62196079b6f792c65d8dd92a368b0fe412508ecc6e84597b181932f7086dc",
@@ -1075,9 +1084,10 @@
         "traxettle-rush/apps/mobile/src/__tests__/runtime.test.ts": "f32243dc48e990a2fd4657d944225cc82d69572f74c2e4445e8c66aa5acc585d",
         "traxettle-rush/apps/mobile/src/__tests__/screens/CreateEventScreen.test.tsx": "e4fb6b9b4fd0c5d3b04219319fea6304082c46636f0b25e8ee66f3c6bfaa1d75",
         "traxettle-rush/apps/mobile/src/__tests__/screens/LoginScreen.test.tsx": "e2476e2769b4b62d98f28e544d92ed08b3d79e5ea905543a90efdeb9018e6743",
-        "traxettle-rush/apps/mobile/src/__tests__/screens/PinScreens.test.tsx": "a7ba2b496abb3804dcda82bfe202848666448a743176d350046aa939fdaddadc",
+        "traxettle-rush/apps/mobile/src/__tests__/screens/PinScreens.test.tsx": "511c6f09e83bdbcac739cd6d70a889b752ef31af68f7a98064e8fba17edfdae6",
         "traxettle-rush/apps/mobile/src/__tests__/screens/PoolScreen.test.tsx": "2fdf405f81c422298695642ee8c595c0d6fa5e1a3558a30ab532a004129d3745",
         "traxettle-rush/apps/mobile/src/__tests__/services/appleSignIn.test.ts": "97ab196a0a115b72f2622e7ade9022f781f977ff46d216c5bd82f72de7c220b1",
+        "traxettle-rush/apps/mobile/src/__tests__/services/local-session.test.ts": "69920cd6e64eec129bb6bcd19259e4ed3de4eea53b6969a47b1aa2bbf05b0d9f",
         "traxettle-rush/apps/mobile/src/__tests__/services/pool.test.ts": "f817ec533e3ce7ecf60f8b60055c0f237be10566c5182a244a4b8004d8e725e5",
         "traxettle-rush/apps/mobile/src/__tests__/services/purchases.test.ts": "1ff005f5bcb6b461bd0a7889c5e790806c2219cd272da6781b07335d258b69b9",
         "traxettle-rush/apps/mobile/src/__tests__/services/serverPro.test.ts": "8d50ebab46464203a1c095de31312a91d3bb09a86dc42280ee59063fe3027cfb",
@@ -1109,7 +1119,7 @@
         "traxettle-rush/e2e/tests/closed-events.spec.ts": "dad8a9c39e4fa6acc7231f145b1ccfec49c8ef65a1552722ae31079a2fef6035",
         "traxettle-rush/e2e/tests/currencies.spec.ts": "f5dec05a47a7405da8f15d10ee22e35cc21244d5fba6cab09143a8e7c8f327db",
         "traxettle-rush/e2e/tests/email-link.spec.ts": "7949316725123e5e6a1c59f69bd08bca403f29deff054a371ae06626dea87fa4",
-        "traxettle-rush/e2e/tests/event-detail.spec.ts": "9ae17ed34239a31f2568003b36385770aa31f0a0eb5abdd9396696b8af88ed07",
+        "traxettle-rush/e2e/tests/event-detail.spec.ts": "d42b418dad5a4bb27b678cda64bd3fd4bfe92a3585318570f387627eaa3e284e",
         "traxettle-rush/e2e/tests/event-edit-delete.spec.ts": "8d0036cfde342f281f4f0edd6aba4ae2b745a2646023eefc1c2912615461a1ee",
         "traxettle-rush/e2e/tests/events.spec.ts": "2aee89e8a024935d057d6b1679e5297ec9a528b4587d0c0f5cd78aaedf6e8c71",
         "traxettle-rush/e2e/tests/expense-lifecycle.spec.ts": "ff81c5061644dfd7eaedf23e50a663ba91031485e180481d96c4ee6991b4f987",
@@ -1134,7 +1144,7 @@
         "traxettle-rush/libraries/shared/src/__tests__/pool.test.ts": "03379cb800f6b889192b5e82cda062b690953deb7c7c7575d9719e6c85385839",
         "traxettle-rush/scripts/local-dev/pool-smoke.mjs": "70e2cbfaf5b8972c9fa1fd320a1e803fcdd87bea07d11136b12851702059c380"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "03-operations/07-troubleshooting.md": {
       "criticality": "normal",
@@ -1151,11 +1161,11 @@
         "traxettle-rush/e2e/playwright.config.ts",
         "traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md"
       ],
-      "digest": "6a8fd68ff5357b666bd8eeded4a49fb7c84df76efed24621e104e05dd2809c67",
+      "digest": "2507215ef83579b3c90bb3c3486f9573a3a1a0b5ed966ef59036c1045f54a18d",
       "fileHashes": {
         "traxettle-app/docs/runbook/XCODE_27_AND_MACOS_27.md": "a511d27e47aa316876e9fe712110303ae22f2d740d865b4b11facc701f890aa8",
-        "traxettle-rush/apps/api/src/config/firebase.ts": "0f56c288eeb43a3d2f4743615659b22debe4fa12763c83c3b597d45f0f2f4ed3",
-        "traxettle-rush/apps/api/src/middleware/auth.ts": "dec27d2c55400bddf6b12a92644b59e0496f3992eb1cd6a01d392a7d871b4015",
+        "traxettle-rush/apps/api/src/config/firebase.ts": "2cf7d093285d571e6925b0d5314b8378119ffcccec9a62d58a5034a54528c73d",
+        "traxettle-rush/apps/api/src/middleware/auth.ts": "5a71a8a7e7e5529ff9a7a32a9ba53e36020e78499106ac8be59a697b4d013ce5",
         "traxettle-rush/apps/api/src/services/pool.service.ts": "35cd892ed636a746f68ea0c9fb9eded475db52c580a8af0565dcabb2ed19d822",
         "traxettle-rush/apps/mobile/scripts/build-android.sh": "6054177499b6e67fe41647c4dd6d9fdcdf93afacb3f705217889c4779098d4ae",
         "traxettle-rush/apps/mobile/src/config/runtime.ts": "ee9d4630ec216603ffa86684fe30d34f3173d741e7a24baeafadffd9870e1041",
@@ -1164,7 +1174,7 @@
         "traxettle-rush/scripts/local-dev/03_real_mobile.sh": "34ccbf49850dd18f1cf13fe8c42bece7e8cbdb560c6a6e16b93f1bf9ebee167b",
         "traxettle-rush/scripts/local-dev/bootstrap.sh": "a21b0f2ceab61fd6905b3abdf87f4f32a8391e5a192c2d7d9dd1f039a5c67d5b"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "04-engineering/00-conventions.md": {
       "criticality": "normal",
@@ -1174,19 +1184,25 @@
         "traxettle-rush/apps/api/src/services/pool.service.ts",
         "traxettle-rush/libraries/shared/src/pool-math.ts",
         "traxettle-rush/apps/api/src/validation/pool.schemas.ts",
-        "traxettle-rush/.eslintrc.json",
-        "traxettle-rush/.gitignore"
+        "traxettle-rush/apps/api/.eslintrc.json",
+        "traxettle-rush/apps/web/eslint.config.mjs",
+        "traxettle-rush/tools/doctor-tool/eslint.config.mjs",
+        "traxettle-rush/.gitignore",
+        "traxettle-rush/apps/api/src/middleware/event-member.ts"
       ],
-      "digest": "2a938bbe4b1a2e5abd788885e5b4585fc11410636ac70815778f6898cb5cecc4",
+      "digest": "3beb7c700631a7349afabc1e4b8a160798673774344063574791ebc86abf764b",
       "fileHashes": {
-        "traxettle-rush/.eslintrc.json": "56f379a46f5bf71fc70bb2ddf30f1f91ee95660655205e126172f5b8eae0adbe",
         "traxettle-rush/.gitignore": "57d57d245c8a872f5a64a08da99a143ce7e024a068d8c3a481b009d7ec5a966d",
+        "traxettle-rush/apps/api/.eslintrc.json": "3531f57a8ab6f7df11eb74e39bd05abdbf83b6be45fe4745d65e0ec07925726b",
+        "traxettle-rush/apps/api/src/middleware/event-member.ts": "7ab9d126ea0fa02db4b171e487db631d51350cb84ad70ec0e78b2bbf5a4e355a",
         "traxettle-rush/apps/api/src/routes/pools.ts": "39661a0da644e19a28e2fd52a84a07eefa88ba3f535b2a748e9124a6176a1810",
         "traxettle-rush/apps/api/src/services/pool.service.ts": "35cd892ed636a746f68ea0c9fb9eded475db52c580a8af0565dcabb2ed19d822",
         "traxettle-rush/apps/api/src/validation/pool.schemas.ts": "f3c709be2b6cc106f90abc547a16d235e1248df5fd59cbdd07cfa4fd81bab3cc",
-        "traxettle-rush/libraries/shared/src/pool-math.ts": "c555b63682b2eb1da120d50768ba0a2163783b4108f7b8f1696197dd61141017"
+        "traxettle-rush/apps/web/eslint.config.mjs": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
+        "traxettle-rush/libraries/shared/src/pool-math.ts": "c555b63682b2eb1da120d50768ba0a2163783b4108f7b8f1696197dd61141017",
+        "traxettle-rush/tools/doctor-tool/eslint.config.mjs": "0a15da84727efcf1ef236db6885b06366742837b9ba0086540d2c4c2009ad5b3"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "04-engineering/01-change-playbooks.md": {
       "criticality": "high",
@@ -1199,25 +1215,27 @@
         "traxettle-rush/libraries/shared/src",
         "traxettle-rush/apps/web/src/components/pool",
         "traxettle-rush/apps/mobile/src/App.tsx",
-        "traxettle-rush/apps/mobile/src/components/pool/PoolViews.tsx"
+        "traxettle-rush/apps/mobile/src/components/pool/PoolViews.tsx",
+        "traxettle-rush/apps/api/src/middleware/event-member.ts"
       ],
-      "digest": "17a026a89a63d08ac365c6f008b283f26e81100216b15655bd70ed74cf2181a2",
+      "digest": "938fc6cf30549e79bd8c716d40c8d1b257cd3f6d34c78756b94a72f57c4f2a09",
       "fileHashes": {
         "traxettle-rush/apps/api/src/config/websocket.ts": "1caa5437d76914906f162b7e4d3a86004d9e617df77225b53eda2ce7d291dcc8",
-        "traxettle-rush/apps/api/src/routes/auth.ts": "889e9b313138d46483504054770307859d2ad9a730156eef70af4b4c39d1d5aa",
+        "traxettle-rush/apps/api/src/middleware/event-member.ts": "7ab9d126ea0fa02db4b171e487db631d51350cb84ad70ec0e78b2bbf5a4e355a",
+        "traxettle-rush/apps/api/src/routes/auth.ts": "7d25eb9a7545b6b9bc55f354e30b894bd0fe8160b580d1696f2f2d8e2be0c944",
         "traxettle-rush/apps/api/src/routes/billing.ts": "472d1280f6c538c1a320411bfa5a67c3378f159232d31d939b0864ded5af15d6",
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
         "traxettle-rush/apps/api/src/routes/expenses.ts": "4f515fcbe9f3d98d96ba672cf389d8492cc121d3078e48551ea7d8b231adf572",
-        "traxettle-rush/apps/api/src/routes/groups.ts": "077e94f53b5973664e21bfb1537b4308af6904c61962acf83fa19229e82323e2",
+        "traxettle-rush/apps/api/src/routes/groups.ts": "757faf03eeb733e63a8724124877a3f90a2c7616180377b033823edad2e8a635",
         "traxettle-rush/apps/api/src/routes/internal-entitlements.ts": "d61a368d6dc98e7b43134e402ca68f7d713683117f7b16d7d83eca70de217c61",
-        "traxettle-rush/apps/api/src/routes/invitations.ts": "a17f02479be9bacfd68bcd03947d800fc296d4900df2f998b1c5052fabe8f75c",
+        "traxettle-rush/apps/api/src/routes/invitations.ts": "1e2a484d4b681597755ea65eed56bf713bc4fd15a5b65634c7f6a50264c2dd2c",
         "traxettle-rush/apps/api/src/routes/pools.ts": "39661a0da644e19a28e2fd52a84a07eefa88ba3f535b2a748e9124a6176a1810",
-        "traxettle-rush/apps/api/src/routes/settlements.ts": "2517c6a81361c7e60353f43e4a1d24669ccb8636105b8e4d37f5050fd26c664b",
+        "traxettle-rush/apps/api/src/routes/settlements.ts": "d241ba1ab9a436f594aae0f521796f897358b9aa2ca5172df123a09ae91d5722",
         "traxettle-rush/apps/api/src/routes/uploads.ts": "db5e0f2e8eade97c3451c30157e822df0373100e3e81acbe9d56759ae2f41cbf",
         "traxettle-rush/apps/api/src/routes/users.ts": "c76ae843f509d27386b54bca398cd768d36cfd7d9269f10a9cf070841a66d721",
         "traxettle-rush/apps/api/src/services/account-deletion.service.ts": "cdfea354537cdc9220f85e7a66629aba039774e7a9ec7f5520bebec47a458acb",
         "traxettle-rush/apps/api/src/services/apple-auth.service.ts": "a66db04105f7c776ea866af9ff0874b863177025018cec5921774fa50a92f4d5",
-        "traxettle-rush/apps/api/src/services/auth.service.ts": "8b952d180f923e51da09a5db96110b9470e34aea8ea6414f5094d65ce2e7a7f9",
+        "traxettle-rush/apps/api/src/services/auth.service.ts": "d631b61a61eca0fde785a5712f7ba96583842dd5502196ff440f4003adccdaab",
         "traxettle-rush/apps/api/src/services/billing/billing-events.service.ts": "5f218dd91676f659e3e00868e2ef15b79e5e30b0eb03f2e0cbaf034f8d6254d1",
         "traxettle-rush/apps/api/src/services/billing/revenuecat.service.ts": "2aa2e4b15422dcf352ab93893c1af20dc39a1460dd6f1e65094fceb6f09ffb57",
         "traxettle-rush/apps/api/src/services/email.service.ts": "7d6e000f2232bc8688553470d42740a2572af76ce31bea631bf8d00cac8067b8",
@@ -1226,6 +1244,7 @@
         "traxettle-rush/apps/api/src/services/expense-fx.service.ts": "67bce1e588d4e3c69005686776cf6e3519320e6da8a3cc7ba976f9564db04119",
         "traxettle-rush/apps/api/src/services/expense.service.ts": "fa443c3f3911821109bed77379fa41c1f4a8a2a491a659879989deb00cb81b0d",
         "traxettle-rush/apps/api/src/services/fx-rate.service.ts": "3ebf54aa07a5adeeb1dd60761f9c4fcbb35e0fbcb42e1489b5a3f85b683c0ce0",
+        "traxettle-rush/apps/api/src/services/google-auth.service.ts": "6755a385f869ce7c64a16bdc8d95131fe8314db00dfd514f32e2645b59b8dd0d",
         "traxettle-rush/apps/api/src/services/group.service.ts": "16724163b571900f9bb81cfb7ff247c7dd5e704a08a9acdfcaba97377b8de438",
         "traxettle-rush/apps/api/src/services/invitation.service.ts": "fca7f6e8bd5e3c19e954185341668176ad171e4aa86a40a356bac70fd5bc0394",
         "traxettle-rush/apps/api/src/services/payment.service.ts": "964ceb1aaad795d37f4ac24d59b90de11599677db37d3b6c42b84e37c46925c7",
@@ -1261,7 +1280,7 @@
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77",
         "traxettle-rush/libraries/shared/src/pool.ts": "ce9da34f97556ff111f1e6ef30daf98f1e9214dfaf261cb8411de92cd901515a"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "04-engineering/02-known-issues-and-debt.md": {
       "criticality": "critical",
@@ -1291,21 +1310,21 @@
         "traxettle-rush/apps/api/src/services/account-deletion.service.ts",
         "traxettle-app/docs/utility/EXPO_58_IOS_27_UPGRADE_PLAN.md"
       ],
-      "digest": "4c41dd56f4e46226a54b84b16a4eb0863219a327ca2c70a031668d285be85f65",
+      "digest": "3a70659d5e347759c3360175b4dcbd7237f70e75ef827c18f0b0aae9df8fdf07",
       "fileHashes": {
         ".github/workflows/ci.yml": "848f7a8aa6c0c4f9c5d2b720107bb5acaff17da64fdf81f9326d63bc2702f349",
         "traxettle-app/docs/utility/EXPO_58_IOS_27_UPGRADE_PLAN.md": "7c9a248dbf75dbbe09d6b0f6446e288ae77ea120471cdc8798201b5014a89417",
-        "traxettle-rush/apps/api/src/config/firebase.ts": "0f56c288eeb43a3d2f4743615659b22debe4fa12763c83c3b597d45f0f2f4ed3",
+        "traxettle-rush/apps/api/src/config/firebase.ts": "2cf7d093285d571e6925b0d5314b8378119ffcccec9a62d58a5034a54528c73d",
         "traxettle-rush/apps/api/src/config/websocket.ts": "1caa5437d76914906f162b7e4d3a86004d9e617df77225b53eda2ce7d291dcc8",
         "traxettle-rush/apps/api/src/index.ts": "d7f1417fa48184aad1a810ef7f0ff3fcbd586d99327babc41353be0af616742a",
-        "traxettle-rush/apps/api/src/routes/events.ts": "a95ab2ff35b6f5142ddbd75c842c10a36f9233939588376957a5d6422d426809",
+        "traxettle-rush/apps/api/src/routes/events.ts": "52c7b35296fa263196cd90186e73a9e9995f79385845e75fb48377d45cd8b1d2",
         "traxettle-rush/apps/api/src/services/account-deletion.service.ts": "cdfea354537cdc9220f85e7a66629aba039774e7a9ec7f5520bebec47a458acb",
-        "traxettle-rush/apps/api/src/services/auth.service.ts": "8b952d180f923e51da09a5db96110b9470e34aea8ea6414f5094d65ce2e7a7f9",
+        "traxettle-rush/apps/api/src/services/auth.service.ts": "d631b61a61eca0fde785a5712f7ba96583842dd5502196ff440f4003adccdaab",
         "traxettle-rush/apps/api/src/services/settlement.service.ts": "afe16a29e533299ea07d65bc51842a127d1cc5073c04ebdeb8a00e21f5a8ab98",
         "traxettle-rush/apps/api/src/utils/pro-gates.ts": "bc075375faedb0f110c0ffe15ffee083dda50f48811cad72e126213e9d153642",
         "traxettle-rush/apps/mobile/eas.json": "40b282a2c74e099bb97e41566b30666fc4bea269837d3983e149d75aaf2d6873",
-        "traxettle-rush/apps/mobile/package.json": "aecf9b9d083c08fbfda67be8827b76d0ac3c9201153377a9bf4ac1201bd06bc7",
-        "traxettle-rush/apps/mobile/release-versions.json": "c94a2115be6f227d13142e268c4cca85f94138799617044fbbbfec8af5fc4d3a",
+        "traxettle-rush/apps/mobile/package.json": "debab49fcc1b3cab62bd656f94c7f8d4a98904f0eea1e92b90ca158480d91780",
+        "traxettle-rush/apps/mobile/release-versions.json": "28141a941208e1e78fbb370eb4ab5b12fb805c545425c9de4e052cf94700300b",
         "traxettle-rush/apps/mobile/scripts/build-android.sh": "6054177499b6e67fe41647c4dd6d9fdcdf93afacb3f705217889c4779098d4ae",
         "traxettle-rush/apps/mobile/scripts/build-ios.sh": "a861210b5675cfd6a0c9b6ffc9eac449343cc4f98368ffad4f46a90c29f14678",
         "traxettle-rush/apps/mobile/scripts/version.mts": "28bc2695fe652f5a1d6e3f0f232f84904168db7b0339a076abc5cc86f5146a01",
@@ -1317,7 +1336,7 @@
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77",
         "traxettle-rush/scripts/revenuecat/load-rc-config.sh": "d1c6ef0fe1b99bfc86c25e64765af5950445f55417f5db4ca2c225759cf8eac2"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z",
+      "pinnedAt": "2026-12-13T19:38:39.359Z",
       "restricted": true
     },
     "INDEX.md": {
@@ -1330,15 +1349,15 @@
         "traxettle-rush/rush.json",
         "traxettle-rush/libraries/shared/src/pool-ui.ts"
       ],
-      "digest": "7521a762b3987c54490972105e7ce4c860dc86743796d67072c972bd8697a7f5",
+      "digest": "d44d23bebeacea88adcb098f49d6e9650dad87589e899be864cc835bb081cfe5",
       "fileHashes": {
         "traxettle-rush/apps/api/src/index.ts": "d7f1417fa48184aad1a810ef7f0ff3fcbd586d99327babc41353be0af616742a",
-        "traxettle-rush/apps/mobile/app.json": "ae5ebfc141c6fe1583df7f372ebe38d4734116da5990ce36b0d64055c3b8c628",
+        "traxettle-rush/apps/mobile/app.json": "d0e73850091ce25e00079a3568fc020928f989e36200821c0f90b10b3f295694",
         "traxettle-rush/apps/mobile/src/config/env.ts": "afa643edd3b90254efea3186a9675c71650aa84d31d94855661d5c96679959f8",
         "traxettle-rush/libraries/shared/src/pool-ui.ts": "af1e3942b8d5dbb4288616b134135cf6f38a76b3850d78cdfe103a132e9f0d77",
         "traxettle-rush/rush.json": "2b06b548548323b48e5dd21059fef7e02d2537851a587b714f8fc9bab64c4bf9"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     },
     "README.md": {
       "criticality": "low",
@@ -1352,7 +1371,7 @@
         "README.md": "3330b430d3070431e8c259cc9783440f3a9ee331076342c626f08a24b8574133",
         "traxettle-rush/rush.json": "2b06b548548323b48e5dd21059fef7e02d2537851a587b714f8fc9bab64c4bf9"
       },
-      "pinnedAt": "2026-12-07T07:54:10.119Z"
+      "pinnedAt": "2026-12-13T19:38:39.359Z"
     }
   },
   "liveProbes": [
