@@ -134,8 +134,8 @@ User buys in app  →  Google Play / Apple IAP  →  RevenueCat
   is set, so the code default applies). The app asks RevenueCat for the offering with that id and, if
   none exists, uses RevenueCat's **current** offering (`services/purchases.ts`:
   `offerings.all[OFFERING_ID] ?? offerings.current`). Always read the ids from `GET /api/config`
-  rather than assuming. TA-9's follow-up (PR #15) would set the offering to `traxettle-default`; it was
-  never merged. **RevenueCat dashboard (checked 2026-12-16):** two active offerings, `default` ("The
+  rather than assuming. TA-9's follow-up (PR #15) would have set the offering to `traxettle-default`; it
+  was closed unmerged on 2026-12-16 and TA-9 marked Done (its main work shipped in PR #12). **RevenueCat dashboard (checked 2026-12-16):** two active offerings, `default` ("The
   standard set of packages", 3 packages, created 2026-02-24, marked current) and `traxettle-default`
   ("Taxettle Default Offering", 1 package, created 2026-02-28). The apps request `default` by name, so
   they show the 3-package `default` offering; `traxettle-default` is unused. **What users can buy is the
