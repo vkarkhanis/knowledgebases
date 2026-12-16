@@ -138,7 +138,13 @@ User buys in app  →  Google Play / Apple IAP  →  RevenueCat
   never merged. **RevenueCat dashboard (checked 2026-12-16):** two active offerings, `default` ("The
   standard set of packages", 3 packages, created 2026-02-24, marked current) and `traxettle-default`
   ("Taxettle Default Offering", 1 package, created 2026-02-28). The apps request `default` by name, so
-  they show the 3-package `default` offering; `traxettle-default` is unused.
+  they show the 3-package `default` offering; `traxettle-default` is unused. **What users can buy is the
+  same either way:** the app only takes the annual package (`services/purchases.ts` `getProPackage`:
+  `offering.annual ?? offering.lifetime ?? availablePackages[0]`), and both offerings' `$rc_annual` package
+  holds the same products: Google Play `pro_yearly_1:traxettle-pro-yearly` and App Store
+  `traxettle_pro_yearly` (plus a RevenueCat Test Store `yearly`). The `default` offering's Monthly and
+  Lifetime packages hold only Test Store products (`monthly`, `lifetime`), so real store builds never offer
+  them. TA-9's offering-id change would therefore change nothing for users.
 - There is a debug endpoint, `GET /api/billing/revenuecat/webhook-debug`.
 - **Manual tier switching is disabled in production.** The internal switch route refuses
   outright when `APP_ENV=production`.
