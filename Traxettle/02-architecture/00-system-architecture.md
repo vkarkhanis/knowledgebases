@@ -189,7 +189,7 @@ The mechanism that lets one build serve multiple environments.
                         "databaseURL": "", "storageBucket": "…", "messagingSenderId": "…",
                         "appId": "…", "measurementId": "…" },
   "revenueCatConfig": { "googleApiKey": "…", "appleApiKey": "…",
-                        "proEntitlement": "traxettle-pro", "offering": "traxettle-default" }
+                        "proEntitlement": "traxettle-pro", "offering": "default" }
 }}
 ```
 

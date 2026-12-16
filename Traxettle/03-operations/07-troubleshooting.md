@@ -85,7 +85,7 @@ Symptom → cause → fix. Grouped by where you hit it.
 | App reaches a *hosted* API in local dev | Should not happen — local mode deliberately never falls back | Check `EXPO_PUBLIC_API_URL_IOS` / `_ANDROID` in the Metro banner |
 | `auth/custom-token-mismatch` | The client Firebase project ≠ the API's Firebase project | Clear the runtime config cache / re-bootstrap; confirm both report the same `projectId` |
 | `EXPO_PUBLIC_*` change has no effect | Inlined by Metro at bundle time | `npx expo start -c` |
-| RevenueCat offerings empty | Key missing from `rc_<env>.properties`, or the entitlement/offering id differs | Check `GET /api/config` → `revenueCatConfig` (staging uses `traxettle-pro` / `traxettle-default`) |
+| RevenueCat offerings empty | Key missing from `rc_<env>.properties`, or the entitlement/offering id differs | Check `GET /api/config` → `revenueCatConfig` (staging and production report `traxettle-pro` / `default`; with no offering named `default`, the app uses RevenueCat's current offering) |
 | Stale runtime config after switching environment | Stored config is only reused when it is complete **and** matches the selected environment | `clearRuntimeConfigCache()` or reinstall; a switch triggers a re-bootstrap |
 | Stuck on the unlock screen | PIN/biometric session state | Re-run set-up; clear app data if necessary |
 

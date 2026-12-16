@@ -129,9 +129,13 @@ User buys in app  →  Google Play / Apple IAP  →  RevenueCat
   recorded and ignored, so retries cannot double-apply.
 - `REVENUECAT_WEBHOOK_SECRET` authenticates the call.
 - `REVENUECAT_PRO_ENTITLEMENT_ID` (default `pro`) is the entitlement identifier matched
-  against RevenueCat's payload. **Note:** the deployed staging API currently reports
-  `proEntitlement: "traxettle-pro"` and `offering: "traxettle-default"`, so the ids are
-  environment-specific — always read them from `GET /api/config` rather than assuming.
+  against RevenueCat's payload. **Note:** on 2026-12-16 both the staging and the production API
+  reported `proEntitlement: "traxettle-pro"` and `offering: "default"` (no `REVENUECAT_OFFERING_ID`
+  is set, so the code default applies). The app asks RevenueCat for the offering with that id and, if
+  none exists, uses RevenueCat's **current** offering (`services/purchases.ts`:
+  `offerings.all[OFFERING_ID] ?? offerings.current`). Always read the ids from `GET /api/config`
+  rather than assuming. TA-9's follow-up (PR #15) would set the offering to `traxettle-default`; it was
+  never merged.
 - There is a debug endpoint, `GET /api/billing/revenuecat/webhook-debug`.
 - **Manual tier switching is disabled in production.** The internal switch route refuses
   outright when `APP_ENV=production`.

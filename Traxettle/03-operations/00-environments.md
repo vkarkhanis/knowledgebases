@@ -175,7 +175,7 @@ for the per-environment secret file list.
 | *(no env var)* | **Pro gating** is code, not configuration — `apps/api/src/utils/pro-gates.ts`, capabilities `multiCurrencySettlement` / `contributorPools` / `otherCurrencyExpenses`. The client-side `CONTRIBUTOR_POOLS_IN_PRODUCTION` only decides whether the apps *offer* group pools; the API enforces Pro regardless |
 | `REVENUECAT_WEBHOOK_SECRET` | Authenticates the webhook |
 | `REVENUECAT_PRO_ENTITLEMENT_ID` | default `pro`; staging uses `traxettle-pro` |
-| `REVENUECAT_OFFERING_ID` | default `default`; staging uses `traxettle-default` |
+| `REVENUECAT_OFFERING_ID` | default `default`; not set on staging or production (both report `default`, checked 2026-12-16). The app then falls back to RevenueCat's current offering |
 | `REVENUECAT_GOOGLE_API_KEY`, `REVENUECAT_APPLE_API_KEY` | Surfaced through `/api/config` |
 | `PAYMENT_ALLOW_REAL_IN_NON_PROD` | Allows a real gateway outside production (still needs a request flag + internal tester) |
 | `PAYMENT_GATEWAY_MODE` | `mock` \| `live` |

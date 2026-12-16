@@ -1,5 +1,10 @@
 # Build & Release
 
+> **Next release: 1.2.6**, branch `release/1.2.6` (cut from `stage@236e5ac`, TA-39, PR #64). Follow the repo's
+> `traxettle-app/docs/deployment/RELEASE_1.2.6_CHECKLIST.md`. Apps only: TA-37 (Change PIN), plus TA-38 and
+> KB-1 (tests, tooling). No API or web deploy: nothing under `apps/api`, `apps/web`, `libraries` or the deploy
+> scripts changed since `ios-v1.2.5`. Expected builds: iOS 1.2.6, Android 1.2.6 / versionCode 49.
+>
 > **Live in production: 1.2.5** (iOS build `2612100357`, Android 1.2.5 / versionCode 48), in the App Store and
 > Play Store as of 2026-12-16. Tagged `ios-v1.2.5` / `android-v1.2.5` at `release/1.2.4@e6f89c5`, merged into
 > `stage` (PR #61, which also closed #57). Shipped Jiras, all marked Done on 2026-12-16: TA-19, TA-20, TA-22,
