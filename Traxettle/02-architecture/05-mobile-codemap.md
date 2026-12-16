@@ -1,6 +1,6 @@
 # Mobile App — Code Map
 
-`apps/mobile` · `@traxettle/mobile` v**1.2.3** (iOS build `2612062234`, Android build `46`) ·
+`apps/mobile` · `@traxettle/mobile` v**1.2.5** in production (iOS build `2612100357`, Android build `48`, live 2026-12-16) ·
 React Native **0.88.1** / **Expo SDK ~58.0.26**
 / React **19.3.0** · React Navigation 6 (native stack) · styled-components 6 ·
 Firebase JS SDK 10 (auth only) · `react-native-purchases` **^11.0.5** (RevenueCat).

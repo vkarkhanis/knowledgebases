@@ -1,6 +1,12 @@
 # Build & Release
 
-> **Current release: 1.2.5, built from branch `release/1.2.4`** (TA-29, 2026-12-08; renumbered 2026-12-09).
+> **Live in production: 1.2.5** (iOS build `2612100357`, Android 1.2.5 / versionCode 48), in the App Store and
+> Play Store as of 2026-12-16. Tagged `ios-v1.2.5` / `android-v1.2.5` at `release/1.2.4@e6f89c5`, merged into
+> `stage` (PR #61, which also closed #57). Shipped Jiras, all marked Done on 2026-12-16: TA-19, TA-20, TA-22,
+> TA-23, TA-24, TA-25, TA-26, TA-27, TA-28, TA-29, TA-36. In `stage` but **not** in 1.2.5: TA-37 (Change PIN),
+> TA-38 (Maestro PIN-entry retry). Still to do: checklist I1–I6, including I5 (bring `main` up to date).
+>
+> **History of this release:** built from branch `release/1.2.4` (TA-29, 2026-12-08; renumbered 2026-12-09).
 > 1.2.4 (iOS build `2612081605`, Android 47) was uploaded to TestFlight and Play internal testing but
 > never released. TA-36 (PR #58) then changed the app, and `version.sh` treats an uploaded version as
 > shipped, so the rebuild is **iOS 1.2.5 / Android 1.2.5, versionCode 48**, tagged `*-v1.2.5`. Never tag or
