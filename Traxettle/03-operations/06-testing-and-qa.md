@@ -232,7 +232,29 @@ spend showed *awaiting approval*). All three places (two in `phase3-permissions`
 `other-currency`) now call **`subflows/back-to-event.yaml`**: while `event-detail-tab-expenses` isn't
 visible (at most 3 times), scroll up looking for it (the event's tabs scroll with the page, they aren't
 pinned), and only if it's still missing go back. It ends by waiting for the tab. Don't test for a card
-that may be scrolled away; test for where you want to end up. In PR #66 (`test/TA-41-pool-flow-go-back@a2c6d21`): `maestro check-syntax` OK; the Android check of the two pool flows is still to be done (two runs froze at app launch under Mac memory pressure, before the changed steps).
+that may be scrolled away; test for where you want to end up. In PR #66 (`test/TA-41-pool-flow-go-back@a2c6d21`): `maestro check-syntax` OK; verified on Android in run `20261217-212406` (`release/1.2.6@4ef51df`, Medium Phone API 36.1): `back-to-event` reached the event's tabs in `phase3-permissions` and `other-currency` (which passed).
+
+**Text typed into the wrong field on Android (TA-42).** Maestro sometimes reports a tap on the next
+text field as done while the cursor stays in the previous field, so the next `inputText` lands there.
+Seen twice on 2026-12-17 (Medium Phone API 36.1): run `20261217-211433`'s preflight typed the password
+into the email field (no sign-in was sent, so the runner stopped with "didn't reach the local API",
+though the app build was fine), and run `20261217-212406`'s `phase3-permissions` typed the third user's
+email into the display-name field. **Fix:** sign-in and sign-up fields go through
+**`subflows/enter-text.yaml`** (env `FIELD`, `TEXT`): wait for animations, tap, and on Android tap again
+(up to 3 times) until `{id: FIELD, focused: true}` is visible; type; check the field's text matches
+`TEXT|•+` (a hidden password reports dots), and if not, clear it and type once more. Clearing is tap +
+`eraseText: 80`, **three times**: a tap leaves the cursor where it lands, and `eraseText` only deletes
+what's before the cursor (a single pass left `ple.com` behind). Maestro has no End key, and
+`pressKey: Remote Dpad Right` at the end of the text moves focus to the next control, so don't use it
+to reach the end. `TEXT` is matched as a regex, so it must not contain `+ * ? ( ) [ ]`. Used by
+`sign-in`, `sign-up`, `preflight.yaml` and both sign-ins in `auth/auth-and-profile`. **Write new
+form-field steps with `enter-text`** (PIN fields: `enter-pin`). Other `inputText` steps (event names,
+amounts, invites) don't use it yet. The preflight's STOP message now says to look at its screenshots
+first. `COMMAND_REFERENCE.md` §6.2 has the emulator disk-resize steps. Verified on Android
+(`emulator-5556`, Medium Phone API 36.1) at `test/TA-42-maestro-field-entry`: `auth/auth-and-profile` passed
+(run `20261217-224559`; `phase3-permissions` froze at a launch there, the ANR above), the new preflight and
+`pools/phase3-permissions` passed (run `20261217-232511`, 17 field entries), and a scratch flow proved the
+focus selector tells fields apart, the clear-and-retype path, and the dots match. iOS not run.
 
 **Emulator disk (2026-12-17).** A 6 GB AVD data partition (the default) filled up: installs failed with
 `INSTALL_FAILED_INSUFFICIENT_STORAGE`, and with ~365 MB free every `clearState` relaunch hit an ANR
@@ -252,7 +274,7 @@ The earlier gap is closed. `maestro/flows/pools/` has **`kitty.yaml`**,
 **`other-currency.yaml`** and **`phase3-permissions.yaml`**, and the suite was restructured
 around a reusable **`subflows/`** library (`sign-in`, `sign-up`, `sign-out`,
 `create-split-event`, `add-expense`, `invite`, `accept-invitation`, `open-event`, `set-pin`,
-`switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`, `enter-pin`, `back-to-event`) plus `flows/config.yaml` and
+`switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`, `enter-pin`, `enter-text`, `back-to-event`) plus `flows/config.yaml` and
 `preflight.yaml`.
 
 Supporting scripts: `maestro/scripts/build-test-app.sh` (builds a Debug app for the local
