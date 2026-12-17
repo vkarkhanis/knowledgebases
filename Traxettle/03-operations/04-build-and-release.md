@@ -2,7 +2,8 @@
 
 > **Next release: 1.2.6**, branch `release/1.2.6` (cut from `stage@236e5ac`, TA-39, PR #64). Follow the repo's
 > `traxettle-app/docs/deployment/RELEASE_1.2.6_CHECKLIST.md`. Apps only: TA-37 (Change PIN), plus TA-38 and
-> KB-1 (tests, tooling). No API or web deploy: nothing under `apps/api`, `apps/web`, `libraries` or the deploy
+> KB-1 (tests, tooling), and TA-40 (Maestro runner turns Google Autofill off on Android; PR #65 into
+> `release/1.2.6`, 2026-12-17). No API or web deploy: nothing under `apps/api`, `apps/web`, `libraries` or the deploy
 > scripts changed since `ios-v1.2.5`. Expected builds: iOS 1.2.6, Android 1.2.6 / versionCode 49.
 >
 > **Live in production: 1.2.5** (iOS build `2612100357`, Android 1.2.5 / versionCode 48), in the App Store and

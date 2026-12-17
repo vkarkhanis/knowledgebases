@@ -209,6 +209,20 @@ or `kill` now ends the runner (exit 130/143) instead of cleaning up and carrying
 stopped through the runner's own process tree only: the old `pkill -f "expo start --port 8081"`
 could kill a later run's Metro.
 
+On Android the runner also turns **Google Autofill off** (TA-40):
+`adb shell settings put secure autofill_service null`, on the same devices, with the old value put back on
+exit, Ctrl-C or kill. The Autofill sheet (account and password suggestions for the emulator's own Google
+account) took Maestro's keystrokes: on 2026-12-17 the preflight's password stayed empty and it stopped with
+"sign-in didn't reach the local API" (`emulator-5556`, where the value was
+`com.google.android.gms/.autofill.service.AutofillService`). Both settings now live in
+`maestro/scripts/android-settings.sh`, which the runner sources (`override_secure_setting` /
+`restore_secure_settings`). A key that was unset before the run (`settings get` prints `null`) is restored
+with `settings delete`, never by writing "null" back. It's covered by
+`apps/mobile/src/__tests__/android-settings-script.test.ts`, a Jest test that uses a fake `adb`. Not
+covered: Credential Manager (`secure credential_service`, Android 14+). If a password sheet still shows up
+with autofill set to `null`, check that setting next. Verified at `chore/TA-40-maestro-autofill-off@5a6b8be`
+(PR #65): unit tests only, the Android Maestro run is still to be done.
+
 Firebase test data is cleaned **before and after** every run via
 `maestro/scripts/cleanup-firebase-maestro.js`. A seeded emulator snapshot lives in
 `maestro/.firebase-data/`.
