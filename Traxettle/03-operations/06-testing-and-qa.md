@@ -221,7 +221,26 @@ with `settings delete`, never by writing "null" back. It's covered by
 `apps/mobile/src/__tests__/android-settings-script.test.ts`, a Jest test that uses a fake `adb`. Not
 covered: Credential Manager (`secure credential_service`, Android 14+). If a password sheet still shows up
 with autofill set to `null`, check that setting next. Verified at `chore/TA-40-maestro-autofill-off@5a6b8be`
-(PR #65): unit tests only, the Android Maestro run is still to be done.
+(PR #65): unit tests only. With it merged, Android run `20261217-163149` (`release/1.2.6@e88a07e`) showed no
+Autofill sheet and passed 11/12 (the failure was TA-41, below).
+
+**Going back from a pool screen (TA-41).** Pool flows used to go back to the event `while: visible:
+pool-summary`. `pool-summary` is the pool screen's *first* card, so when the screen was left scrolled
+down (Android, Medium Phone API 36.1, after the Cab spend in `pools/phase3-permissions`) the check was
+false, no Back was sent, and the next tap on `event-detail-tab-expenses` failed. The app was right (the
+spend showed *awaiting approval*). All three places (two in `phase3-permissions`, one in
+`other-currency`) now call **`subflows/back-to-event.yaml`**: while `event-detail-tab-expenses` isn't
+visible (at most 3 times), scroll up looking for it (the event's tabs scroll with the page, they aren't
+pinned), and only if it's still missing go back. It ends by waiting for the tab. Don't test for a card
+that may be scrolled away; test for where you want to end up. In PR #66 (`test/TA-41-pool-flow-go-back@a2c6d21`): `maestro check-syntax` OK; the Android check of the two pool flows is still to be done (two runs froze at app launch under Mac memory pressure, before the changed steps).
+
+**Emulator disk (2026-12-17).** A 6 GB AVD data partition (the default) filled up: installs failed with
+`INSTALL_FAILED_INSUFFICIENT_STORAGE`, and with ~365 MB free every `clearState` relaunch hit an ANR
+("Traxettle isn't responding", `Input dispatching timed out`), failing 11/12 flows at
+`login-email-input`. Fix: stop the emulator, set `disk.dataPartition.size=16G` in
+`~/.android/avd/<name>.avd/config.ini`, boot once with `-wipe-data`. Check which AVD is on
+`emulator-5556` with `adb -s emulator-5556 emu avd name`: the run log's first line (`Running on …`)
+names it too.
 
 Firebase test data is cleaned **before and after** every run via
 `maestro/scripts/cleanup-firebase-maestro.js`. A seeded emulator snapshot lives in
@@ -233,7 +252,7 @@ The earlier gap is closed. `maestro/flows/pools/` has **`kitty.yaml`**,
 **`other-currency.yaml`** and **`phase3-permissions.yaml`**, and the suite was restructured
 around a reusable **`subflows/`** library (`sign-in`, `sign-up`, `sign-out`,
 `create-split-event`, `add-expense`, `invite`, `accept-invitation`, `open-event`, `set-pin`,
-`switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`, `enter-pin`) plus `flows/config.yaml` and
+`switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`, `enter-pin`, `back-to-event`) plus `flows/config.yaml` and
 `preflight.yaml`.
 
 Supporting scripts: `maestro/scripts/build-test-app.sh` (builds a Debug app for the local
