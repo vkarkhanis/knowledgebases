@@ -15,7 +15,7 @@ happened"*.
 
 ## `@traxettle/shared` — `libraries/shared`
 
-Types, enums, DTOs and **pure money/pool maths**. No I/O, no React, no platform APIs — which
+Types, enums, DTOs and **pure money, pool and household maths**. No I/O, no React, no platform APIs — which
 is why the API, the web app and the mobile app can all depend on it.
 
 | File | Lines | Contents |
@@ -26,10 +26,16 @@ is why the API, the web app and the mobile app can all depend on it.
 | `src/pool-math.ts` | 531 | `allocateMinor`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `reconcileCycle`, `splitForMembershipChange` |
 | `src/pool-ui.ts` | 270 | Presentation helpers shared by both clients: formatting, refusal copy, receipt rule, meter geometry, the create-event funding choice |
 | `src/expense-visibility.ts` | — | Who may see which expense — the private-expense and "paid on behalf of" visibility rule, shared so the API and both clients agree |
+| `src/household.ts` | ~145 | **Household tracker types** (TA-45): entries, schedules, monthly totals, settings, `HOUSEHOLD_CATEGORIES`. See [Household tracker](#household-tracker-ta-45) |
+| `src/household-dates.ts` | ~160 | Calendar rules: today in a time zone, month keys, the dates a schedule falls on |
+| `src/household-math.ts` | ~155 | Monthly totals, balances with carry-over, after bills due, savings |
+| `src/household-calculator.ts` | ~130 | Recommended monthly amount and the 12-month check |
 | `src/passwordRules.ts` | 8 | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 
 Tests (`src/__tests__/`): `index.test.ts` (615, with a snapshot), `pool.test.ts` (156),
-`pool-math.test.ts` (**700**, including randomised invariant checks), `pool-ui.test.ts` (183).
+`pool-math.test.ts` (**700**, including randomised invariant checks), `pool-ui.test.ts` (183), and
+`household-{dates,math,calculator}.test.ts` (every formula and worked example in the design, plus random
+ledgers checked against a full recount).
 
 ```bash
 cd libraries/shared && npm test          # 100% coverage target
@@ -69,7 +75,25 @@ the clients (rendering the balance meter), so both always agree."*
 | Pool — maths | `allocateMinor`, `AllocationWeight`, `ContributionLike`, `DrawLike`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `DrawDecision`, `reconcileCycle`, `ReconcileInput`, `ReconcileResult`, `splitForMembershipChange` |
 | Pool — money | `currencyExponent`, `toMinor`, `fromMinor`, `entityKey`, `parseEntityKey`, `resolveFundingModel`, `resolveFundingSource`, `isPoolFundedEvent`, `isPoolFundedExpense`, `allowedFundingSources`, **`canApproveDraw()`** |
 | Pool — UI | `CURRENCY_SYMBOLS`, `currencySymbol`, `formatMinor`, `POOL_NOUN`, `poolNoun`, `ZONE_TONE`, `CONTRIBUTION_STATUS`, `describePoolRefusal`, `canRecordAnyway`, `toPoolError`, `poolErrorText`, `PoolErrorInfo`, `isReceiptRequired`, `meterGeometry`, `meterCaption`, `FundingKind`, `FunderChoice`, `FundingChoice`, `DEFAULT_FUNDING_CHOICE`, `CONTRIBUTOR_PRESETS`, `withPreset`, `needsTarget`, `validateFundingChoice`, `buildFundingPayload`, **`poolPaymentActionsText()`**, **`ReimbursementStatus`**, **`REIMBURSEMENT_STATUS`**, **`reimbursementStatus()`**, **`CONTRIBUTOR_POOLS_IN_PRODUCTION`**, **`contributorPoolsAvailable()`**, **`choosePool()`** |
+| Household (TA-45) | Types: `HouseholdEntry`, `HouseholdSchedule`, `HouseholdMonthTotals`, `HouseholdBalances`, `HouseholdSettings`, `HouseholdCost`, `HouseholdPlan`, `HouseholdForecast`. Dates: `todayInTimeZone`, `isTimeZone`, `isCalendarDate`, `isMonthKey`, `monthKeyOf`, `addMonths`, `monthEndDate`, `needsSchedule`. Schedules: `scheduleDatesBetween`, `nextScheduleDate`, `catchUpSchedule`, `scheduleEntryId`, `scheduleEntryStatus`, `isInfrequent`. Ledger: `entryEffect`, `computeMonthTotals`, `rebuildMonthTotals`, `computeBalances`, `computeAfterBillsDue`, `emergencyShortfall`, `amountForMonth`, `computeSavings`. Calculator: `computeHouseholdPlan`, `forecastHousehold`, `HOUSEHOLD_TIMES_PER_YEAR`, `HOUSEHOLD_DEFAULT_BUFFER_PERCENT` |
 | Password | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
+
+### Household tracker (TA-45)
+
+The rules for the free household ledger (Epic TA-44). **Only these shared functions exist so far:** the API,
+web and mobile parts are TA-46 onwards, and `Event.type` doesn't include `'household'` yet. It has nothing to do
+with the Pro **Fund** pool, whose preset key is also `household`.
+
+| Rule | How it works |
+|---|---|
+| Months | Each month's totals are recalculated from its entries (`computeMonthTotals`), never adjusted. A balance is the sum of `poolChangeMinor` / `emergencyChangeMinor` over the months, so carry-over is automatic |
+| Budget used | Everyday pool spending only. `budgetUsedMinor + infrequentSpendingMinor + emergencySpendingMinor = spendingMinor`; an infrequent cost paid from the emergency fund counts as emergency spending, so it isn't taken off twice |
+| Refunds | Money in that lowers spending in its category, fund and need. A refund of an infrequent cost needs `infrequent` set too |
+| After bills due | Current pool balance, less due pool expenses up to this month, less schedule dates from `nextDate` to month end. Each date is counted once whether or not the catch-up has run, as long as `nextDate` and the entries are saved together |
+| Schedule dates | Counted from `startDate` every time, so the 31st returns after a short month. Changing a schedule's day or frequency therefore means setting a new `startDate` |
+| "Less than once a month" | Quarterly, half-yearly and yearly (`isInfrequent`). A one-off isn't, unless the person says so on the entry |
+| Calculator | The rounding step comes from the exact monthly cost. The buffer is added after rounding, and rounded up only where the currency has no smaller unit (yen) |
+| 12-month check | Twelve whole months from `startMonth`. Costs with a `nextDueDate` land in the months they fall due. Daily, weekly and monthly costs without one are spread evenly. Quarterly or rarer costs without one throw |
 
 ---
 
@@ -120,6 +144,8 @@ the monorepo either (it is pure React + styled-components). There are no cycles.
 Rush resolves these as `workspace:^1.0.0` dependencies.
 
 ---
+
+**Household section verified at:** branch `feat/TA-45-household-shared-maths`, 2026-12-22.
 
 **Sources:** `libraries/shared/src/**` · `libraries/shared/package.json` ·
 `libraries/ui/src/**` · `libraries/ui/package.json` · `rush.json` ·

@@ -104,6 +104,7 @@ Use these rather than mocking `firebase-admin` by hand.
 | `index.test.ts` | 615 | Core types + a snapshot of the exported surface — ⚠️ adding an export updates the snapshot, which is intentional: it makes API-surface changes visible in review |
 | `pool.test.ts` | 156 | Presets, funding helpers, minor-unit conversion incl. zero-decimal currencies |
 | `pool-ui.test.ts` | 183 | Formatting, refusal copy, receipt rule, meter geometry, funding-choice validation |
+| `household-dates.test.ts`, `household-math.test.ts`, `household-calculator.test.ts` | — | Household tracker (TA-45): time zones, month ends, schedule dates, monthly totals, calculator rounding, the 12-month check, and random ledgers against a full recount |
 
 Target: **100% coverage**. If you add a branch to `pool-math.ts`, add a test.
 
