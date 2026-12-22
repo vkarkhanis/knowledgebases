@@ -88,7 +88,7 @@ above. CI does the same.
 
 | File | Purpose |
 |---|---|
-| `__tests__/helpers/memoryFirestore.ts` (147) | An in-memory Firestore mirroring the API's own fallback, so route tests run with no Firebase at all |
+| `__tests__/helpers/memoryFirestore.ts` (147) | An in-memory Firestore mirroring the API's own fallback, so route tests run with no Firebase at all. **Limits:** `runTransaction` just runs the function, so conflicts between two writers need the Firebase emulator |
 | `__tests__/helpers/poolHarness.ts` (118) | Builds pool fixtures — events, cycles, contributions, draws — so a pooling test is a few lines |
 | `__tests__/utils/firestore-merge.test.ts` | Pins the stand-in's `set(merge)` / `update()` semantics to the real SDK's |
 

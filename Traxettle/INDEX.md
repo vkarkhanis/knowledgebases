@@ -82,6 +82,7 @@
 | Add a pool policy or preset | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add a pool preset |
 | Add a screen / page | [`04-engineering/01-change-playbooks.md`](04-engineering/01-change-playbooks.md) § Add a surface |
 | Know what is already broken before I blame myself | `04-engineering/02-known-issues-and-debt.md` **(private overlay)** |
+| See features still being planned | `traxettle-app/docs/proposal/` in the app repo: one folder per feature, with design, plan and proposed Jiras (TA-43) |
 
 ---
 
@@ -106,6 +107,5 @@
 > `curl -o /dev/null -w '%{http_code}' <base>/api/pools/event/x/summary` — 401 = present,
 > 404 = absent.
 >
-> ⚠️ **"Several of us" pools are hidden in production builds**
-> (`CONTRIBUTOR_POOLS_IN_PRODUCTION = false`). Production users can only create "Just me"
-> budgets; the API supports every preset. Test contributor pools on a staging or local build.
+> **"Several of us" pools are released in production, as a Pro feature**
+> (`CONTRIBUTOR_POOLS_IN_PRODUCTION = true`). Only the creator needs Pro.

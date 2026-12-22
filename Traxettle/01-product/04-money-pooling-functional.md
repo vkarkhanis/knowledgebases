@@ -43,13 +43,9 @@ dropdown) because the choice is consequential and one-way.
 | **Several of us** | A contribution roster appears → Kitty / Fund / Treasury / Collection |
 | **Just me** | No roster; a budget + spender authorisation UI instead → Budget |
 
-> ⚠️ **"Several of us" is held back from production for the first release.**
-> `CONTRIBUTOR_POOLS_IN_PRODUCTION = false`, and
-> `contributorPoolsAvailable(appEnv)` returns true only for `local`, `development`,
-> `staging` and `internal` — a missing or unknown environment counts as production. So a
-> **production** user picking "Pool money" lands straight on **Just me / Budget**; the other
-> four presets are not offered. **The API supports all five regardless** — this is a UI gate.
-> Flip the constant to release them.
+> **"Several of us" is released in production, as a Pro feature**
+> (`CONTRIBUTOR_POOLS_IN_PRODUCTION = true`). Only the pool's creator needs Pro; everyone invited
+> joins free. Free users see it locked with a PRO badge. *Verified at `stage@cd68ee2`, 2026-12-22.*
 
 **Q3 — the preset**, plus its one or two headline amounts ("Each person puts in", or
 "Total budget" / "Amount to collect").
@@ -426,7 +422,6 @@ are refusals of an **action**, and are not overridable.
 - **No Pro gating.** Consumption-weighted deficits were considered as a Pro differentiator
   and left open as a product decision.
 - **No separate pool ledger.** It is the same expense collection with a funding dimension.
-- **No "Several of us" in production yet** — a first-release gate, not a limitation (§2).
 
 ---
 

@@ -49,7 +49,7 @@ discrepancy is logged in
 | Closed events hidden from dashboard | ✅ | Removed live over WebSocket when closed |
 | Closed-events history view + export | ✅ | CSV and printable, web and mobile |
 | Multi-currency settlement | ✅ | **Pro-gated server-side**; free users get `403 FEATURE_REQUIRES_PRO` on FX fields |
-| **Free-tier event limit: 3** | ✅ | A non-Pro user may hold at most **3 `active` or `closed` events**; a 4th returns `403 "Free users can have at most 3 active or closed events/trips"`. `mock-` users are exempt. A **lapsed** Pro (tier `pro`, status `expired`) counts as free |
+| **Free-tier event limit: 3** | ✅ | A non-Pro user may hold at most **3 `active` or `closed` events**; a 4th returns `403 "Free users can have at most 3 active or closed events/trips"`. `mock-` users are exempt. The count uses `getUserEvents()`, so **events the user only joined count too**. A **lapsed** Pro (tier `pro`, status `expired`) counts as free |
 | Predefined or EOD FX rates | ✅ | `open.er-api.com` with Firestore caching and reverse lookup. ExchangeRate-API is credited wherever rates are shown |
 | **Any ISO 4217 event currency** | ✅ | **TA-16.** An event may use any ISO 4217 code, validated server-side. Web and mobile show seven quick picks plus a searchable **"More…"** list on Create Event and Edit event. `SUPPORTED_CURRENCIES` is now a deprecated alias of the quick picks |
 | Required-field marking on Create Event | ✅ | **TA-15.** Mandatory fields carry a red asterisk, with a legend |
