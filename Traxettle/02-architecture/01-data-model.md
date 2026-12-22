@@ -16,6 +16,8 @@ imported by API, web and mobile.
 | `events/{eventId}` | event incl. `fundingModel`, `poolConfig`, `settlementApprovals` | `event.service`, `settlement.service`, `pool.service` |
 | `events/{eventId}/participants/{userId}` | membership, role, status | `event.service`, `household.service` (the creator) |
 | `events/{eventId}/household/settings` | **household only**: time zone, budget, income, buffer, custom categories, account labels (TA-46) | `household.service` |
+| `events/{eventId}/householdEntries/{entryId}` | **household only**: the ledger (TA-47) | `household-ledger.service` |
+| `events/{eventId}/householdMonths/{YYYY-MM}` | **household only**: that month's totals, recalculated on every write (TA-47) | `household-ledger.service` |
 | `expenses/{expenseId}` | expense incl. `fundingSource`, `poolCycleId`, `poolDraw`, `poolFlags` | `expense.service`, `pool.service` |
 | `groups/{groupId}` | group with `eventIds[]`, members, payer, representative | `group.service` |
 | `invitations/{invitationId}` | invitation with token and expiry | `invitation.service` |
@@ -137,8 +139,19 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 ```
 
 - **Budget and income are never on the event document:** event reads return that document to every member.
-- Deleting the event, or its only member's account, leaves this document behind until TA-49 handles deletion.
-- Verified at branch `feat/TA-46-household-api`, 2026-12-23.
+- Deleting the event, or its only member's account, leaves the settings, entries and months behind until TA-49 handles deletion.
+
+`householdEntries/{entryId}` holds `HouseholdEntry` and `householdMonths/{YYYY-MM}` holds `HouseholdMonthTotals`
+(both in `libraries/shared/src/household.ts`).
+
+- **Totals are never adjusted.** Every write reads the month's entries, recalculates the whole month and saves it in the same
+  transaction. An entry that changes month updates both. A month left without entries has its document deleted.
+- **A balance is the sum of the months** (`computeBalances`). It isn't stored anywhere else.
+- `HouseholdLedgerService.rebuildMonths(id)` rebuilds every month from the entries. No route calls it.
+- Custom category names are keys in `spendingByCategory` and may contain `.` or `/`: write the document with `set()`, never a
+  dotted `update()` path.
+- Queries use only `==` on `monthKey` or `status`, so no composite index is needed.
+- Verified at branch `feat/TA-47-household-entries`, 2026-12-23.
 
 ### Group
 
