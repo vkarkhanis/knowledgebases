@@ -121,7 +121,7 @@ Plus, outside `/api`:
 | `middleware/auth.ts` | `requireAuth` — mock token → JWT → Firebase ID token → emulator token; `isMockAuthAllowed()` |
 | `middleware/errorHandler.ts` | Terminal error formatter |
 | `middleware/logger.ts` | Request logging |
-| `utils/event-access.ts` | `requireEventAccess(eventId, uid)` — participant membership gate; `EventAccessError` |
+| `utils/event-access.ts` | `requireEventAccess(eventId, uid)` — participant membership gate; `requireAnyEventAccess(eventIds, uid)` for a group reused across events; `EventAccessError` |
 | `utils/event-guards.ts` | `getEventLockStatus`, `requireEditableEvent`, `markStaleIfInReview` |
 | `utils/notification-helper.ts` | Email notification fan-out to event participants |
 | `utils/firestore-merge.ts` | Firestore's real write semantics, shared by the in-memory stand-ins (local mock mode and tests) — `set(data, {merge:true})` merges nested maps key by key (an **empty** map replaces the field), `update(data)` treats top-level keys as field paths and replaces each field outright. *"A stand-in that merges more loosely hides bugs that only appear against a real database."* |

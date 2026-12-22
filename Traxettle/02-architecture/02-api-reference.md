@@ -174,14 +174,14 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 |---|---|---|---|
 | GET | `/my` | 🔐 | Every group the user is a member of |
 | GET | `/event/:eventId` | 👥 | |
-| GET | `/:groupId` | 👥 | |
+| GET | `/:groupId` | 👥 | Access to any one of the group's events (`eventId`, `eventIds`) is enough (TA-63) |
 | POST | `/` | 🛡 | `CreateGroupDto { eventId, name, description?, memberIds, payerUserId, representative? }` |
 | PUT | `/:groupId` | creator or representative | `UpdateGroupDto { name?, description?, memberIds?, payerUserId?, representative? }` |
 | DELETE | `/:groupId` | creator or representative | |
 | POST | `/:groupId/members` | creator | `{ userId }` |
 | DELETE | `/:groupId/members/:userId` | creator or self | Leaving a group does **not** settle the group |
 | POST | `/suggest` | 🔐 | `{ memberIds, threshold? }` — existing groups matching ≥70% (default) member overlap |
-| POST | `/:groupId/add-to-event` | 🔐 | `{ eventId }` — reuse this group in another event |
+| POST | `/:groupId/add-to-event` | 👥 | `{ eventId }` — reuse this group in another event. Needs access to that event **and** to one of the group's current events (TA-63) |
 | PUT | `/:groupId/transfer-representative` | representative | `{ newRepresentative }` |
 
 ---
