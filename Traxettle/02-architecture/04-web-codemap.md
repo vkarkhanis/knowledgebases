@@ -28,7 +28,7 @@ npm test           # jest (jsdom) — coverage thresholds include the pool compo
 | `/events/[eventId]/expenses/[expenseId]/edit` | `.../edit/page.tsx` | Same form, pre-populated |
 | `/invitations` | `src/app/invitations/page.tsx` | Pending invitations, accept/decline |
 | `/invitations/accept` | `src/app/invitations/accept/page.tsx` | Tokenised invite landing page |
-| `/closed-events` | `src/app/closed-events/page.tsx` | History + CSV/print export |
+| `/closed-events` | `src/app/closed-events/page.tsx` | History (latest 5) + email last 3 months. No export |
 | `/unsettled-payments` | `src/app/unsettled-payments/page.tsx` | Cross-event outstanding legs + export |
 | `/profile` | `src/app/profile/page.tsx` | Profile, payment methods, theme, local tier switch (flag-gated) |
 | `/pro` | `src/app/pro/page.tsx` | Pro explainer; purchase happens on mobile |
@@ -104,7 +104,7 @@ not re-derive balances, headroom, captions or validation.
 | `utils/pool-api.ts` | `poolApi` — one method per pool endpoint, plus `uploadReceipt` / `uploadContributionProof`, `fileToBase64`, `RECEIPT_ACCEPT`, `MAX_RECEIPT_BYTES` (5 MB) |
 | `utils/errorMessages.ts` | Error → user-facing copy mapping |
 | `utils/passwordRules.ts` | Re-export of the shared password rule |
-| `utils/closed-events-export.ts` | CSV / printable export for closed events |
+| `utils/closed-events-export.ts` | CSV / printable export for closed events. **Unused**: nothing imports it |
 | `utils/unsettled-export.ts` | CSV / printable export for unsettled payments |
 | `utils/mobile-subscribe.ts` | Routes web users to the mobile app for purchase |
 | `types/styled.d.ts` | styled-components theme typing |

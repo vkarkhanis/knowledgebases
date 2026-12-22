@@ -161,8 +161,8 @@ transition broadcasts `settlement:updated` so other participants' screens move i
 ### 2.8 Close and archive
 
 An admin closes the settled event. It disappears from everyone's dashboard immediately
-(over WebSocket) and appears in **Closed events**, where it can be exported to CSV or
-printed, or emailed as history.
+(over WebSocket) and appears in **Closed events**, where the last 3 months can be emailed as
+history. There is no export there yet.
 
 ---
 

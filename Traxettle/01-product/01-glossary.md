@@ -88,7 +88,7 @@ and expiring after 7 days.
 to confirm receipt of.
 
 **Closed events** — events whose lifecycle has ended; hidden from the dashboard, available
-in a dedicated history view with CSV/printable export.
+in a dedicated history view.
 
 ---
 

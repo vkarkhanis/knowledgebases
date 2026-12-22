@@ -67,8 +67,8 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | CreateExpense / EditExpense | `screens/{CreateExpense,EditExpense}Screen.tsx` | Entity selection, split calculation, on-behalf-of, **Paid with**, *Take photo / Choose photo* receipts |
 | Profile | `screens/ProfileScreen.tsx` | Profile, payment methods, theme, local security, environment badge (see `utils/backendLabel.ts`), the hidden 7-tap trigger |
 | Invitations | `screens/InvitationsScreen.tsx` | Accept / decline |
-| ClosedEvents | `screens/ClosedEventsScreen.tsx` | History + export/share |
-| UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs |
+| ClosedEvents | `screens/ClosedEventsScreen.tsx` | History (latest 5) + email last 3 months. No export |
+| UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs + CSV/PDF export (`utils/openFile.ts` opens the file) |
 | ProUpgrade | `screens/ProUpgradeScreen.tsx` | RevenueCat offering + purchase |
 | Help | `screens/HelpScreen.tsx` | Help & features |
 | Analytics | `screens/AnalyticsScreen.tsx` | 🚧 "coming soon" placeholder |

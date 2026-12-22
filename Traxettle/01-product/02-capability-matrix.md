@@ -47,7 +47,7 @@ discrepancy is logged in
 | Lifecycle `active → review → payment → settled → closed` | ✅ | See [`03-user-journeys.md`](03-user-journeys.md) |
 | Mutation lock on `payment`/`settled`/`closed` | ✅ | `review` is *not* locked — expenses stay editable, the plan is marked stale |
 | Closed events hidden from dashboard | ✅ | Removed live over WebSocket when closed |
-| Closed-events history view + export | ✅ | CSV and printable, web and mobile |
+| Closed-events history view | ✅ | Latest 5, web and mobile. **No export**: web has unused CSV/print builders and no button |
 | Multi-currency settlement | ✅ | **Pro-gated server-side**; free users get `403 FEATURE_REQUIRES_PRO` on FX fields |
 | **Free-tier event limit: 3** | ✅ | A non-Pro user may hold at most **3 `active` or `closed` events**; a 4th returns `403 "Free users can have at most 3 active or closed events/trips"`. `mock-` users are exempt. The count uses `getUserEvents()`, so **events the user only joined count too**. A **lapsed** Pro (tier `pro`, status `expired`) counts as free |
 | Predefined or EOD FX rates | ✅ | `open.er-api.com` with Firestore caching and reverse lookup. ExchangeRate-API is credited wherever rates are shown |
@@ -187,7 +187,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | Loading / error / empty states | ✅ | |
 | Real-time updates | ✅ | Socket.IO, multi-event room subscription on the dashboard |
 | Themes (light, dark, ocean, forest) | ✅ | |
-| CSV / printable export | ✅ | Closed events and unsettled payments |
+| CSV / printable export | ✅ | Unsettled payments only |
 | Responsive / mobile-optimised layout | ❌ | Desktop-first |
 | PWA | ❌ | — |
 | WCAG accessibility conformance | ❌ | Partial ARIA only |
@@ -220,7 +220,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | SMS / push / web push notifications | ❌ | |
 | Notification preferences | ❌ | `UserPreferences.notifications` exists but is not acted on |
 | Expense summary per event | ✅ | |
-| CSV / PDF-style export | ✅ | Closed events, unsettled payments; pool ledgers viewable per cycle |
+| CSV / PDF-style export | ✅ | Unsettled payments only, web and mobile. Export from every data screen, with Excel, is proposed in `traxettle-app/docs/proposal/data-export/` (TA-55) |
 | Charts, spending trends, category breakdown | ❌ | |
 | Admin / ops dashboard | ❌ | |
 | Rush monorepo with custom commands | ✅ | |

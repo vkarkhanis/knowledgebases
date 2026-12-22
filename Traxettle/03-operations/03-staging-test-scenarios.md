@@ -104,7 +104,7 @@ stop and fix the environment before manual testing.
 | 12 | Payer marks paid again; payee **confirms** | Leg → `completed` |
 | 13 | Complete every leg | Event auto-transitions → `settled` |
 | 14 | Admin **closes** the event | Disappears from the dashboard; appears in **Closed events** |
-| 15 | Export the closed event to CSV and print-preview it | Both produce correct content |
+| 15 | **Email last 3 months** from Closed events | Email arrives and lists the event. (There is no export on this screen yet) |
 
 ### A3 — Zero-balance shortcut
 
@@ -302,7 +302,7 @@ Reset to a clean state: Alice ₹10,000 confirmed, Bob ₹10,000 confirmed ⇒ b
 | 3 | Add a new member mid-cycle | ⚠️ **No cycle boundary** — unlike the Fund |
 | 4 | Close a cycle with a surplus | ⚠️ Surplus **always carries forward**; there is no dissolution/refund flow offered |
 | 5 | Close a cycle with a deficit | ⚠️ Shared **pro-rata by tier (commitment)**, not by head-count. Alice bears the largest share |
-| 6 | Export the cycle ledger | Correct per-cycle report |
+| 6 | Open the closed cycle's ledger | Correct per-cycle movements. (No export yet) |
 
 ---
 
@@ -477,7 +477,7 @@ Run with web + iOS + Android all pointed at the same API (guide §5).
 | **Profile** | update display name · add/edit/delete payment methods of each type · themes (light/dark/ocean/forest) · account deletion |
 | **Mobile security** | set a PIN · lock on background · unlock by PIN · unlock by biometric |
 | **Unsettled payments** | cross-event summary + detail · CSV/print export · deep-link into the event |
-| **Closed events** | history list · CSV/print export · history by email |
+| **Closed events** | history list · history by email |
 | **Groups** | create · update · transfer representative · reuse across events · ≥70% overlap suggestion · group-as-entity in splits and settlements |
 | **Onboarding** | guided tour (web) · guided walkthrough (mobile) |
 | **Help** | Help page / screen renders |
