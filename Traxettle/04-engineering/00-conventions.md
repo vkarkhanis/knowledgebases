@@ -340,6 +340,8 @@ TA-4: handled auth expiry properly
 - A ticket id in scope where one exists: `feat(TA-11): add expense date`.
 - Branch naming: `feature/<slug>`, `bugfix/TA-n-<slug>`, `TA-n-<slug>`, `fix/TA-n-<slug>`.
 - Flow: feature branch → PR to `stage` → PR to `main`.
+- **Household tracker (Epic TA-44) exception:** its tasks branch from `feat/TA-44-household-tracker` and
+  open PRs against it. One PR takes the finished, tested feature to `stage`.
 - CI runs on pushes to `main` and PRs to `main`/`stage`.
 - **Never commit** `.env*`, keystores, `fb-service-accounts/`, `google-services*.json`,
   `GoogleService-Info*.plist`, `rc_*.properties`, or the generated
