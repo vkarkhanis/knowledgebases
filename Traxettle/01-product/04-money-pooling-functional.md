@@ -46,6 +46,12 @@ dropdown) because the choice is consequential and one-way.
 > **"Several of us" is released in production, as a Pro feature**
 > (`CONTRIBUTOR_POOLS_IN_PRODUCTION = true`). Only the pool's creator needs Pro; everyone invited
 > joins free. Free users see it locked with a PRO badge. *Verified at `stage@cd68ee2`, 2026-12-22.*
+>
+> On web, someone can pick *Pool money* before their profile has loaded, which starts on *Several of
+> us*. If the profile then shows they don't have Pro, the choice moves to *Just me*. A later tier
+> change with the page open keeps their choice: if Pro ends, the form explains the lock and can't be
+> submitted until they pick *Just me* or get Pro back. Mobile loads the profile before showing the
+> create screen, so it doesn't have the first case. *TA-62, 2026-12-23.*
 
 **Q3 — the preset**, plus its one or two headline amounts ("Each person puts in", or
 "Total budget" / "Amount to collect").

@@ -374,7 +374,7 @@ Reset to a clean state: Alice ₹10,000 confirmed, Bob ₹10,000 confirmed ⇒ b
 
 | # | Action | Expected |
 |---|---|---|
-| 1 | As a **free** user, Create event → **Pool money** | ⚠️ *Several of us* is **locked with a PRO badge**; *Just me* is available |
+| 1 | As a **free** user, Create event → **Pool money** | ⚠️ *Several of us* is **locked with a PRO badge**; *Just me* is selected, even if the profile loads after the click |
 | 2 | Force the API call anyway as a free user | `403` `FEATURE_REQUIRES_PRO` with `feature: "contributor_pools"` → *"Group pools are a Pro feature"* |
 | 3 | As **Pro**, create a "Several of us" kitty, invite two free users | ⚠️ **They join free and can do everything** — contribute, spend, claim, settle |
 | 4 | Open the Upgrade screen | Lists **Group pools** and **Expenses in Another Currency**; Analytics is marked *coming soon* |
