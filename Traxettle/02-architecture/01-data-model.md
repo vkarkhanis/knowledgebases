@@ -17,6 +17,7 @@ imported by API, web and mobile.
 | `events/{eventId}/participants/{userId}` | membership, role, status | `event.service`, `household.service` (the creator) |
 | `events/{eventId}/household/settings` | **household only**: time zone, budget, income, buffer, custom categories, account labels (TA-46) | `household.service` |
 | `events/{eventId}/householdEntries/{entryId}` | **household only**: the ledger (TA-47) | `household-ledger.service` |
+| `events/{eventId}/householdSchedules/{scheduleId}` | **household only**: planned expenses and money in (TA-48) | `household-schedule.service`, `household-ledger.service` (moves `nextDate`) |
 | `events/{eventId}/householdMonths/{YYYY-MM}` | **household only**: that month's totals, recalculated on every write (TA-47) | `household-ledger.service` |
 | `expenses/{expenseId}` | expense incl. `fundingSource`, `poolCycleId`, `poolDraw`, `poolFlags` | `expense.service`, `pool.service` |
 | `groups/{groupId}` | group with `eventIds[]`, members, payer, representative | `group.service` |
@@ -139,7 +140,7 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 ```
 
 - **Budget and income are never on the event document:** event reads return that document to every member.
-- Deleting the event, or its only member's account, leaves the settings, entries and months behind until TA-49 handles deletion.
+- Deleting the event, or its only member's account, leaves the settings, entries, schedules and months behind until TA-49 handles deletion.
 
 `householdEntries/{entryId}` holds `HouseholdEntry` and `householdMonths/{YYYY-MM}` holds `HouseholdMonthTotals`
 (both in `libraries/shared/src/household.ts`).
@@ -151,7 +152,18 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 - Custom category names are keys in `spendingByCategory` and may contain `.` or `/`: write the document with `set()`, never a
   dotted `update()` path.
 - Queries use only `==` on `monthKey` or `status`, so no composite index is needed.
-- Verified at branch `feat/TA-47-household-entries`, 2026-12-23.
+
+`householdSchedules/{scheduleId}` holds `HouseholdSchedule` (same file). **There is no background job (TA-48):**
+
+- Opening a household, changing its entries or schedules, or listing households first runs `HouseholdLedgerService.catchUp(id)`.
+  It turns every date up to today (in the household's time zone) into an entry and moves the schedule's `nextDate` on in the same
+  transaction, so two people opening it at once enter each date once. It does up to 200 entries per transaction, and repeats.
+- **The entry's id is `<scheduleId>_<date due>`** and stays so after it is paid on another day. An id already there is never overwritten.
+  Its `createdBy` is the schedule's creator, whoever opened the household.
+- An automatic payment the emergency fund can't cover arrives as `due`. Earlier dates get the money first.
+- Changing a schedule never enters past dates again: it carries on from today, or after today if the old dates had reached it.
+- `services/household-occurrences.ts` holds these rules as pure functions. `HouseholdLedgerService.save()` is the only place that writes an entry.
+- Verified at branch `feat/TA-48-household-schedules`, 2026-12-23.
 
 ### Group
 

@@ -307,17 +307,23 @@ endpoints only decide them.
 ## `/api/households`
 
 The free household ledger (Epic TA-44). A household **is an event**, so participants, roles, invitations, renaming and
-deletion use the event routes. Schedules, and paying or skipping a bill, arrive with TA-48.
+deletion use the event routes.
 
 | Method | Path | | Body / notes |
 |---|---|---|---|
 | POST | `/` | 🔐 | `{ name, currency, timeZone }` → `201 Household`. At most **3 per creator**, counted in a transaction (`403 HOUSEHOLD_LIMIT`); joining others' is unlimited. `403 HOUSEHOLD_DISABLED` when switched off |
-| GET | `/` | 🔐 | The caller's `Household[]`, most recently updated first, each with `role`, `settings` and `balances` (now) |
-| GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, budget, `billsDue`, and income and savings for those who may see them). Default: the current month |
+| GET | `/` | 🔐 | The caller's `Household[]`, most recently updated first, each with `role`, `settings`, `balances` (now) and `billsDueCount` (unpaid expenses, every month) |
+| GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, budget, `billsDue`, `moneyInDue`, and income and savings for those who may see them). Default: the current month |
 | GET | `/:eventId/entries?month=YYYY-MM` | 👥 | That month's `HouseholdEntry[]`, newest first. Default: the current month |
 | POST | `/:eventId/entries` | 👥 | `SaveHouseholdEntryDto` → `201 HouseholdEntry`, always with status `done` |
 | PUT | `/:eventId/entries/:entryId` | creator or 🛡 | The same body. **Replaces the entry**: an optional field left out is cleared, except `memberId`. Status and schedule stay |
 | DELETE | `/:eventId/entries/:entryId` | creator or 🛡 | |
+| POST | `/:eventId/entries/:entryId/pay` | 👥 | `{ date, amountMinor }`, both required: the actual day (up to today) and amount → `HouseholdEntry`, now `done`. Also confirms scheduled money in. The entry moves to the month it was paid in |
+| POST | `/:eventId/entries/:entryId/skip` | 👥 | No body → `HouseholdEntry`, now `skipped`. It stays in the ledger and counts for nothing |
+| GET | `/:eventId/schedules` | 👥 | `HouseholdSchedule[]`: the next to come first, finished ones (`nextDate: null`) last |
+| POST | `/:eventId/schedules` | 👥 | `SaveHouseholdScheduleDto` → `201 HouseholdSchedule`. Dates up to today become entries at once |
+| PUT | `/:eventId/schedules/:scheduleId` | creator or 🛡 | The same body. **Replaces the schedule** from its next date on; entries already created keep their amounts |
+| DELETE | `/:eventId/schedules/:scheduleId` | creator or 🛡 | Stops it. Entries already created stay, unpaid bills included |
 | PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. A list replaces the whole list. The time zone can't be changed |
 
 - **Income and savings are removed by the API** for members unless an admin sets `incomeVisibleToMembers`.
@@ -328,16 +334,25 @@ deletion use the event routes. Schedules, and paying or skipping a bill, arrive 
 - **The emergency fund can't go below zero:** `409 HOUSEHOLD_EMERGENCY_SHORT` for a withdrawal, and for removing or lowering
   money already spent. It looks at the balance now, not on the entry's date. The pool may go negative.
 - `category` is a built-in key or one of the household's own. An entry keeps a category or payer that has since been removed.
-- `billsDue` includes unpaid bills from earlier months. `afterBillsDueMinor` is null except in the current month, and leaves out
-  schedules until TA-48.
-- Adding, changing or deleting an entry sends `household:updated` with `reason` `entry_added`, `entry_updated` or
-  `entry_deleted`, and **no email**. It doesn't change the household's `updatedAt`.
+- `billsDue` includes unpaid bills from earlier months. `afterBillsDueMinor` is null except in the current month, and
+  takes off planned pool expenses still to come this month.
+- **Schedule body:** `type` (`expense` or `money_in`), `fund`, `amountMinor`, `title`, `frequency` (`once`, `weekly`, `monthly`,
+  `quarterly`, `half_yearly`, `yearly`), `startDate`, and optional `endDate` (repeating only), `memberId`, `accountLabel`.
+  Category, need and reason work as on entries, except that `opening` can't be scheduled. `paidAutomatically` is for expenses,
+  `infrequent` only for `once`. A new schedule may start at most 12 months back (from the 1st of that month) and no later than 2099.
+- **A new day or frequency needs a new `startDate`**, because later dates are counted from it. Past dates aren't entered again.
+- **Pay and skip act once:** `409 HOUSEHOLD_ALREADY_PAID` or `409 HOUSEHOLD_ALREADY_SKIPPED` when someone was first. Neither can be
+  undone; the entry's creator or an admin can still change or delete it.
+- An entry that is due or skipped **keeps its type** on `PUT` (`400`).
+- **Reading catches up:** the GET routes above (the list included) may first create entries. See the [data model](01-data-model.md).
+- Changes send `household:updated` with a `reason` only, and **no email**: `entry_added`, `entry_updated`, `entry_deleted`,
+  `entry_paid`, `entry_skipped`, `schedule_added`, `schedule_updated`, `schedule_deleted`, or `entries_due` when a catch-up created entries. It doesn't change the household's `updatedAt`.
 - **Switch:** `HOUSEHOLD_TRACKER_ENABLED` (see [Environments](../03-operations/00-environments.md)). Turning it off only stops new households.
 - **Other routes refuse households:** every `/event/:eventId…` route of `/api/expenses`, `/api/groups`, `/api/pools` and
   `/api/settlements`, the expense and group creation routes, `POST /api/groups/:groupId/add-to-event` and `fx-preview` answer
   `409 NOT_FOR_HOUSEHOLD` through `middleware/not-for-household.ts` (a non-member gets the usual `403`). **A new route of
   that kind needs the same middleware.**
-- Verified at branch `feat/TA-47-household-entries`, 2026-12-23.
+- Verified at branch `feat/TA-48-household-schedules`, 2026-12-23.
 
 ---
 

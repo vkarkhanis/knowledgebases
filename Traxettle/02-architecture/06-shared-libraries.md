@@ -75,15 +75,15 @@ the clients (rendering the balance meter), so both always agree."*
 | Pool — maths | `allocateMinor`, `AllocationWeight`, `ContributionLike`, `DrawLike`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `DrawDecision`, `reconcileCycle`, `ReconcileInput`, `ReconcileResult`, `splitForMembershipChange` |
 | Pool — money | `currencyExponent`, `toMinor`, `fromMinor`, `entityKey`, `parseEntityKey`, `resolveFundingModel`, `resolveFundingSource`, `isPoolFundedEvent`, `isPoolFundedExpense`, `allowedFundingSources`, **`canApproveDraw()`** |
 | Pool — UI | `CURRENCY_SYMBOLS`, `currencySymbol`, `formatMinor`, `POOL_NOUN`, `poolNoun`, `ZONE_TONE`, `CONTRIBUTION_STATUS`, `describePoolRefusal`, `canRecordAnyway`, `toPoolError`, `poolErrorText`, `PoolErrorInfo`, `isReceiptRequired`, `meterGeometry`, `meterCaption`, `FundingKind`, `FunderChoice`, `FundingChoice`, `DEFAULT_FUNDING_CHOICE`, `CONTRIBUTOR_PRESETS`, `withPreset`, `needsTarget`, `validateFundingChoice`, `buildFundingPayload`, **`poolPaymentActionsText()`**, **`ReimbursementStatus`**, **`REIMBURSEMENT_STATUS`**, **`reimbursementStatus()`**, **`CONTRIBUTOR_POOLS_IN_PRODUCTION`**, **`contributorPoolsAvailable()`**, **`choosePool()`** |
-| Household API (TA-46) | `Household`, `HouseholdRole`, `CreateHouseholdDto`, `UpdateHouseholdSettingsDto`, `HouseholdAmountChange`, `HouseholdDetails`, `HouseholdMonth`, `SaveHouseholdEntryDto` (TA-47), **`isHousehold()`**, **`canSeeHouseholdIncome()`** (use it for savings too), `HOUSEHOLD_MAX_PER_CREATOR`, `HOUSEHOLD_MAX_AMOUNT_MINOR` |
+| Household API (TA-46) | `Household`, `HouseholdRole`, `CreateHouseholdDto`, `UpdateHouseholdSettingsDto`, `HouseholdAmountChange`, `HouseholdDetails`, `HouseholdMonth`, `SaveHouseholdEntryDto` (TA-47), `SaveHouseholdScheduleDto`, `PayHouseholdEntryDto`, `HOUSEHOLD_SCHEDULE_MAX_MONTHS_BACK` (TA-48), **`isHousehold()`**, **`canSeeHouseholdIncome()`** (use it for savings too), `HOUSEHOLD_MAX_PER_CREATOR`, `HOUSEHOLD_MAX_AMOUNT_MINOR` |
 | Household (TA-45) | Types: `HouseholdEntry`, `HouseholdSchedule`, `HouseholdMonthTotals`, `HouseholdBalances`, `HouseholdSettings`, `HouseholdCost`, `HouseholdPlan`, `HouseholdForecast`. Dates: `todayInTimeZone`, `isTimeZone`, `isCalendarDate`, `isMonthKey`, `monthKeyOf`, `addMonths`, `monthEndDate`, `needsSchedule`. Schedules: `scheduleDatesBetween`, `nextScheduleDate`, `catchUpSchedule`, `scheduleEntryId`, `scheduleEntryStatus`, `scheduleIsInfrequent`, `isInfrequent`. Ledger: `entryEffect`, `computeMonthTotals`, `rebuildMonthTotals`, `computeBalances`, `computeAfterBillsDue`, `emergencyShortfall`, `amountForMonth`, `computeSavings`. Calculator: `computeHouseholdPlan`, `forecastHousehold`, `HOUSEHOLD_TIMES_PER_YEAR`, `HOUSEHOLD_DEFAULT_BUFFER_PERCENT` |
 | Password | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 
 ### Household tracker (TA-45)
 
 The rules for the free household ledger (Epic TA-44). The API can create, list and
-configure households and keep their entries and monthly totals (TA-46 and TA-47, [API reference](02-api-reference.md));
-schedules and the screens are TA-48 onwards.
+configure households, keep their entries and monthly totals, and run their schedules (TA-46 to TA-48,
+[API reference](02-api-reference.md)). The screens are TA-50 onwards.
 `Event.type` includes `'household'`, but `CreateEventDto` and `UpdateEventDto` don't. It has nothing to do with the Pro **Fund** pool, whose preset key is also `household`.
 
 | Rule | How it works |
@@ -148,7 +148,7 @@ Rush resolves these as `workspace:^1.0.0` dependencies.
 
 ---
 
-**Household section verified at:** branch `feat/TA-46-household-api`, 2026-12-23.
+**Household section verified at:** branch `feat/TA-48-household-schedules`, 2026-12-23.
 
 **Sources:** `libraries/shared/src/**` · `libraries/shared/package.json` ·
 `libraries/ui/src/**` · `libraries/ui/package.json` · `rush.json` ·
