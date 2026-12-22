@@ -23,7 +23,7 @@ Legend: 🔓 public · 🔐 authenticated · 👥 participant · 🛡 event admi
 | Method | Path | | Notes |
 |---|---|---|---|
 | GET | `/health` | 🔓 | `{ status: "OK", timestamp }` |
-| GET | `/api/config` | 🔓 | Runtime config: `env`, `apiUrl` (derived from the request), `firebaseConfig`, `revenueCatConfig` |
+| GET | `/api/config` | 🔓 | Runtime config: `env`, `apiUrl` (derived from the request), `firebaseConfig`, `revenueCatConfig`, `features: { household }` (whether new households can be created, TA-46) |
 | GET | `/auth/email-link` | 🔓 | HTML page that deep-links a Firebase email-link into the mobile app (`com.traxettle.app://auth/email-link?...`) |
 
 ---
@@ -73,10 +73,10 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 
 | Method | Path | | Body / notes |
 |---|---|---|---|
-| GET | `/` | 🔐 | Events the user created or participates in. Closed events excluded from the dashboard view |
-| POST | `/` | 🔐 ⭐ | `CreateEventDto` — see below. ⚠️ Also enforces the **free-tier quota**: a non-Pro user with ≥3 `active`-or-`closed` events gets `403`. Uses `hasActivePro()`, so a **lapsed** Pro counts as free; `mock-` users are exempt |
+| GET | `/` | 🔐 | Events the user created or participates in. Closed events excluded from the dashboard view. **Households are left out** (use `GET /api/households`) |
+| POST | `/` | 🔐 ⭐ | `CreateEventDto` — see below. ⚠️ Also enforces the **free-tier quota**: a non-Pro user with ≥3 `active`-or-`closed` events gets `403`. Uses `hasActivePro()`, so a **lapsed** Pro counts as free; `mock-` users are exempt. Households don't count, and can't be created here |
 | GET | `/:eventId` | 👥 | |
-| PUT | `/:eventId` | 🛡 ⭐ | `UpdateEventDto` incl. `status` transitions |
+| PUT | `/:eventId` | 🛡 ⭐ | `UpdateEventDto` incl. `status` transitions. For a household, changing the type, currency, FX, status or funding gives `409 NOT_FOR_HOUSEHOLD`; nothing can be turned into a household (`400`) |
 | DELETE | `/:eventId` | 🛡 | Blocked for `settled`/`closed`. Cascades expenses, settlements, invitations, participants |
 | GET | `/:eventId/participants` | 👥 | `EventParticipant[]` with display names resolved |
 | POST | `/:eventId/participants` | 🛡 | `{ userId, role? }` |
@@ -304,6 +304,27 @@ endpoints only decide them.
 
 ---
 
+## `/api/households`
+
+The free household ledger (Epic TA-44). A household **is an event**, so participants, roles, invitations, renaming and
+deletion use the event routes. Entries, months and schedules arrive with TA-47 and TA-48.
+
+| Method | Path | | Body / notes |
+|---|---|---|---|
+| POST | `/` | 🔐 | `{ name, currency, timeZone }` → `201 Household`. At most **3 per creator**, counted in a transaction (`403 HOUSEHOLD_LIMIT`); joining others' is unlimited. `403 HOUSEHOLD_DISABLED` when switched off |
+| GET | `/` | 🔐 | The caller's `Household[]`, most recently updated first, each with `role` and `settings`. No balances yet |
+| PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. A list replaces the whole list. The time zone can't be changed |
+
+- **Income is removed by the API** for members unless an admin sets `incomeVisibleToMembers`.
+- **Switch:** `HOUSEHOLD_TRACKER_ENABLED` (see [Environments](../03-operations/00-environments.md)). Turning it off only stops new households.
+- **Other routes refuse households:** every `/event/:eventId…` route of `/api/expenses`, `/api/groups`, `/api/pools` and
+  `/api/settlements`, the expense and group creation routes, `POST /api/groups/:groupId/add-to-event` and `fx-preview` answer
+  `409 NOT_FOR_HOUSEHOLD` through `middleware/not-for-household.ts` (a non-member gets the usual `403`). **A new route of
+  that kind needs the same middleware.**
+- Verified at branch `feat/TA-46-household-api`, 2026-12-23.
+
+---
+
 ## `/api/uploads`
 
 One shared uploader. `POST /api/uploads` 🔐, with a **discriminated union** body on `scope`:
@@ -359,8 +380,11 @@ requires `INTERNAL_TIER_SWITCH_ENABLED=true` plus either a local/dev/test enviro
 | 401 | `AUTH_SESSION_REVOKED` | Valid JWT but the session was revoked |
 | 403 | `FEATURE_REQUIRES_PRO` | Pro capability required; `feature` names it (e.g. `multi_currency_settlement`) |
 | 403 | — | `Forbidden: …` — not an admin, not the payer/payee, event locked |
-| 400 | `VALIDATION_ERROR` | zod rejected a pool payload; `error` is `"<path>: <message>"` |
+| 400 | `VALIDATION_ERROR` | zod rejected a pool or household payload; `error` is `"<path>: <message>"` |
 | 400 | `FUNDING_SOURCE_NOT_ALLOWED` | This funding source is not available in this event's funding model |
+| 403 | `HOUSEHOLD_LIMIT` | The caller has already created 3 households |
+| 403 | `HOUSEHOLD_DISABLED` | New households are switched off on this API |
+| 409 | `NOT_FOR_HOUSEHOLD` | A split-expense, group, pool or settlement action, or a fixed field, on a household |
 | 403 | `POOL_SELF_APPROVAL` | *"You can't approve your own expense. Ask the custodian or another admin."* A manager may not approve their own pool expense — **except the custodian** |
 | 409 | `POOL_PENDING_DRAWS` | *"Approve or reject pending pool expenses before settling up"* |
 | 409 | — | `Cannot approve: this draw is <status>` — the draw is no longer `pending` |
@@ -443,6 +467,6 @@ node scripts/local-dev/pool-smoke.mjs      # expects "ALL LIVE CHECKS PASSED"
 ---
 
 **Sources:** `apps/api/src/index.ts` · `apps/api/src/routes/*.ts` ·
-`apps/api/src/validation/pool.schemas.ts` · `apps/api/src/middleware/auth.ts` ·
+`apps/api/src/validation/{pool,household}.schemas.ts` · `apps/api/src/middleware/{auth,not-for-household}.ts` ·
 `apps/api/src/utils/event-access.ts` · `libraries/shared/src/{index,pool,pool-ui}.ts` ·
 `traxettle-app/docs/utility/MONEY_POOLING_DESIGN.md` §5

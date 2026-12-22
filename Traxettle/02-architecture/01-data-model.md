@@ -14,7 +14,8 @@ imported by API, web and mobile.
 | `users/{userId}` | user profile + entitlement + payment methods | `auth.service`, `users` route, `entitlement.service`, `revenuecat.service` |
 | `users/{userId}/sessions/{sessionId}` | active session for revocation | `auth.service` |
 | `events/{eventId}` | event incl. `fundingModel`, `poolConfig`, `settlementApprovals` | `event.service`, `settlement.service`, `pool.service` |
-| `events/{eventId}/participants/{userId}` | membership, role, status | `event.service` |
+| `events/{eventId}/participants/{userId}` | membership, role, status | `event.service`, `household.service` (the creator) |
+| `events/{eventId}/household/settings` | **household only**: time zone, budget, income, buffer, custom categories, account labels (TA-46) | `household.service` |
 | `expenses/{expenseId}` | expense incl. `fundingSource`, `poolCycleId`, `poolDraw`, `poolFlags` | `expense.service`, `pool.service` |
 | `groups/{groupId}` | group with `eventIds[]`, members, payer, representative | `group.service` |
 | `invitations/{invitationId}` | invitation with token and expiry | `invitation.service` |
@@ -86,7 +87,7 @@ interface Event {
   id: string;
   name: string;
   description?: string;
-  type: 'trip' | 'event';
+  type: 'trip' | 'event' | 'household';   // 'household' only through POST /api/households (TA-46)
   startDate: Date;
   endDate?: Date;
   currency: string;                     // expense currency
@@ -116,6 +117,28 @@ interface SettlementApproval {
   entityType: 'user' | 'group'; displayName?: string;
 }
 ```
+
+### Household (TA-46)
+
+An event with `type: 'household'`, so membership, invitations and roles work as on any event. Test for one with
+`isHousehold(event)` from `@traxettle/shared`. It never has `fundingModel`, FX fields, expenses, groups, settlements or pool records.
+
+`events/{id}/household/settings` holds `HouseholdSettings`:
+
+```ts
+{
+  timeZone: string;                                     // set at creation
+  bufferPercent?: number;                               // whole number, 0–100
+  incomeVisibleToMembers?: boolean;                     // absent ⇒ admins only (D4)
+  customCategories?: string[]; accountLabels?: string[];
+  budgetMinorByMonth?: Record<'YYYY-MM', number | null>;  // applies from that month on; null ⇒ not set
+  incomeMinorByMonth?: Record<'YYYY-MM', number | null>;
+}
+```
+
+- **Budget and income are never on the event document:** event reads return that document to every member.
+- Deleting the event, or its only member's account, leaves this document behind until TA-49 handles deletion.
+- Verified at branch `feat/TA-46-household-api`, 2026-12-23.
 
 ### Group
 

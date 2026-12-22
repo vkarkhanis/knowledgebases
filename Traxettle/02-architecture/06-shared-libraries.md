@@ -26,7 +26,7 @@ is why the API, the web app and the mobile app can all depend on it.
 | `src/pool-math.ts` | 531 | `allocateMinor`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `reconcileCycle`, `splitForMembershipChange` |
 | `src/pool-ui.ts` | 270 | Presentation helpers shared by both clients: formatting, refusal copy, receipt rule, meter geometry, the create-event funding choice |
 | `src/expense-visibility.ts` | — | Who may see which expense — the private-expense and "paid on behalf of" visibility rule, shared so the API and both clients agree |
-| `src/household.ts` | ~145 | **Household tracker types** (TA-45): entries, schedules, monthly totals, settings, `HOUSEHOLD_CATEGORIES`. See [Household tracker](#household-tracker-ta-45) |
+| `src/household.ts` | ~205 | **Household tracker types** (TA-45): entries, schedules, monthly totals, settings, `HOUSEHOLD_CATEGORIES`; the `/api/households` contracts, limits and access helpers (TA-46). See [Household tracker](#household-tracker-ta-45) |
 | `src/household-dates.ts` | ~160 | Calendar rules: today in a time zone, month keys, the dates a schedule falls on |
 | `src/household-math.ts` | ~155 | Monthly totals, balances with carry-over, after bills due, savings |
 | `src/household-calculator.ts` | ~130 | Recommended monthly amount and the 12-month check |
@@ -75,14 +75,15 @@ the clients (rendering the balance meter), so both always agree."*
 | Pool — maths | `allocateMinor`, `AllocationWeight`, `ContributionLike`, `DrawLike`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `DrawDecision`, `reconcileCycle`, `ReconcileInput`, `ReconcileResult`, `splitForMembershipChange` |
 | Pool — money | `currencyExponent`, `toMinor`, `fromMinor`, `entityKey`, `parseEntityKey`, `resolveFundingModel`, `resolveFundingSource`, `isPoolFundedEvent`, `isPoolFundedExpense`, `allowedFundingSources`, **`canApproveDraw()`** |
 | Pool — UI | `CURRENCY_SYMBOLS`, `currencySymbol`, `formatMinor`, `POOL_NOUN`, `poolNoun`, `ZONE_TONE`, `CONTRIBUTION_STATUS`, `describePoolRefusal`, `canRecordAnyway`, `toPoolError`, `poolErrorText`, `PoolErrorInfo`, `isReceiptRequired`, `meterGeometry`, `meterCaption`, `FundingKind`, `FunderChoice`, `FundingChoice`, `DEFAULT_FUNDING_CHOICE`, `CONTRIBUTOR_PRESETS`, `withPreset`, `needsTarget`, `validateFundingChoice`, `buildFundingPayload`, **`poolPaymentActionsText()`**, **`ReimbursementStatus`**, **`REIMBURSEMENT_STATUS`**, **`reimbursementStatus()`**, **`CONTRIBUTOR_POOLS_IN_PRODUCTION`**, **`contributorPoolsAvailable()`**, **`choosePool()`** |
+| Household API (TA-46) | `Household`, `HouseholdRole`, `CreateHouseholdDto`, `UpdateHouseholdSettingsDto`, `HouseholdAmountChange`, **`isHousehold()`**, **`canSeeHouseholdIncome()`** (use it for savings too), `HOUSEHOLD_MAX_PER_CREATOR`, `HOUSEHOLD_MAX_AMOUNT_MINOR` |
 | Household (TA-45) | Types: `HouseholdEntry`, `HouseholdSchedule`, `HouseholdMonthTotals`, `HouseholdBalances`, `HouseholdSettings`, `HouseholdCost`, `HouseholdPlan`, `HouseholdForecast`. Dates: `todayInTimeZone`, `isTimeZone`, `isCalendarDate`, `isMonthKey`, `monthKeyOf`, `addMonths`, `monthEndDate`, `needsSchedule`. Schedules: `scheduleDatesBetween`, `nextScheduleDate`, `catchUpSchedule`, `scheduleEntryId`, `scheduleEntryStatus`, `scheduleIsInfrequent`, `isInfrequent`. Ledger: `entryEffect`, `computeMonthTotals`, `rebuildMonthTotals`, `computeBalances`, `computeAfterBillsDue`, `emergencyShortfall`, `amountForMonth`, `computeSavings`. Calculator: `computeHouseholdPlan`, `forecastHousehold`, `HOUSEHOLD_TIMES_PER_YEAR`, `HOUSEHOLD_DEFAULT_BUFFER_PERCENT` |
 | Password | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 
 ### Household tracker (TA-45)
 
-The rules for the free household ledger (Epic TA-44). **Only these shared functions exist so far:** the API,
-web and mobile parts are TA-46 onwards, and `Event.type` doesn't include `'household'` yet. It has nothing to do
-with the Pro **Fund** pool, whose preset key is also `household`.
+The rules for the free household ledger (Epic TA-44). The API can create, list and
+configure households (TA-46, [API reference](02-api-reference.md)); entries, schedules and the screens are TA-47 onwards.
+`Event.type` includes `'household'`, but `CreateEventDto` and `UpdateEventDto` don't. It has nothing to do with the Pro **Fund** pool, whose preset key is also `household`.
 
 | Rule | How it works |
 |---|---|
@@ -146,7 +147,7 @@ Rush resolves these as `workspace:^1.0.0` dependencies.
 
 ---
 
-**Household section verified at:** branch `feat/TA-45-household-shared-maths`, 2026-12-22.
+**Household section verified at:** branch `feat/TA-46-household-api`, 2026-12-23.
 
 **Sources:** `libraries/shared/src/**` · `libraries/shared/package.json` ·
 `libraries/ui/src/**` · `libraries/ui/package.json` · `rush.json` ·

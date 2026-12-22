@@ -74,6 +74,7 @@ above. CI does the same.
 | `routes/expenses.test.ts` | expense CRUD incl. the pool funding paths |
 | `routes/events.test.ts`, `events.pro-gating.test.ts` | event CRUD, Pro gating |
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
+| `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
 | `routes/billing.test.ts`, `internal-entitlements.test.ts` | RevenueCat webhook, tier switch |
 | `services/pool.service.test.ts` (284) | pool orchestration |
 | `services/settlement.service.test.ts` | greedy algorithm, entity balances, initiate/approve, auto-settle, on-behalf-of, edge cases |
@@ -88,7 +89,7 @@ above. CI does the same.
 
 | File | Purpose |
 |---|---|
-| `__tests__/helpers/memoryFirestore.ts` (147) | An in-memory Firestore mirroring the API's own fallback, so route tests run with no Firebase at all. **Limits:** `runTransaction` just runs the function, so conflicts between two writers need the Firebase emulator |
+| `__tests__/helpers/memoryFirestore.ts` (147) | An in-memory Firestore mirroring the API's own fallback, so route tests run with no Firebase at all. **Limits:** `runTransaction` runs one transaction at a time and doesn't roll back, as does the API's own fallback (TA-46), so real conflicts between two writers need the Firebase emulator |
 | `__tests__/helpers/poolHarness.ts` (118) | Builds pool fixtures — events, cycles, contributions, draws — so a pooling test is a few lines |
 | `__tests__/utils/firestore-merge.test.ts` | Pins the stand-in's `set(merge)` / `update()` semantics to the real SDK's |
 
@@ -154,7 +155,7 @@ failure, 2 retries in CI.
 `rushx`, so a **global `rushx`** is required to run Playwright.
 
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
-`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`.
+`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-api`.
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).
 

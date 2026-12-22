@@ -118,6 +118,14 @@ Observed `reason` values:
 The contribution-action reasons are generated as `` `contribution_${path}` `` in
 `routes/pools.ts`, so they follow the URL segment exactly.
 
+### Household — room `event:{id}`
+
+| Event | Payload | When |
+|---|---|---|
+| `household:updated` | `{ reason: 'settings' }` | `PUT /api/households/:id/settings` (TA-46) |
+
+It carries **a reason only, never amounts**, because joining a room needs no sign-in (§1). No client listens yet.
+
 ### Pool alerts — room `user:{custodianId}`
 
 | Event | Payload | When |
