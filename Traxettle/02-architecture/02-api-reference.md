@@ -76,10 +76,10 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | GET | `/` | 🔐 | Events the user created or participates in. Closed events excluded from the dashboard view. **Households are left out** (use `GET /api/households`) |
 | POST | `/` | 🔐 ⭐ | `CreateEventDto` — see below. ⚠️ Also enforces the **free-tier quota**: a non-Pro user with ≥3 `active`-or-`closed` events gets `403`. Uses `hasActivePro()`, so a **lapsed** Pro counts as free; `mock-` users are exempt. Households don't count, and can't be created here |
 | GET | `/:eventId` | 👥 | |
-| PUT | `/:eventId` | 🛡 ⭐ | `UpdateEventDto` incl. `status` transitions. For a household, changing the type, currency, FX, status or funding gives `409 NOT_FOR_HOUSEHOLD`; nothing can be turned into a household (`400`) |
-| DELETE | `/:eventId` | 🛡 | Blocked for `settled`/`closed`. Cascades expenses, settlements, invitations, participants |
+| PUT | `/:eventId` | 🛡 ⭐ | `UpdateEventDto` incl. `status` transitions. For a household, changing the type, currency, FX, status or funding gives `409 NOT_FOR_HOUSEHOLD`, and an archived one `409 HOUSEHOLD_READ_ONLY`; nothing can be turned into a household (`400`) |
+| DELETE | `/:eventId` | 🛡 | Blocked for `payment`/`settled`/`closed`. Deletes the invitations and participants, and marks pending settlements `terminated`. Expenses and groups stay. **A household** can also be deleted when archived, and leaves nothing behind (TA-49) |
 | GET | `/:eventId/participants` | 👥 | `EventParticipant[]` with display names resolved |
-| POST | `/:eventId/participants` | 🛡 | `{ userId, role? }` |
+| POST | `/:eventId/participants` | 🛡 | `{ userId, role? }`. `404` if the event has just been deleted |
 | DELETE | `/:eventId/participants/:userId` | 🛡 or self | Creator cannot be removed. In a pool, triggers `onMembershipChanged` |
 | PUT | `/:eventId/participants/:userId/role` | 🛡 | `{ role: 'admin'\|'member' }` |
 | POST | `/:eventId/backfill-participants` | 🛡 | Repair utility for legacy events |
@@ -195,7 +195,7 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 | GET | `/:invitationId` | 🔐 | |
 | GET | `/token/:token` | 🔓 | **Public** — so an invite link works before sign-in |
 | POST | `/` | 🛡 | `CreateInvitationDto { eventId, inviteeEmail?, inviteePhone?, inviteeUserId?, groupId?, role?, message? }` |
-| POST | `/:invitationId/accept` | 🔐 | Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused |
+| POST | `/:invitationId/accept` | 🔐 | Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
 | POST | `/:invitationId/decline` | 🔐 | |
 | DELETE | `/:invitationId` | inviter | Revoke |
 | POST | `/history-email` | 🔐 | Emails invitation history |
@@ -312,7 +312,7 @@ deletion use the event routes.
 | Method | Path | | Body / notes |
 |---|---|---|---|
 | POST | `/` | 🔐 | `{ name, currency, timeZone }` → `201 Household`. At most **3 per creator**, counted in a transaction (`403 HOUSEHOLD_LIMIT`); joining others' is unlimited. `403 HOUSEHOLD_DISABLED` when switched off |
-| GET | `/` | 🔐 | The caller's `Household[]`, most recently updated first, each with `role`, `settings`, `balances` (now) and `billsDueCount` (unpaid expenses, every month) |
+| GET | `/` | 🔐 | The caller's `Household[]`, archived ones included (`status: 'closed'`), most recently updated first, each with `role`, `settings`, `balances` (now) and `billsDueCount` (unpaid expenses, every month) |
 | GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, budget, `billsDue`, `moneyInDue`, and income and savings for those who may see them). Default: the current month |
 | GET | `/:eventId/entries?month=YYYY-MM` | 👥 | That month's `HouseholdEntry[]`, newest first. Default: the current month |
 | POST | `/:eventId/entries` | 👥 | `SaveHouseholdEntryDto` → `201 HouseholdEntry`, always with status `done` |
@@ -325,6 +325,8 @@ deletion use the event routes.
 | PUT | `/:eventId/schedules/:scheduleId` | creator or 🛡 | The same body. **Replaces the schedule** from its next date on; entries already created keep their amounts |
 | DELETE | `/:eventId/schedules/:scheduleId` | creator or 🛡 | Stops it. Entries already created stay, unpaid bills included |
 | PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. A list replaces the whole list. The time zone can't be changed |
+| POST | `/:eventId/archive` | 🛡 | No body → the `Household`, now `status: 'closed'`. Enters what is due by today first. Repeating it changes nothing (TA-49) |
+| POST | `/:eventId/reopen` | 🛡 | No body → the `Household`, now `active`, with the dates missed meanwhile entered |
 
 - **Income and savings are removed by the API** for members unless an admin sets `incomeVisibleToMembers`.
 - **Entry body:** `type`, `fund`, `amountMinor`, `date`, `title`, and optional `memberId` (default: the caller), `accountLabel`
@@ -334,7 +336,7 @@ deletion use the event routes.
 - **The emergency fund can't go below zero:** `409 HOUSEHOLD_EMERGENCY_SHORT` for a withdrawal, and for removing or lowering
   money already spent. It looks at the balance now, not on the entry's date. The pool may go negative.
 - `category` is a built-in key or one of the household's own. An entry keeps a category or payer that has since been removed.
-- `billsDue` includes unpaid bills from earlier months. `afterBillsDueMinor` is null except in the current month, and
+- `billsDue` includes unpaid bills from earlier months. `afterBillsDueMinor` is null except in the current month and when archived, and
   takes off planned pool expenses still to come this month.
 - **Schedule body:** `type` (`expense` or `money_in`), `fund`, `amountMinor`, `title`, `frequency` (`once`, `weekly`, `monthly`,
   `quarterly`, `half_yearly`, `yearly`), `startDate`, and optional `endDate` (repeating only), `memberId`, `accountLabel`.
@@ -344,15 +346,18 @@ deletion use the event routes.
 - **Pay and skip act once:** `409 HOUSEHOLD_ALREADY_PAID` or `409 HOUSEHOLD_ALREADY_SKIPPED` when someone was first. Neither can be
   undone; the entry's creator or an admin can still change or delete it.
 - An entry that is due or skipped **keeps its type** on `PUT` (`400`).
-- **Reading catches up:** the GET routes above (the list included) may first create entries. See the [data model](01-data-model.md).
+- **Archived is read-only (TA-49):** `409 HOUSEHOLD_READ_ONLY` for every change to entries, schedules, pay, skip and settings, and for renaming,
+  adding or inviting people, accepting an invitation, changing a role and uploading a receipt. Still allowed: reading, leaving or removing
+  someone, declining or withdrawing an invitation, and deleting it. It counts towards the 3 per creator.
+- **Reading catches up**, unless archived: the GET routes above (the list included) may first create entries. See the [data model](01-data-model.md).
 - Changes send `household:updated` with a `reason` only, and **no email**: `entry_added`, `entry_updated`, `entry_deleted`,
-  `entry_paid`, `entry_skipped`, `schedule_added`, `schedule_updated`, `schedule_deleted`, or `entries_due` when a catch-up created entries. It doesn't change the household's `updatedAt`.
+  `entry_paid`, `entry_skipped`, `schedule_added`, `schedule_updated`, `schedule_deleted`, `archived`, `reopened`, or `entries_due` when a catch-up created entries. Only archiving and reopening change the household's `updatedAt`.
 - **Switch:** `HOUSEHOLD_TRACKER_ENABLED` (see [Environments](../03-operations/00-environments.md)). Turning it off only stops new households.
 - **Other routes refuse households:** every `/event/:eventId…` route of `/api/expenses`, `/api/groups`, `/api/pools` and
   `/api/settlements`, the expense and group creation routes, `POST /api/groups/:groupId/add-to-event` and `fx-preview` answer
   `409 NOT_FOR_HOUSEHOLD` through `middleware/not-for-household.ts` (a non-member gets the usual `403`). **A new route of
   that kind needs the same middleware.**
-- Verified at branch `feat/TA-48-household-schedules`, 2026-12-23.
+- Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23.
 
 ---
 
@@ -372,6 +377,7 @@ One shared uploader. `POST /api/uploads` 🔐, with a **discriminated union** bo
 
 | | |
 |---|---|
+| Households (TA-49) | `expense_receipt` accepts a household's id, unless it is archived; its files are deleted with it. `pool_advance_proof` answers `409 NOT_FOR_HOUSEHOLD` |
 | Returns | `201` with the stored object (including a URL to put on the record) |
 | Limits | 5 MB; MIME allowlist; **PDF allowed** for both scopes |
 | Storage paths | `events/{eventId}/receipts/…`, `pools/{eventId}/contributions/{id}/…`, `settlements/{id}/proofs/…` |
@@ -414,6 +420,7 @@ requires `INTERNAL_TIER_SWITCH_ENABLED=true` plus either a local/dev/test enviro
 | 400 | `VALIDATION_ERROR` | zod rejected a pool or household payload; `error` is `"<path>: <message>"` |
 | 400 | `FUNDING_SOURCE_NOT_ALLOWED` | This funding source is not available in this event's funding model |
 | 403 | `HOUSEHOLD_LIMIT` | The caller has already created 3 households |
+| 409 | `HOUSEHOLD_READ_ONLY` | The household is archived |
 | 403 | `HOUSEHOLD_DISABLED` | New households are switched off on this API |
 | 409 | `NOT_FOR_HOUSEHOLD` | A split-expense, group, pool or settlement action, or a fixed field, on a household |
 | 403 | `POOL_SELF_APPROVAL` | *"You can't approve your own expense. Ask the custodian or another admin."* A manager may not approve their own pool expense — **except the custodian** |

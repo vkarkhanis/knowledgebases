@@ -97,7 +97,7 @@ interface Event {
   settlementCurrency?: string;          // defaults to currency. Pro to differ.
   fxRateMode?: 'predefined' | 'eod';
   predefinedFxRates?: Record<string, number>;   // key "USD_INR"
-  status: 'active' | 'review' | 'payment' | 'settled' | 'closed';
+  status: 'active' | 'review' | 'payment' | 'settled' | 'closed';   // household: active | closed (archived) | deleted (being deleted)
   settlementApprovals?: Record<string, SettlementApproval>;   // key = entity key
   settlementStale?: boolean;
   fundingModel?: EventFundingModel;     // ABSENT ⇒ 'peer_to_peer'. Never written on p2p events.
@@ -140,7 +140,26 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 ```
 
 - **Budget and income are never on the event document:** event reads return that document to every member.
-- Deleting the event, or its only member's account, leaves the settings, entries, schedules and months behind until TA-49 handles deletion.
+
+**Archive and deletion (TA-49).** Both are the event's `status`, so there is no extra field:
+
+| `status` | Meaning |
+|---|---|
+| `active` | In use |
+| `closed` | **Archived**: readable, not changeable (`isArchivedHousehold(event)` from shared). An admin can reopen it |
+| `deleted` | **Being deleted**: every route answers as if it had gone (`isDeletedHousehold` in `household-store.ts`). Never sent to the apps |
+
+- **Every write to a household or under it is a transaction that starts with `loadHousehold(tx, id)`** (or `changeHousehold`, which also
+  refuses an archived one). It reads the event document, so a write that meets a deletion or an archive runs again and is refused.
+  New code that writes under `events/{id}` for a household must do the same, or it can leave data behind.
+- **Deleting takes two steps** (`services/household-deletion.ts`): `markHouseholdDeleted`, then `finishHouseholdDeletion`, which removes
+  entries, schedules, months, settings, invitations, uploaded files (`events/{id}/` in Storage), participants and, last, the event, in batches of 400.
+  If it is interrupted the mark stays: deleting again carries on, and so does any member listing their households.
+  **A new sub-collection has to be added to `finishHouseholdDeletion`.**
+- **Archived households don't catch up.** Dates missed meanwhile are entered when it is reopened, exactly as if it had never been archived.
+- **Deleting an account** deletes a household with no other member who has joined. Otherwise the household keeps its whole ledger:
+  the leaver becomes "Deleted user", the member who joined first becomes admin if there is no other, and the leaver's schedules go on
+  under their id, so only an admin can change them.
 
 `householdEntries/{entryId}` holds `HouseholdEntry` and `householdMonths/{YYYY-MM}` holds `HouseholdMonthTotals`
 (both in `libraries/shared/src/household.ts`).
@@ -163,7 +182,7 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 - An automatic payment the emergency fund can't cover arrives as `due`. Earlier dates get the money first.
 - Changing a schedule never enters past dates again: it carries on from today, or after today if the old dates had reached it.
 - `services/household-occurrences.ts` holds these rules as pure functions. `HouseholdLedgerService.save()` is the only place that writes an entry.
-- Verified at branch `feat/TA-48-household-schedules`, 2026-12-23.
+- Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23.
 
 ### Group
 
