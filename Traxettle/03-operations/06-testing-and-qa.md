@@ -76,7 +76,7 @@ above. CI does the same.
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
 | `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68): how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
-| `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion |
+| `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion. Also with their settlement or expense, and which links may delete a file (TA-67) |
 | `routes/households.lifecycle.test.ts` | Deleting and archiving households (TA-49): nothing left behind, interrupted deletion, account deletion, read-only. Its store keeps the sub-collections of a deleted document, as Firestore does: `createMemoryFirestore({ keepOrphans: true })` |
 | `routes/billing.test.ts`, `internal-entitlements.test.ts` | RevenueCat webhook, tier switch |
 | `services/pool.service.test.ts` (284) | pool orchestration |
@@ -160,6 +160,7 @@ failure, 2 retries in CI.
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
 `groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files).
+On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).
 

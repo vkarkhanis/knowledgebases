@@ -189,7 +189,7 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 
 An event's files are under `events/{eventId}/`, `pools/{eventId}/` and, for each of its settlements, `settlements/{settlementId}/`.
 `eventFilePrefixes` (`services/event-files.ts`) lists them. **A new kind of upload has to be stored with `storeEventFile` and be
-under one of these, or added there.**
+under one of these, or added there.** Settlement proofs go through `storeSettlementProof`, which also checks the settlement.
 
 | When | Files |
 |---|---|
@@ -197,6 +197,8 @@ under one of these, or added there.**
 | An account is deleted, nobody else has joined the trip | Deleted with the trip |
 | An account is deleted, others have joined | **All kept**, the leaver's own uploads included: they are the evidence for expenses and payments the others still share |
 | The last member of that trip deletes their account | Deleted with the trip |
+| A settlement is removed on its own: the plan is made again, or a pool claim or spend is edited or deleted (TA-67) | Its proofs are deleted. Pool payments folded into a plan stay, and keep theirs |
+| An expense is deleted, or a receipt is taken off it (TA-67) | The receipt is deleted, unless another expense of the trip links to it (private ones count) |
 
 - **Order:** files, then documents, then a second look for files. If the first step fails, nothing else has changed and deleting again
   works. The second look, and the check in `storeEventFile`, catch a file uploaded during the deletion.
@@ -204,6 +206,14 @@ under one of these, or added there.**
   trips the user is alone in first, then reads the trips again, so it doesn't write old data over what others have just changed.
 - **Who counts as "else":** anyone who has joined, and in older trips also a creator or admin without a participant record.
 - Verified at branch `fix/TA-64-delete-trip-files`, 2026-12-23.
+
+- **`attachments` and `proofUrl` can hold any link.** `uploadPathOf` (`upload.service.ts`) turns only links to our own bucket into a
+  path, and `unusedReceipts` deletes only single files in that trip's `receipts/` folder. Links from another trip, or in a `proofUrl`,
+  don't keep a receipt: a file belongs to the trip it was uploaded for.
+- **`deleteUploads(path)`** deletes one file, or a whole folder if the path ends in `/`.
+- **An expense and its pool payment (TA-67):** receipts and proofs go before either record changes. Then the payment is checked again, so
+  one marked paid meanwhile is refused with `409` and kept; the proofs uploaded for it are gone by then.
+- Verified at branch `fix/TA-67-delete-leftover-files`, 2026-12-23.
 
 ### Group
 

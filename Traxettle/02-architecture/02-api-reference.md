@@ -127,8 +127,8 @@ cycle 1 with contributions for the roster.
 | GET | `/event/:eventId` | 👥 | All expenses. **Other users' private expenses are stripped server-side** |
 | GET | `/:expenseId` | 👥 | |
 | POST | `/` | 👥 | `CreateExpenseDto` — see below |
-| PUT | `/:expenseId` | creator or 🛡 | `UpdateExpenseDto`. `fundingSource` **cannot** be changed |
-| DELETE | `/:expenseId` | creator or 🛡 | For a pool draw, also removes any linked reimbursement leg |
+| PUT | `/:expenseId` | creator or 🛡 | `UpdateExpenseDto`. `fundingSource` **cannot** be changed. A receipt left out of `attachments` is deleted unless another expense links to it (TA-67). `500` from Storage changes nothing else |
+| DELETE | `/:expenseId` | creator or 🛡 | For a pool draw, also removes any linked reimbursement leg. Deletes its receipts, unless another expense links to them, and the leg's proofs (TA-67). `500` from Storage leaves the expense to delete again |
 | GET | `/event/:eventId/balances` | 👥 | `Record<entityKey, number>` |
 | POST | `/calculate-splits` | 🔐 | Split calculator helper; no persistence |
 
@@ -228,7 +228,7 @@ recording `emailSent` / `emailError` on the invitation.
 |---|---|---|---|
 | POST | `/event/:eventId/generate` | 🛡 | Computes balances (**reconciling the pool first** if pooled/hybrid), runs the greedy planner, moves the event to `review`, seeds `settlementApprovals`. All-zero balances ⇒ straight to `settled`. Emits `settlement:generated` |
 | POST | `/event/:eventId/approve-settlement` | entity | Records one entity's approval. Last approval ⇒ event moves to `payment` |
-| POST | `/event/:eventId/regenerate` | 🛡 | Recomputes after a stale change |
+| POST | `/event/:eventId/regenerate` | 🛡 | Recomputes after a stale change. This and `generate` delete the old plan's proofs first (TA-67); if Storage fails (`400` here, `500` from `generate`) the old plan is still there |
 
 ### Per-leg actions
 
@@ -240,7 +240,7 @@ recording `emailSent` / `emailError` on the invitation.
 | POST | `/:settlementId/reject` | payee | `{ reason? }` → back to `pending` with `rejectionReason` |
 | POST | `/:settlementId/retry` | payer | `{ useRealGateway? }` — increments `retryCount` |
 | POST | `/:settlementId/close-deleted-user` | 🛡 | Lets an event admin close a leg whose counterparty **deleted their account**, so the event can still reach `settled` |
-| POST | `/:settlementId/upload-proof` | payer | `{ base64, contentType?, filename? }` → stored under `settlements/{id}/proofs` |
+| POST | `/:settlementId/upload-proof` | payer | `{ base64, contentType?, filename? }` → stored under `settlements/{id}/proofs`. `404`, and no file kept, if the settlement was removed meanwhile (TA-67) |
 | POST | `/:settlementId/create-razorpay-order` | payer | 🚧 pilot. `{ prefillName?, prefillEmail?, prefillContact? }` |
 | POST | `/:settlementId/verify-razorpay` | payer | 🚧 pilot. `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }` |
 
