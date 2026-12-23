@@ -185,6 +185,23 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 - `services/household-occurrences.ts` holds these rules as pure functions. `HouseholdLedgerService.save()` is the only place that writes an entry.
 - Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23.
 
+### Uploaded files (TA-64)
+
+An event's files are under `events/{eventId}/`, `pools/{eventId}/` and, for each of its settlements, `settlements/{settlementId}/`.
+`eventFilePrefixes` (`services/event-files.ts`) lists them. **A new kind of upload has to be stored with `storeEventFile` and be
+under one of these, or added there.**
+
+| When | Files |
+|---|---|
+| A trip is deleted | Deleted. Its expenses and settlements stay in Firestore, but no screen shows them and no read route returns them without the event. Links on those records no longer work |
+| An account is deleted, nobody else has joined the trip | Deleted with the trip |
+| An account is deleted, others have joined | **All kept**, the leaver's own uploads included: they are the evidence for expenses and payments the others still share |
+| The last member of that trip deletes their account | Deleted with the trip |
+
+- **Order:** files, then documents, then a second look for files. If the first step fails, nothing else has changed and deleting again
+  works. The second look, and the check in `storeEventFile`, catch a file uploaded during the deletion.
+- Verified at branch `fix/TA-64-delete-trip-files`, 2026-12-23.
+
 ### Group
 
 ```ts

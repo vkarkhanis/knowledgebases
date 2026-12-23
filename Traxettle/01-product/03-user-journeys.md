@@ -260,7 +260,7 @@ Reworked, because the old version left shared events broken and did not fully de
    first — money they still owe or are owed.
 3. On confirmation, `DELETE /api/users/account` **really deletes** the account.
 4. **Shared events survive for everyone else.** The other participants keep the event, its
-   expenses and its history.
+   expenses, its receipts and its history. An event nobody else has joined is deleted, files included.
 5. If a settlement leg's counterparty has deleted their account, an **event admin can close
    that leg** (`POST /api/settlements/:id/close-deleted-user`) so the event can still reach
    `settled` rather than being stuck forever.

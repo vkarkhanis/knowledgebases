@@ -64,7 +64,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | PUT | `/payment-methods/:methodId` | 🔐 | Partial update of the same fields |
 | DELETE | `/payment-methods/:methodId` | 🔐 | |
 | GET | `/account/outstanding` | 🔐 | Unsettled amounts the user still owes or is owed — shown as a **warning before account deletion** |
-| DELETE | `/account` | 🔐 | Account deletion. Reworked: it **really deletes** the account and **keeps shared events intact for everyone else**. See `services/account-deletion.service.ts` |
+| DELETE | `/account` | 🔐 | Account deletion. Reworked: it **really deletes** the account and **keeps shared events intact for everyone else**, uploaded files included. Files of an event nobody else has joined are deleted (TA-64). See `services/account-deletion.service.ts` |
 | GET | `/debug/entitlement` | 🔐 | Diagnostic entitlement dump |
 
 ---
@@ -77,7 +77,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | POST | `/` | 🔐 ⭐ | `CreateEventDto` — see below. ⚠️ Also enforces the **free-tier quota**: a non-Pro user with ≥3 `active`-or-`closed` events gets `403`. Uses `hasActivePro()`, so a **lapsed** Pro counts as free; `mock-` users are exempt. Households don't count, and can't be created here |
 | GET | `/:eventId` | 👥 | |
 | PUT | `/:eventId` | 🛡 ⭐ | `UpdateEventDto` incl. `status` transitions. For a household, changing the type, currency, FX, status or funding gives `409 NOT_FOR_HOUSEHOLD`, and an archived one `409 HOUSEHOLD_READ_ONLY`; nothing can be turned into a household (`400`) |
-| DELETE | `/:eventId` | 🛡 | Blocked for `payment`/`settled`/`closed`. Deletes the invitations and participants, and marks pending settlements `terminated`. Expenses and groups stay. **A household** can also be deleted when archived, and leaves nothing behind (TA-49) |
+| DELETE | `/:eventId` | 🛡 | Blocked for `payment`/`settled`/`closed`. Deletes the invitations and participants, and marks pending settlements `terminated`. Expenses, settlements and groups stay, but its uploaded receipts and proofs are deleted (TA-64). They go first, so a `500` from Storage leaves the event in place to delete again. **A household** can also be deleted when archived, and leaves nothing behind (TA-49) |
 | GET | `/:eventId/participants` | 👥 | `EventParticipant[]` with display names resolved |
 | POST | `/:eventId/participants` | 🛡 | `{ userId, role? }`. `404` if the event has just been deleted. In a household, someone already in it keeps their role and join date (or becomes admin) |
 | DELETE | `/:eventId/participants/:userId` | 🛡 or self | Creator cannot be removed. In a pool, triggers `onMembershipChanged` |
@@ -380,7 +380,8 @@ One shared uploader. `POST /api/uploads` 🔐, with a **discriminated union** bo
 | Households (TA-49) | `expense_receipt` accepts a household's id, unless it is archived; its files are deleted with it. `pool_advance_proof` answers `409 NOT_FOR_HOUSEHOLD` |
 | Returns | `201` with the stored object (including a URL to put on the record) |
 | Limits | 5 MB; MIME allowlist; **PDF allowed** for both scopes |
-| Storage paths | `events/{eventId}/receipts/…`, `pools/{eventId}/contributions/{id}/…`, `settlements/{id}/proofs/…` |
+| Storage paths | `events/{eventId}/receipts/…`, `pools/{eventId}/contributions/{id}/…`, `pools/{eventId}/advances/…`, `settlements/{id}/proofs/…` |
+| Deletion (TA-64) | every upload, settlement proofs included, goes through `storeEventFile` (`services/event-files.ts`): if the event was deleted meanwhile it answers `404 Event not found` and keeps no file |
 | Access | receipts need event access; proofs need to be the contributor **or** the custodian |
 | Body limit | the API raises `express.json` to **12 MB** to accommodate base64 |
 
