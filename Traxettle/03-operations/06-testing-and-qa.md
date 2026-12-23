@@ -38,7 +38,7 @@ node common/scripts/install-run-rush.js build --to @traxettle/shared --to @traxe
 (cd libraries/ui && npm test)
 (cd apps/api && npm test)
 (cd apps/web && npm test)
-(cd apps/mobile && npm test)       # 32 suites / 233 tests pass (2026-12-09, TA-36)
+(cd apps/mobile && npm test)       # 36 suites / 311 tests pass (2026-12-23, TA-52)
 
 # coverage
 (cd apps/api && npm run test:coverage)
@@ -152,12 +152,7 @@ such UI without tests fails `npm test`.
 `scripts/version.mts` against a throwaway `apps/mobile` via `TRAXETTLE_MOBILE_DIR`),
 `subscriptionTerms.test.ts`, plus snapshots.
 
-> ⚠️ **Two known, pre-existing failures**, unrelated to pooling:
-> - `src/__tests__/firebase.test.ts` — expects a stale emulator project id
-> - `src/__tests__/App.test.tsx` — Jest cannot parse the suite
->
-> CI therefore runs mobile tests with `continue-on-error: true`. Do not treat a red mobile
-> suite as *your* regression until you have confirmed it is not one of these two.
+`household/` renders the household screens against a pretend API; see the [mobile code map](../02-architecture/05-mobile-codemap.md) §7 (TA-52).
 
 ---
 
@@ -212,6 +207,7 @@ npx playwright show-report
 | `flows/groups/create-group.yaml` | group creation |
 | `flows/settlement/same-currency-mock.yaml` | same-currency settlement **including payer retry** (asserts `Retry Payment` then re-triggers before payee confirmation) |
 | `flows/settlement/multi-currency-mock.yaml` | USD → INR with the EOD FX path |
+| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. The full set is TA-53 |
 
 ```bash
 cd apps/mobile

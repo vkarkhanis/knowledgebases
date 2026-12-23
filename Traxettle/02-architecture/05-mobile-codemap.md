@@ -47,7 +47,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 |---|---|
 | **Auth** | `Login`, `Register`, `ForgotPassword` |
 | **Lock** | `SetupPin`, `Unlock` — gates the app behind a PIN / biometric when enabled |
-| **Main** | `Dashboard` · `EventDetail` · **`Pool`** · `CreateEvent` · `CreateExpense` · `EditExpense` · `Profile` · `Invitations` · `ProUpgrade` · `AllEvents` · `ClosedEvents` · `Help` · `Analytics` · `UnsettledPayments` |
+| **Main** | `Dashboard` · `EventDetail` · **`Pool`** · `CreateEvent` · `CreateExpense` · `EditExpense` · `Profile` · `Invitations` · `ProUpgrade` · `AllEvents` · `ClosedEvents` · `Help` · `Analytics` · `UnsettledPayments` · `Household` · `CreateHousehold` · `HouseholdEntry` · `HouseholdSchedules` · `HouseholdSettings` |
 
 `CreateEvent`, `CreateExpense`, `EditExpense` and `ProUpgrade` present as `card` on iOS and
 `modal` on Android. The `Pool` screen takes its title from
@@ -66,12 +66,32 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | CreateEvent | `screens/CreateEventScreen.tsx` | Event form incl. the funding choice and Pro-gated FX fields |
 | CreateExpense / EditExpense | `screens/{CreateExpense,EditExpense}Screen.tsx` | Entity selection, split calculation, on-behalf-of, **Paid with**, *Take photo / Choose photo* receipts |
 | Profile | `screens/ProfileScreen.tsx` | Profile, payment methods, theme, local security, environment badge (see `utils/backendLabel.ts`), the hidden 7-tap trigger |
-| Invitations | `screens/InvitationsScreen.tsx` | Accept / decline |
+| Invitations | `screens/InvitationsScreen.tsx` | Accept / decline. A household (`eventType: 'household'`, sent since TA-50) says so and opens once accepted |
 | ClosedEvents | `screens/ClosedEventsScreen.tsx` | History (latest 5) + email last 3 months. No export |
 | UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs + CSV/PDF export (`utils/openFile.ts` opens the file) |
 | ProUpgrade | `screens/ProUpgradeScreen.tsx` | RevenueCat offering + purchase |
 | Help | `screens/HelpScreen.tsx` | Help & features |
+| **Household** (five screens) | `screens/{Household,CreateHousehold,HouseholdEntry,HouseholdSchedules,HouseholdSettings}Screen.tsx` | See §2a |
 | Analytics | `screens/AnalyticsScreen.tsx` | 🚧 "coming soon" placeholder |
+
+## 2a. Household screens (TA-52)
+
+The dashboard shows the households above the events (`components/household/HouseholdCards.tsx`; archived ones folded away). *+ New
+Household* shows only when `GET /api/config` answers `features.household: true` (`hooks/useHouseholdEnabled.ts`); existing ones work either way.
+The link `households/:householdId` opens one. An `events/:id` link to a household does too: `EventDetail` gets `NOT_FOR_HOUSEHOLD` and replaces itself.
+
+| File | Purpose |
+|---|---|
+| `hooks/useHousehold.ts` | Used by every household screen. Loads the household and its members on focus and on live updates (only the screen in front reacts). **Every change goes through `run(key, change)`**: one at a time, says why it was refused, and loads again after a `403`, `404` or `409`. `runAndLeave` is for deleting and leaving. Goes back to the dashboard, once, when the household or the person's membership has gone |
+| `hooks/useHouseholds.ts` | The dashboard's list |
+| `services/household.ts` | One method per endpoint; members, roles, rename and delete use the event routes |
+| `utils/household.ts` | No React: labels, reading and writing amounts, and the Add/Edit form (`buildForm`) with only the fields the API takes for each type. A future or repeated date makes a schedule. A new correction is typed as the real balance and sent as the difference |
+| `HouseholdScreen` | One month: balances, budget bar, bills due, money to confirm, summary, bars by category and need, entries. Income and savings show only when the API sends them |
+| `HouseholdEntryScreen` | Add or change an entry or a schedule. Receipts use the pool's `ReceiptPicker` (`max`, `onUploading`); save waits for an upload |
+| `HouseholdSchedulesScreen`, `HouseholdSettingsScreen` | Coming up and finished; people, budget, income, own categories, accounts, archive, reopen, leave, delete. No buffer percentage yet (TA-51) |
+| `components/household/` | `HouseholdFrame` (loading, errors, archived notice), `ui.tsx` (cards, buttons, chips), `HouseholdBars`, `DueList`, `EntryList`, `HouseholdPeople` |
+
+Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-52-household-mobile` (`9ee9017`), 2026-12-23.
 
 ## 3. Components
 
@@ -85,7 +105,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | `components/GuidedWalkthrough.tsx` | Onboarding |
 | `components/PasswordInput.tsx` | Password field with visibility toggle |
 | `components/AppleSignInButton.tsx` | **Sign in with Apple** (iOS) |
-| `components/DateField.tsx` | Native date picker (`@react-native-community/datetimepicker`) for expense dates |
+| `components/DateField.tsx` | Native date picker (`@react-native-community/datetimepicker`) for expense and household dates; `max` limits the last day |
 | `components/OtherCurrency.tsx` | **Expenses in another currency** — enter what you paid, see the converted amount |
 | `components/FxRatesAttribution.tsx` | ExchangeRate-API credit, shown wherever its rates appear |
 | `components/PinScreenLayout.tsx` | Shared layout for the PIN set-up / unlock screens |
@@ -135,7 +155,7 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 | `context/PurchaseContext.tsx` | Purchase state and entitlement refresh |
 | `context/ThemeContext.tsx` | Theme selection |
 | `context/FeedbackContext.tsx` | Toasts / feedback |
-| `hooks/useSocket.ts` | Socket.IO subscription incl. `pool:updated` |
+| `hooks/useSocket.ts` | Socket.IO subscription incl. `pool:updated` and `household:updated`. All screens share one socket, so it counts the screens using each event's room and leaves with the last one (TA-52) |
 | `hooks/usePaymentProviders.ts` | Gateway availability |
 | `hooks/useSharedContent.ts` | Handles images shared into the app (Android SEND intent) |
 | `utils.ts`, `utils/errorMessages.ts`, `utils/openFile.ts`, `utils/passwordRules.ts` | Helpers |
@@ -229,6 +249,11 @@ a mismatch is the cause of Google Sign-In **Error 10 / DEVELOPER_ERROR**.
 TA-25 PIN ownership cases), `services/local-session.test.ts` (PIN hash, owner, legacy
 migration, clear), `context/AuthContext.test.tsx` also covers TA-36 (PIN kept on sign-out, Forgot PIN), `screens/PinScreens.test.tsx`, `hooks/`, plus snapshots.
 
+`household/` renders the household screens against a pretend API (TA-52): put answers in `harness.tsx`'s `answers` by `METHOD /path`,
+read what was sent with `changes()`, and import `mocks.ts` first.
+
+> At `feat/TA-52-household-mobile` (2026-12-23), `npm test` passes **36 suites / 311 tests**.
+>
 > At `fix/TA-36-keep-pin-on-signout` (2026-12-09), `npm test` passes **32 suites / 233 tests**
 > and CI's *Test mobile* step is blocking. The two failures this page used to list
 > (`firebase.test.ts`, `App.test.tsx`) no longer occur.

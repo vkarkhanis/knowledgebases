@@ -130,6 +130,8 @@ The contribution-action reasons are generated as `` `contribution_${path}` `` in
 
 It carries **a reason only, never amounts**, because joining a room needs no sign-in (§1). The other reasons are listed in the
 [API reference](02-api-reference.md). The web household page and dashboard load again on it (TA-50), and the page also on `participants:updated`.
+The mobile household screens and dashboard do too (TA-52). Removing someone from a household, or leaving it, sends `participant:removed` `{ userId }`
+(TA-52), so the removed person's open screens close.
 
 ### Pool alerts — room `user:{custodianId}`
 
