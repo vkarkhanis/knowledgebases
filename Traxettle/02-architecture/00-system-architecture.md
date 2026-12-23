@@ -104,7 +104,7 @@ Plus, outside `/api`:
 | `invitation.service.ts` | Token generation, create/accept/decline/revoke, expiry |
 | `email.service.ts` | Nodemailer transport; mock mode logs to console when `SMTP_HOST` is unset |
 | `upload.service.ts` | base64 → MIME allowlist → 5 MB cap → Cloud Storage → signed URL, with emulator handling |
-| `event-files.ts` | Where an event's uploaded files are, storing one, and deleting them with the event (TA-64), its settlement or its expense (TA-67) |
+| `event-files.ts` | Where an event's uploaded files are, storing one, and deleting them with the event (TA-64), its settlement or its expense (TA-67), or a household entry (TA-74) |
 | `fx-rate.service.ts` | Predefined and EOD rates, reverse lookup, Firestore cache, `convert()` |
 | `entitlement.service.ts` | Tier/status read, capability derivation, `assertCapability`, switch, RevenueCat apply |
 | `billing/revenuecat.service.ts` | Webhook payload → entitlement mapping |

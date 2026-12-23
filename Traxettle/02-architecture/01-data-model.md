@@ -183,7 +183,7 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
   Its `createdBy` is the schedule's creator, whoever opened the household.
 - An automatic payment the emergency fund can't cover arrives as `due`. Earlier dates get the money first.
 - Changing a schedule never enters past dates again: it carries on from today, or after today if the old dates had reached it.
-- `services/household-occurrences.ts` holds these rules as pure functions. `HouseholdLedgerService.save()` is the only place that writes an entry.
+- `services/household-occurrences.ts` holds these rules as pure functions. `HouseholdLedgerService.prepare()` is the only place that writes an entry (`save()` calls it).
 - Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23.
 
 ### Uploaded files (TA-64)
@@ -200,6 +200,7 @@ under one of these, or added there.** Settlement proofs go through `storeSettlem
 | The last member of that trip deletes their account | Deleted with the trip |
 | A settlement is removed on its own: the plan is made again, or a pool claim or spend is edited or deleted (TA-67) | Its proofs are deleted. Pool payments folded into a plan stay, and keep theirs |
 | An expense is deleted, or a receipt is taken off it (TA-67) | The receipt is deleted, unless another expense of the trip links to it (private ones count) |
+| A household entry is deleted, or a change leaves a receipt off it (TA-74) | The receipt is deleted, unless another entry of the household links to it |
 
 - **Order:** files, then documents, then a second look for files. If the first step fails, nothing else has changed and deleting again
   works. The second look, and the check in `storeEventFile`, catch a file uploaded during the deletion.
@@ -214,7 +215,11 @@ under one of these, or added there.** Settlement proofs go through `storeSettlem
 - **`deleteUploads(path)`** deletes one file, or a whole folder if the path ends in `/`.
 - **An expense and its pool payment (TA-67):** receipts and proofs go before either record changes. Then the payment is checked again, so
   one marked paid meanwhile is refused with `409` and kept; the proofs uploaded for it are gone by then.
-- Verified at branch `fix/TA-67-delete-leftover-files`, 2026-12-23.
+- **Household entries (TA-74):** Storage is never called inside a transaction, which can run several times. `replaceEntry` in
+  `household-ledger.service.ts` runs one that makes every check but writes nothing if there are receipts to delete, deletes them,
+  then runs it again to write. If Storage fails, the entry and its month are as they were, and the same action can be made again.
+  Schedules have no `attachments`, and neither do the entries they bring until someone adds one.
+- Verified at branch `fix/TA-74-household-receipt-files`, 2026-12-23.
 
 ### Group
 
