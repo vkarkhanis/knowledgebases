@@ -182,14 +182,18 @@ curl -s $BASE/api/config | python3 -c "import json,sys; print(json.load(sys.stdi
 
 ```bash
 cd traxettle-rush
-firebase use traxettle-staging      # or traxettle-prod
-firebase deploy --only firestore:rules,storage:rules
-firebase deploy --only firestore:indexes
+firebase deploy --only firestore:rules,storage --project traxettle-staging    # or traxettle-prod
 ```
 
+- **No deploy script does this**, so merging a rules change doesn't put it live ([TA-73](https://vkarkhanis.atlassian.net/browse/TA-73)).
+- **It's `storage`, not `storage:rules`:** the CLI (15.34) takes the part after the colon as a target name and stops.
+- **Don't deploy `firestore:indexes`:** the file is empty, so Firebase would offer to delete the indexes made in the console.
+- **To see the rules a project has now,** use the console's Rules tabs, or the read-only command in
+  `traxettle-app/docs/runbook/COMMAND_REFERENCE.md` §12.5.
+
 `firebase.json` points at `firestore.rules`, `firestore.indexes.json` (currently `{}`) and
-`storage.rules`. Per-environment variants are kept in
-`scripts/firebase/rules-{staging,test,improved}.txt`.
+`storage.rules`. Every environment gets the same two files; the old per-environment variants were unused and
+TA-73 removed them.
 
 Both rule sets are **deny-all for clients** by design — see
 `../02-architecture/07-auth-and-security.md` §5.

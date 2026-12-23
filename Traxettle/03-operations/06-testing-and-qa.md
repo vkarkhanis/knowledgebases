@@ -179,7 +179,7 @@ failure, 2 retries in CI.
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
 `groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
-`uploaded-file-links` (TA-66; skipped unless on the emulators), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
+`uploaded-file-links` (TA-66; skipped unless on the emulators), `security-rules` (TA-73; skipped unless on the emulators: a user's own token against the real rules files. In CI only the API's `config/security-rules.test.ts` checks them, by reading the files), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
 `invitations` has one test that needs the emulators: opening the confirmation link (TA-69). Mock users count as having confirmed `mock@example.com`.
 The in-memory store keeps Firebase users too, so `POST /api/auth/register` works with it. It issues no Firebase ID tokens and refuses any (TA-72).

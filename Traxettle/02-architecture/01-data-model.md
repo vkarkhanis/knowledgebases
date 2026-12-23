@@ -588,8 +588,8 @@ Randomised invariant checks live in
 
 ## 6. Security rules
 
-`firestore.rules` — clients may read/write **only their own** `users/{uid}/**` subtree;
-everything else is `allow read, write: if false`. `storage.rules` is comparably strict. The
+`firestore.rules` and `storage.rules` refuse clients everything (`allow read, write: if false`,
+[TA-73](https://vkarkhanis.atlassian.net/browse/TA-73), verified at `fix/TA-73-deny-client-rules@1fbea83`, 2026-12-23). The
 API bypasses rules entirely via the Admin SDK. This is a deliberate posture: the public
 Firebase web config is extractable from the web bundle, so it must grant nothing.
 
