@@ -138,9 +138,10 @@ Target: **100% coverage**. If you add a branch to `pool-math.ts`, add a test.
 `pool/pool-interactions.test.tsx` (358), `pool/pool-logic.test.ts`,
 `hooks/useSocket.test.ts`, plus `app/`, `config/` and `utils/` (with snapshots).
 `app/event-detail-invitations.test.tsx` renders the event page and hands it live messages (TA-71); start from it for other `useEventSocket` cases.
+`household/` renders the household screens against a pretend API: put answers in `harness.tsx`'s `answers` by "VERB path" and read `changes()` (TA-50).
 
-`jest.config.cjs` applies coverage thresholds that **include the pool components**, so new
-pool UI without tests fails `npm test`.
+`jest.config.cjs` applies coverage thresholds that **include the pool and household components**, so new
+such UI without tests fails `npm test`.
 
 ---
 
@@ -177,7 +178,7 @@ failure, 2 retries in CI.
 `rushx`, so a **global `rushx`** is required to run Playwright.
 
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
-`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-api`,
+`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member), `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
 `uploaded-file-links` (TA-66; skipped unless on the emulators), `security-rules` (TA-73; skipped unless on the emulators: a user's own token against the real rules files. In CI only the API's `config/security-rules.test.ts` checks them, by reading the files), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).

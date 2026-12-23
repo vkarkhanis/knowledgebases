@@ -128,7 +128,8 @@ The contribution-action reasons are generated as `` `contribution_${path}` `` in
 | `household:updated` | `{ reason: 'settings' }` | `PUT /api/households/:id/settings` (TA-46) |
 | `household:updated` | `{ reason: 'archived' }`, `{ reason: 'reopened' }` | `POST /api/households/:id/archive`, `/reopen` (TA-49) |
 
-It carries **a reason only, never amounts**, because joining a room needs no sign-in (§1). No client listens yet.
+It carries **a reason only, never amounts**, because joining a room needs no sign-in (§1). The other reasons are listed in the
+[API reference](02-api-reference.md). The web household page and dashboard load again on it (TA-50), and the page also on `participants:updated`.
 
 ### Pool alerts — room `user:{custodianId}`
 

@@ -21,12 +21,14 @@ npm test           # jest (jsdom) — coverage thresholds include the pool compo
 | `/auth/login` | `src/app/auth/login/page.tsx` | Email+password, Google, email-link; password visibility toggle |
 | `/auth/register` | `src/app/auth/register/page.tsx` | Sign-up |
 | `/auth/forgot-password` | `src/app/auth/forgot-password/page.tsx` | Reset request |
-| `/dashboard` | `src/app/dashboard/page.tsx` | Event tiles with status badges, FX badge and **pool tile status**; multi-event socket room subscription for live updates |
+| `/dashboard` | `src/app/dashboard/page.tsx` | Event tiles with status badges, FX badge and **pool tile status**; the person's households as cards above them, and **New Household** when creating is enabled (TA-50); multi-event socket room subscription for live updates |
 | `/events/create` | `src/app/events/create/page.tsx` | Event form incl. the **funding step** |
 | `/events/[eventId]` | `src/app/events/[eventId]/page.tsx` | **The big one — ~2,400 lines.** Tabbed event detail |
 | `/events/[eventId]/expenses/create` | `.../expenses/create/page.tsx` | Expense form incl. **Paid with** + receipts |
 | `/events/[eventId]/expenses/[expenseId]/edit` | `.../edit/page.tsx` | Same form, pre-populated |
-| `/invitations` | `src/app/invitations/page.tsx` | Pending invitations, accept/decline |
+| `/households/create` | `src/app/households/create/page.tsx` | New household: name, currency, starting balance (saved as an `opening` entry). Says it isn't available when `GET /api/config` has `features.household` off (TA-50) |
+| `/households/[householdId]` | `src/app/households/[householdId]/page.tsx` | One household: Overview, Schedules, Insights and Settings tabs. See §2a. `/events/:id` of a household redirects here (on `NOT_FOR_HOUSEHOLD`) |
+| `/invitations` | `src/app/invitations/page.tsx` | Pending invitations, accept/decline. A household opens at `/households/:id`, by the invitation's `eventType` |
 | `/invitations/accept` | `src/app/invitations/accept/page.tsx` | Tokenised invite landing page |
 | `/closed-events` | `src/app/closed-events/page.tsx` | History (latest 5) + email last 3 months. No export |
 | `/unsettled-payments` | `src/app/unsettled-payments/page.tsx` | Cross-event outstanding legs + export |
@@ -71,12 +73,31 @@ npm test           # jest (jsdom) — coverage thresholds include the pool compo
 | `PoolTileStatus.tsx` | `PoolTileStatus`, `remainingPct` | The compact dashboard-tile pool indicator. Test id `pool-tile-status` |
 | `PaidWithControl.tsx` | `PaidWithControl` | The **Paid with** selector on the expense form. Offers only the funding sources the event allows; shows live headroom and the receipt requirement |
 | `SpenderPermissions.tsx` | `SpenderPermissions` | Sponsor budgets: tick *Can spend* per participant/group, set caps, save |
-| `ReceiptField.tsx` | `ReceiptField` | Receipt picker + uploader with required/disabled states and upload progress |
+| `ReceiptField.tsx` | `ReceiptField`, `receiptUrl` | Receipt picker + uploader with required/disabled states and upload progress. Used by households too. `receiptUrl` adds the API's address, which is missing without cloud storage; household entries only take whole addresses |
 | `fundingChoice.ts` | — | Thin re-export/adapter over the shared `FundingChoice` helpers |
 | `poolFormat.ts` | — | Local formatting shims over `formatMinor` etc. |
 
 Everything numeric in these components comes from `@traxettle/shared` — the web app does
 not re-derive balances, headroom, captions or validation.
+
+## 2a. Household components — `src/components/household/` (TA-50)
+
+The page loads the household, one month of entries and its people through `hooks/useHousehold.ts` (only the latest
+request may change the screen) and shares them, with `change()`, through `HouseholdContext`. **Every change goes
+through `change(action, toast)`**: it runs the request, loads the household again and returns null, or the reason it
+was refused. A `403`, `404` or `409` also loads it again, because someone else was first.
+
+| File | Purpose |
+|---|---|
+| `itemForm.ts` | The Add/Edit form without React: what applies, what it becomes and what is sent (`planItem`). A future or repeated date makes a schedule. Sends whole objects, because `PUT` replaces; leaves `attachments` out unless they changed; keeps a schedule's first `startDate`, so the 31st stays the 31st |
+| `ItemModal.tsx` | That form, for entries and schedules. Remembers the last category in `localStorage` (`traxettle.household.category.{id}`) |
+| `Overview.tsx`, `EntryModals.tsx` | Balances, budget bar, bills due, money to confirm, entries; entry details, pay/receive, correct a balance |
+| `Schedules.tsx`, `Insights.tsx` | Upcoming and finished schedules; bars by category and by need, and savings (hidden when the API leaves them out) |
+| `Settings.tsx`, `Members.tsx` | Members and invitations, budget, income, own categories, account names, rename, archive, delete. No buffer percentage yet: it belongs with the calculator (TA-51) |
+| `HouseholdCards.tsx` | The dashboard's cards; archived ones behind a button |
+| `format.ts`, `parts.tsx`, `MonthSwitcher.tsx` | Labels, amounts and dates; shared pieces, including `Bar` and `Confirm` |
+
+Verified at `feat/TA-50-household-web` (`dd6f0be`), 2026-12-23.
 
 ## 3. Other components
 
@@ -102,6 +123,8 @@ not re-derive balances, headroom, captions or validation.
 | `services/onboarding.ts` | Guided-tour state persistence |
 | `utils/api.ts` | The HTTP client — see below |
 | `utils/pool-api.ts` | `poolApi` — one method per pool endpoint, plus `uploadReceipt` / `uploadContributionProof`, `fileToBase64`, `RECEIPT_ACCEPT`, `MAX_RECEIPT_BYTES` (5 MB) |
+| `utils/household-api.ts` | `householdApi` — one method per household request (people, invitations, rename and delete use the event routes), `householdErrorText` (refusal codes → copy), `isUnavailable`, `isOutOfDate` |
+| `hooks/useHousehold.ts`, `hooks/useHouseholdCreation.ts` | Loading one household; whether creating is enabled |
 | `utils/errorMessages.ts` | Error → user-facing copy mapping |
 | `utils/passwordRules.ts` | Re-export of the shared password rule |
 | `utils/closed-events-export.ts` | CSV / printable export for closed events. **Unused**: nothing imports it |
@@ -143,11 +166,12 @@ Then reload. Switching user = changing the value. This only works where the API 
 | `pool/pool-components.test.tsx` | 340 lines — rendering of the pool components |
 | `pool/pool-interactions.test.tsx` | 358 lines — user interactions through the pool tab |
 | `pool/pool-logic.test.ts` | Pool-adjacent web logic |
+| `household/household-{logic,screen,dashboard}.test.ts(x)` | Households: the form's rules, the whole screen against a pretend API (`harness.tsx`), creating and the dashboard cards |
 | `hooks/useSocket.test.ts` | Socket subscription and handler wiring |
 | `app/`, `config/`, `utils/` (+ snapshots) | Page-level and utility coverage |
 
-`jest.config.cjs` sets coverage thresholds that **include the pool components**, so adding
-pool UI without tests will fail `npm test`.
+`jest.config.cjs` sets coverage thresholds that **include the pool and household components**, so adding
+such UI without tests will fail `npm test`.
 
 ---
 

@@ -201,10 +201,10 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 
 | Method | Path | | Body / notes |
 |---|---|---|---|
-| GET | `/my` | 🔐 | Pending invitations for the caller, with inviter names |
+| GET | `/my` | 🔐 | Pending invitations for the caller, with `inviterName`, `eventName`, `eventType` (`household` ⇒ open the household screen, TA-50) and `eventStatus` |
 | GET | `/event/:eventId` | 🛡 | All invitations for an event. Only admins get `inviteeEmail` and `inviteePhone` (TA-69) |
 | GET | `/:invitationId` | 🔐 | The person invited, or anyone in the event; others get `403`. Members who aren't admins don't get the invited email or phone |
-| GET | `/token/:token` | 🔓 | **Public** — so an invite link works before sign-in |
+| GET | `/token/:token` | 🔓 | **Public** — so an invite link works before sign-in. Adds `eventName`, `eventType` and `inviterName` |
 | POST | `/` | 🛡 | `CreateInvitationDto { eventId, inviteeEmail?, inviteePhone?, inviteeUserId?, groupId?, role?, message? }` |
 | POST | `/:invitationId/accept` | 🔐 | `{ token? }`. For the person invited (their user id, or a **confirmed** email) or whoever sends the link's `token`; others get `403`. If the email is theirs but not confirmed: `403` with code `EMAIL_NOT_CONFIRMED`, and they're emailed a link to confirm it (at most one every 2 minutes per invitation), after which the same request works (TA-69). Accepting again returns `200` and changes nothing while they're in the event, `400` once they aren't. Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
 | POST | `/:invitationId/decline` | 🔐 | `{ token? }`, for the same people as accepting |
@@ -370,6 +370,8 @@ deletion use the event routes.
 - **Reading catches up**, unless archived: the GET routes above (the list included) may first create entries. See the [data model](01-data-model.md).
 - Changes send `household:updated` with a `reason` only, and **no email**: `entry_added`, `entry_updated`, `entry_deleted`,
   `entry_paid`, `entry_skipped`, `schedule_added`, `schedule_updated`, `schedule_deleted`, `archived`, `reopened`, or `entries_due` when a catch-up created entries. Only archiving and reopening change the household's `updatedAt`.
+- **Emails** say "household" (TA-50): an invitation adds that the app may need updating, a rename links to `/households/:id`, and
+  a deletion says its entries, schedules and receipts went too, with nothing to open. `EmailService` takes `household: true` for this.
 - **Switch:** `HOUSEHOLD_TRACKER_ENABLED` (see [Environments](../03-operations/00-environments.md)). Turning it off only stops new households.
 - **Other routes refuse households:** every `/event/:eventId…` route of `/api/expenses`, `/api/groups`, `/api/pools` and
   `/api/settlements`, the expense and group creation routes, `POST /api/groups/:groupId/add-to-event` and `fx-preview` answer
