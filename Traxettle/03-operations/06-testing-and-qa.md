@@ -124,6 +124,7 @@ Target: **100% coverage**. If you add a branch to `pool-math.ts`, add a test.
 `apps/web/src/__tests__/` — `pool/pool-components.test.tsx` (340),
 `pool/pool-interactions.test.tsx` (358), `pool/pool-logic.test.ts`,
 `hooks/useSocket.test.ts`, plus `app/`, `config/` and `utils/` (with snapshots).
+`app/event-detail-invitations.test.tsx` renders the event page and hands it live messages (TA-71); start from it for other `useEventSocket` cases.
 
 `jest.config.cjs` applies coverage thresholds that **include the pool components**, so new
 pool UI without tests fails `npm test`.
@@ -165,7 +166,7 @@ failure, 2 retries in CI.
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
 `groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
-`uploaded-file-links` (TA-66; skipped unless on the emulators).
+`uploaded-file-links` (TA-66; skipped unless on the emulators), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).
