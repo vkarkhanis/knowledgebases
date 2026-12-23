@@ -33,19 +33,30 @@ Legend: 🔓 public · 🔐 authenticated · 👥 participant · 🛡 event admi
 | Method | Path | | Body / notes |
 |---|---|---|---|
 | POST | `/register` | 🔓 | `{ email, password, displayName }` — bcrypt-hashed. Returns tokens + profile |
-| POST | `/login` | 🔓 | `{ identifier, password?, provider? }` — `identifier` is email or phone |
+| POST | `/login` | 🔓 | `{ identifier, password?, provider? }` — `identifier` is email or phone. Once the account's email is confirmed only Firebase checks its password, so this returns `401` (TA-72); the apps try Firebase first |
 | POST | `/forgot-password` | 🔓 | `{ email }` |
 | POST | `/email-link/send` | 🔓 | `{ email }` — passwordless sign-in link |
 | POST | `/email-link/complete` | 🔓 | `{ email, link?, oobCode? }` — completes via Identity Toolkit REST (needs `FIREBASE_WEB_API_KEY`) |
-| POST | `/google` | 🔓 | `{ token }` — Firebase ID token from the client Google flow |
+| POST | `/google` | 🔓 | `{ token }` — Google's ID token from the mobile apps, or a Firebase ID token from a Google sign-in (others get `401`). The web app doesn't call it. See **Linking** below |
 | POST | `/refresh` | 🔓 | `{ refreshToken }` → new access token |
 | POST | `/logout` | 🔐 | Invalidates the current session |
 | POST | `/revoke-sessions` | 🔐 | Revokes **all** of this user's sessions |
-| POST | `/bootstrap-firebase` | 🔐 | `{ password? }` — creates/links the Firebase Auth user for an existing account |
+| POST | `/bootstrap-firebase` | 🔐 | `{ password? }` — creates/links the Firebase Auth user for an existing account. `401 AUTH_SESSION_REVOKED` for a session that was signed out (`refuseRevokedSession`; also on `DELETE /api/users/account`) |
 | POST | `/send-otp` | 🔓 | ❌ returns "not available in phase 1" |
 | POST | `/verify-otp` | 🔓 | ❌ returns "not available in phase 1" |
-| POST | `/apple` | 🔓 | **Sign in with Apple** (iOS). Verifies Apple's identity token and upserts the user. Setup: `traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md` |
+| POST | `/apple` | 🔓 | **Sign in with Apple** (iOS). Verifies Apple's identity token and upserts the user. See **Linking** below. Setup: `traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md` |
 | POST | `/microsoft` | 🔓 | ❌ returns **410** |
+
+**Linking (TA-72).** `/google` and `/apple` open, in this order: the account this identity was linked to (`signInIdentities`), its own (`google-<sub>`, `apple-<sub>`),
+one linked by `appleSub`, one with the same email, or a new one (`services/account-linking.service.ts`). For an account with the same email:
+
+- **Email confirmed in Firebase:** linked, and nothing else changes.
+- **Not confirmed:** linked, but first its password, other sign-ins and sessions are removed, and Firebase records the email as confirmed. If there was a password, the person is emailed how to
+  set a new one. It happens once.
+- **Not confirmed, and created by the other provider:** `409` asking them to sign in once with that provider or an email link. This is only for accounts not used since TA-69 was deployed.
+- **Firebase has another email for it:** not linked; they get their own account.
+
+Released apps (1.0.40 to 1.2.6) need no update: they show the `409` text as it is. Verified at branch `fix/TA-72-link-confirmed-emails-only`, 2026-12-23.
 
 Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 `users/{uid}/sessions/{sessionId}`; a revoked session makes `requireAuth` return
@@ -58,7 +69,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | Method | Path | | Body / notes |
 |---|---|---|---|
 | GET | `/profile` | 🔐 | Full `UserProfile` incl. `tier`, `entitlementStatus`, derived `capabilities`, `paymentMethods` |
-| PUT | `/profile` | 🔐 | `Partial<UserProfile>` — display name, preferences |
+| PUT | `/profile` | 🔐 | `Partial<UserProfile>` — display name, phone, photo, preferences. An `email` other than the current one gets `400` (TA-72) |
 | GET | `/payment-methods` | 🔐 | `UserPaymentMethod[]` |
 | POST | `/payment-methods` | 🔐 | `{ label, currency, type, details, isActive? }` — `type`: `upi\|bank\|paypal\|wise\|swift\|other` |
 | PUT | `/payment-methods/:methodId` | 🔐 | Partial update of the same fields |
@@ -204,7 +215,7 @@ An invitation's `token` is returned only to the admin who creates it and by `GET
 
 **Confirmed emails (TA-69).** `emailOwnership` (`services/email-ownership.service.ts`) uses the Firebase token's `email_verified`, or else the Firebase
 user record, never the `users` document. Firebase marks an email verified after Google sign-in on the web, an email-link sign-in, a password reset or our
-confirmation link. The API marks it for Google and Apple sign-ins in the app, on accounts those created. Accounts with only a password start unconfirmed.
+confirmation link. The API marks it for Google and Apple sign-ins in the app. Accounts with only a password start unconfirmed.
 The confirmation link opens Firebase's own page. Verified at branch `fix/TA-69-verified-invitee-email`, 2026-12-23.
 
 Invitations expire **7 days** after creation. An email goes out via nodemailer; when

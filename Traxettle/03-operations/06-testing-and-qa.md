@@ -75,6 +75,7 @@ above. CI does the same.
 | `routes/events.test.ts`, `events.pro-gating.test.ts` | event CRUD, Pro gating |
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
 | `routes/invitations.unverified-email.test.ts` | Matching an invitation by a confirmed email only, the confirmation email, and who sees the invited address (TA-69) |
+| `routes/auth.linking.test.ts` | Google and Apple sign-in to an account that already exists, and everyone who signed in before (TA-72) |
 | `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68): how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
 | `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion. Also with their settlement or expense, and which links may delete a file (TA-67) |
@@ -181,7 +182,9 @@ Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-life
 `uploaded-file-links` (TA-66; skipped unless on the emulators), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
 `invitations` has one test that needs the emulators: opening the confirmation link (TA-69). Mock users count as having confirmed `mock@example.com`.
-The in-memory store keeps Firebase users too, so `POST /api/auth/register` works with it.
+The in-memory store keeps Firebase users too, so `POST /api/auth/register` works with it. It issues no Firebase ID tokens and refuses any (TA-72).
+`sign-in-linking` (TA-72; half of it needs the emulators) signs in with Google and Apple through `helpers/providers.ts`: the run signs its own tokens, and `helpers/trust-test-tokens.cjs`,
+loaded only into the API under test, makes it trust them. The web profile page needs a real Firebase session, so it can't be opened with a mock token.
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).
 

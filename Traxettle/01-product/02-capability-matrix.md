@@ -15,7 +15,7 @@ discrepancy is logged in
 | Capability | | Notes |
 |---|---|---|
 | Email + password sign-up / sign-in | ✅ | bcrypt-hashed; `POST /api/auth/register`, `/login` |
-| Google sign-in | ✅ | Firebase client-side Google auth, native on mobile |
+| Google sign-in | ✅ | Firebase client-side Google auth, native on mobile. Linked by email to an existing account; a password nobody confirmed is removed (TA-72) |
 | Email-link (passwordless) sign-in | ✅ | `/api/auth/email-link/send` + `/complete`; browser fallback page deep-links back into the app |
 | Password visibility toggle | ✅ | Web and mobile |
 | Forgot password | ✅ | `POST /api/auth/forgot-password` |

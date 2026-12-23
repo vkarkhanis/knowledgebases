@@ -13,6 +13,7 @@ imported by API, web and mobile.
 |---|---|---|
 | `users/{userId}` | user profile + entitlement + payment methods | `auth.service`, `users` route, `entitlement.service`, `revenuecat.service` |
 | `users/{userId}/sessions/{sessionId}` | active session for revocation | `auth.service` |
+| `signInIdentities/{google-<sub> or apple-<sub>}` | `{ userId, linkedAt }`: the account a Google or Apple identity was linked to (TA-72). Deleted with the account | `account-linking.service` |
 | `events/{eventId}` | event incl. `fundingModel`, `poolConfig`, `settlementApprovals` | `event.service`, `settlement.service`, `pool.service` |
 | `events/{eventId}/participants/{userId}` | membership, role, status | `event.service`, `household.service` (the creator) |
 | `events/{eventId}/household/settings` | **household only**: time zone, budget, income, buffer, custom categories, account labels (TA-46) | `household.service` |

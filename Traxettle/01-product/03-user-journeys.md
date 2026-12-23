@@ -252,6 +252,9 @@ Released mobile builds default to **production**. To point the same bundle at st
 3. The API verifies the token against Apple and upserts the user, returning the usual token
    pair. From there the session behaves like any other provider.
 
+**If the email already has an account** (Google too, TA-72), they're signed in to it. If nobody had confirmed that email, its password stops
+working, other devices are signed out, and they're emailed a link to set a new password if they want one.
+
 Setup, including the Apple keys and the App Review requirements:
 `traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md`.
 
