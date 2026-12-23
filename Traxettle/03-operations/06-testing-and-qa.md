@@ -76,7 +76,7 @@ above. CI does the same.
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
 | `routes/invitations.unverified-email.test.ts` | Matching an invitation by a confirmed email only, the confirmation email, and who sees the invited address (TA-69) |
 | `routes/auth.linking.test.ts` | Google and Apple sign-in to an account that already exists, and everyone who signed in before (TA-72) |
-| `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68): how they're matched, what is kept, inviting again, a failure part-way |
+| `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68), for trips, events and households: how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
 | `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion. Also with their settlement or expense, and which links may delete a file (TA-67) |
 | `routes/storage-proxy.test.ts` | On the emulators, an uploaded file's link opens it, and the route is `404` elsewhere (TA-66). A small server stands in for the Storage emulator and its rules |
