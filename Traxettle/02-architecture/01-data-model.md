@@ -136,9 +136,14 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
   incomeVisibleToMembers?: boolean;                     // absent ⇒ admins only (D4)
   customCategories?: string[]; accountLabels?: string[];
   budgetMinorByMonth?: Record<'YYYY-MM', number | null>;  // applies from that month on; null ⇒ not set
+  budgetSetAsideMinorByMonth?: Record<'YYYY-MM', number>;  // part of the budget starting that month (TA-78); absent ⇒ none
   incomeMinorByMonth?: Record<'YYYY-MM', number | null>;
 }
 ```
+
+- **Set aside (TA-78)** is for costs that come less than once a month, which the budget used doesn't count. It belongs to the
+  budget with the same starting month and no other: read it with `budgetSetAsideForMonth`, never `amountForMonth`. Only the calculator
+  sends it; saving a budget without it removes that month's. Budgets saved before TA-78 have none, so nothing was migrated.
 
 - **Budget and income are never on the event document:** event reads return that document to every member.
 

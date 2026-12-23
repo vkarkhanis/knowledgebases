@@ -331,7 +331,7 @@ deletion use the event routes.
 |---|---|---|---|
 | POST | `/` | 🔐 | `{ name, currency, timeZone }` → `201 Household`. At most **3 per creator**, counted in a transaction (`403 HOUSEHOLD_LIMIT`); joining others' is unlimited. `403 HOUSEHOLD_DISABLED` when switched off |
 | GET | `/` | 🔐 | The caller's `Household[]`, archived ones included (`status: 'closed'`), most recently updated first, each with `role`, `settings`, `balances` (now) and `billsDueCount` (unpaid expenses, every month) |
-| GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, budget, `billsDue`, `moneyInDue`, and income and savings for those who may see them). Default: the current month |
+| GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, `budgetMinor`, `budgetSetAsideMinor` (0 when nothing is, TA-78), `billsDue`, `moneyInDue`, and income and savings for those who may see them). Default: the current month |
 | GET | `/:eventId/entries?month=YYYY-MM` | 👥 | That month's `HouseholdEntry[]`, newest first. Default: the current month |
 | POST | `/:eventId/entries` | 👥 | `SaveHouseholdEntryDto` → `201 HouseholdEntry`, always with status `done` |
 | PUT | `/:eventId/entries/:entryId` | creator or 🛡 | The same body. **Replaces the entry**: an optional field left out is cleared, except `memberId` and `attachments`, which stay. **An `attachments` list replaces the old one, and `[]` removes them all. The receipts missing from it that the caller uploaded are deleted; the files of others stay** (TA-74). Status and schedule stay |
@@ -342,7 +342,7 @@ deletion use the event routes.
 | POST | `/:eventId/schedules` | 👥 | `SaveHouseholdScheduleDto`, plus an optional `requestId` (16–64 letters, digits or hyphens) → `201 HouseholdSchedule`. Dates up to today become entries at once. **The `requestId` becomes the schedule's id**: sending it again gives the same person the schedule it made, changing nothing; anyone else gets `400` (TA-51) |
 | PUT | `/:eventId/schedules/:scheduleId` | creator or 🛡 | The same body. **Replaces the schedule** from its next date on; entries already created keep their amounts |
 | DELETE | `/:eventId/schedules/:scheduleId` | creator or 🛡 | Stops it. Entries already created stay, unpaid bills included |
-| PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. A list replaces the whole list. The time zone can't be changed |
+| PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. `budget` also takes `setAsideMinor` (optional, at most `amountMinor`); without it nothing is set aside from that month (TA-78). A list replaces the whole list. The time zone can't be changed |
 | POST | `/:eventId/archive` | 🛡 | No body → the `Household`, now `status: 'closed'`. Enters what is due by today first. Repeating it changes nothing (TA-49) |
 | POST | `/:eventId/reopen` | 🛡 | No body → the `Household`, now `active`, with the dates missed meanwhile entered |
 

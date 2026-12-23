@@ -94,14 +94,14 @@ its rooms after losing the connection. Correcting a balance reads the balance ag
 |---|---|
 | `itemForm.ts` | The Add/Edit form without React: what applies, what it becomes and what is sent (`planItem`). A future or repeated date makes a schedule. Sends whole objects, because `PUT` replaces; leaves `attachments` out unless they changed; keeps a schedule's first `startDate`, so the 31st stays the 31st |
 | `ItemModal.tsx` | That form, for entries and schedules. Remembers the last category in `localStorage` (`traxettle.household.category.{id}`) |
-| `Overview.tsx`, `EntryModals.tsx` | Balances, budget bar, bills due, money to confirm, entries; entry details, pay/receive, correct a balance |
+| `Overview.tsx`, `EntryModals.tsx` | Balances, budget bar (with **Free to spend** when part of the budget is set aside, from shared `computeBudgetFigures`, TA-78), bills due, money to confirm, entries; entry details, pay/receive, correct a balance |
 | `Schedules.tsx`, `Insights.tsx` | Upcoming and finished schedules; bars by category and by need, and savings (hidden when the API leaves them out) |
 | `Settings.tsx`, `Members.tsx` | Members and invitations, budget, income, own categories, account names, rename, archive, delete. The buffer is shown here and changed in the calculator |
-| `Calculator.tsx`, `CostModal.tsx`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51). Opens from the Budget card and Settings, not from a tab (a fifth doesn't fit at 375 px). The figures, what a cost needs and saving as schedules come from shared `household-costs.ts`. Always works from the current month |
+| `Calculator.tsx`, `CostModal.tsx`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51). Opens from the Budget card and Settings, not from a tab (a fifth doesn't fit at 375 px). The figures, what a cost needs and saving as schedules come from shared `household-costs.ts`. Always works from the current month. Setting the budget here also saves `setAsideMinor` (TA-78) |
 | `HouseholdCards.tsx` | The dashboard's cards; archived ones behind a button |
 | `format.ts`, `parts.tsx`, `MonthSwitcher.tsx` | Labels, amounts and dates; shared pieces, including `Bar` and `Confirm` |
 
-Verified at `feat/TA-51-household-calculator`, 2026-12-24.
+Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24.
 
 ## 3. Other components
 

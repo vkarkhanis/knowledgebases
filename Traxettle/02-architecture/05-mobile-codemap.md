@@ -86,13 +86,13 @@ The link `households/:householdId` opens one. An `events/:id` link to a househol
 | `hooks/useHouseholds.ts` | The dashboard's list |
 | `services/household.ts` | One method per endpoint; members, roles, rename and delete use the event routes |
 | `utils/household.ts` | No React: labels, reading and writing amounts, and the Add/Edit form (`buildForm`) with only the fields the API takes for each type. A future or repeated date makes a schedule. A new correction is typed as the real balance and sent as the difference, from the balance read again on save |
-| `HouseholdScreen` | One month: balances, budget bar, bills due, money to confirm, summary, bars by category and need, entries. Income and savings show only when the API sends them |
+| `HouseholdScreen` | One month: balances, budget bar (with **Free to spend** when part of the budget is set aside, as on web, TA-78), bills due, money to confirm, summary, bars by category and need, entries. Income and savings show only when the API sends them |
 | `HouseholdEntryScreen` | Add or change an entry or a schedule. Receipts use the pool's `ReceiptPicker` (`max`, `onUploading`); save waits for an upload |
 | `HouseholdSchedulesScreen`, `HouseholdSettingsScreen` | Coming up and finished; people, budget, income, own categories, accounts, archive, reopen, leave, delete. The buffer is shown here and changed in the calculator |
-| `HouseholdCalculatorScreen`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51), from the Budget card and Settings. Same shared logic as on web (`household-costs.ts`) |
+| `HouseholdCalculatorScreen`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51), from the Budget card and Settings. Same shared logic as on web (`household-costs.ts`). Setting the budget here also saves `setAsideMinor` (TA-78) |
 | `components/household/` | `HouseholdFrame` (loading, errors, archived notice), `ui.tsx` (cards, buttons, chips), `HouseholdBars`, `DueList`, `EntryList`, `HouseholdPeople` |
 
-Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-51-household-calculator`, 2026-12-24.
+Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24.
 
 ## 3. Components
 

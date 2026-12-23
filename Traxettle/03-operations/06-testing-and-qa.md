@@ -173,7 +173,7 @@ failure, 2 retries in CI.
 `rushx`, so a **global `rushx`** is required to run Playwright.
 
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
-`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member; TA-51: the calculator, including a save whose answer is lost), `household-api`,
+`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member; TA-51: the calculator, including a save whose answer is lost; TA-78: what is free to spend), `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
 `uploaded-file-links` (TA-66; skipped unless on the emulators), `security-rules` (TA-73; skipped unless on the emulators: a user's own token against the real rules files. In CI only the API's `config/security-rules.test.ts` checks them, by reading the files), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
@@ -207,7 +207,7 @@ npx playwright show-report
 | `flows/groups/create-group.yaml` | group creation |
 | `flows/settlement/same-currency-mock.yaml` | same-currency settlement **including payer retry** (asserts `Retry Payment` then re-triggers before payee confirmation) |
 | `flows/settlement/multi-currency-mock.yaml` | USD → INR with the EOD FX path |
-| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, a calculator cost saved as a schedule (TA-51), archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. The full set is TA-53 |
+| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, a calculator cost saved as a schedule (TA-51), a budget from the calculator and what is free to spend (TA-78), archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. The full set is TA-53 |
 
 ```bash
 cd apps/mobile
@@ -261,6 +261,10 @@ spend showed *awaiting approval*). All three places (two in `phase3-permissions`
 visible (at most 3 times), scroll up looking for it (the event's tabs scroll with the page, they aren't
 pinned), and only if it's still missing go back. It ends by waiting for the tab. Don't test for a card
 that may be scrolled away; test for where you want to end up. In PR #66 (`test/TA-41-pool-flow-go-back@a2c6d21`): `maestro check-syntax` OK; verified on Android in run `20261217-212406` (`release/1.2.6@4ef51df`, Medium Phone API 36.1): `back-to-event` reached the event's tabs in `phase3-permissions` and `other-currency` (which passed).
+
+**A toast covers the back button on iOS (TA-78).** For about 3 seconds after `Alert.alert` shows a toast, its card lies over the
+header. A tap on `BackButton` is reported as done but does nothing, so the flow stays on the same screen. Before `go-back.yaml`,
+wait for the toast to go: `extendedWaitUntil: { notVisible: { id: "app-toast" } }`. An alert without buttons is a toast: there is no **OK** to tap.
 
 **Text typed into the wrong field on Android (TA-42).** Maestro sometimes reports a tap on the next
 text field as done while the cursor stays in the previous field, so the next `inputText` lands there.
