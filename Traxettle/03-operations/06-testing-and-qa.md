@@ -90,15 +90,26 @@ above. CI does the same.
 | `config/firebase.test.ts`, `config/websocket.test.ts` | backend selection, rooms and emitters |
 | `regression.test.ts` (898) | broad behaviour guard |
 
-> **Flaky API runs (seen 2026-12-23 on `stage@06dfa8e`):** about one full `jest` run in four fails one or two
-> pool route tests with `socket hang up` / `ECONNRESET`, a different test each time. Run the suite again before
-> looking for a bug in your change. Cause not yet established.
+> **`socket hang up` / `ECONNRESET` in API tests (fixed, TA-70, 2026-12-23):** supertest starts a server for
+> each request with `listen(0)`, on every interface (`::`), then connects to `127.0.0.1`. macOS can give `::` a
+> port that another program already holds on `127.0.0.1` (IDEs, emulators and Claude Code all do), and that
+> program gets the request. The test saw `socket hang up`, `ECONNRESET` or an empty 404. In 8 traced runs of
+> the old setup, all 22 requests that missed the test's server had gone to such a port. Jest retried failed
+> tests once, which hid most of it: without the retry, 13 of 16 runs failed. Keep-alive was not the cause:
+> superagent opens a new connection for each request by default.
+>
+> `jest.config.ts` now maps `supertest` to `__tests__/helpers/loopbackSupertest.ts`: one server per app on
+> `127.0.0.1`, with its connections reused. The retry is gone, so a failed API test is a real failure. Two rules
+> if you change it: test servers must `listen(0, '127.0.0.1')`, and must not be started per request. A closed
+> connection keeps its port for 30 s, so a loopback server per request ran out of ports (`EADDRNOTAVAIL`) after
+> about 7 runs in a row. Verified at `fix/TA-70-api-test-socket-hangups`: 25 of 25 back-to-back runs passed.
 
 ### Test harnesses
 
 | File | Purpose |
 |---|---|
 | `__tests__/helpers/memoryFirestore.ts` (147) | An in-memory Firestore mirroring the API's own fallback, so route tests run with no Firebase at all. **Limits:** `runTransaction` runs one transaction at a time and doesn't roll back, as does the API's own fallback (TA-46), so real conflicts between two writers need the Firebase emulator |
+| `__tests__/helpers/loopbackSupertest.ts` | Supertest with one server per app on `127.0.0.1`. Tests import `supertest` as usual (TA-70) |
 | `__tests__/helpers/poolHarness.ts` (118) | Builds pool fixtures — events, cycles, contributions, draws — so a pooling test is a few lines |
 | `__tests__/utils/firestore-merge.test.ts` | Pins the stand-in's `set(merge)` / `update()` semantics to the real SDK's |
 
