@@ -77,6 +77,7 @@ above. CI does the same.
 | `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68): how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
 | `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion. Also with their settlement or expense, and which links may delete a file (TA-67) |
+| `routes/storage-proxy.test.ts` | On the emulators, an uploaded file's link opens it, and the route is `404` elsewhere (TA-66). A small server stands in for the Storage emulator and its rules |
 | `routes/households.lifecycle.test.ts` | Deleting and archiving households (TA-49): nothing left behind, interrupted deletion, account deletion, read-only. Its store keeps the sub-collections of a deleted document, as Firestore does: `createMemoryFirestore({ keepOrphans: true })` |
 | `routes/billing.test.ts`, `internal-entitlements.test.ts` | RevenueCat webhook, tier switch |
 | `services/pool.service.test.ts` (284) | pool orchestration |
@@ -87,6 +88,10 @@ above. CI does the same.
 | `utils/event-guards.test.ts`, `utils/notification-helper.test.ts` | lock states, notification fan-out |
 | `config/firebase.test.ts`, `config/websocket.test.ts` | backend selection, rooms and emitters |
 | `regression.test.ts` (898) | broad behaviour guard |
+
+> **Flaky API runs (seen 2026-12-23 on `stage@06dfa8e`):** about one full `jest` run in four fails one or two
+> pool route tests with `socket hang up` / `ECONNRESET`, a different test each time. Run the suite again before
+> looking for a bug in your change. Cause not yet established.
 
 ### Test harnesses
 
@@ -159,7 +164,8 @@ failure, 2 retries in CI.
 
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
 `groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-api`,
-`household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files).
+`household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
+`uploaded-file-links` (TA-66; skipped unless on the emulators).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).

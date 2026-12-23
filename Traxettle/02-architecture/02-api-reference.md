@@ -220,7 +220,7 @@ recording `emailSent` / `emailError` on the invitation.
 | GET | `/unsettled-payments/summary` | 🔐 | Cross-event totals for the caller |
 | GET | `/unsettled-payments` | 🔐 | Cross-event detail rows |
 | GET | `/providers` | 🔐 | Gateway availability (`manual` only unless the pilot flag is on) |
-| GET | `/storage-proxy/:objectPath` | 🔓 | Streams a Storage object so proof images render without exposing signed URLs |
+| GET | `/storage-proxy/:objectPath` | 🔓 | **Local emulators only; `404` everywhere else** (deployed links are signed URLs). Opens an uploaded receipt or proof through the API, so phones and browsers reach it at the same address. Reads the emulator's Cloud Storage API (`/storage/v1/`), which skips `storage.rules`; its client API (`/v0/`) applies them and answers `403` ([TA-66](https://vkarkhanis.atlassian.net/browse/TA-66), verified at `fix/TA-66-emulator-file-links`, 2026-12-23) |
 
 ### Plan lifecycle
 
