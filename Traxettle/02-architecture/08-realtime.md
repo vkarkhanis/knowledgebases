@@ -63,7 +63,7 @@ emitToUser  → { userId,  ...payload, timestamp: ISO }
 | Event | Payload | Emitted from |
 |---|---|---|
 | `event:updated` | `{ event }` / `{ event: { status } }` / `{ status: 'settled' }` / `{ fundingModel: 'hybrid' }` / `{}` | event update, review/payment/settled transitions, auto-settle, pool convert, dissolve |
-| `event:deleted` | `{ eventId }` | `DELETE /api/events/:id` — the web dashboard removes the tile immediately |
+| `event:deleted` | `{ eventId }` | `DELETE /api/events/:id` (a household: as soon as it is marked, before its ledger is cleared) — the web dashboard removes the tile immediately |
 
 Status transitions you will observe: `→ review` (plan generated), `→ payment` (all approvals
 in), `→ settled` (all legs complete, emitted as `{ status: 'settled' }`), and the admin

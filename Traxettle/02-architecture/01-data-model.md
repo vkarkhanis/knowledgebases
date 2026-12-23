@@ -150,10 +150,11 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 | `deleted` | **Being deleted**: every route answers as if it had gone (`isDeletedHousehold` in `household-store.ts`). Never sent to the apps |
 
 - **Every write to a household or under it is a transaction that starts with `loadHousehold(tx, id)`** (or `changeHousehold`, which also
-  refuses an archived one). It reads the event document, so a write that meets a deletion or an archive runs again and is refused.
+  refuses an archived one, and anyone who isn't an admin when given an `adminId`). It reads the event document, so a write that meets a deletion or an archive runs again and is refused.
   New code that writes under `events/{id}` for a household must do the same, or it can leave data behind.
 - **Deleting takes two steps** (`services/household-deletion.ts`): `markHouseholdDeleted`, then `finishHouseholdDeletion`, which removes
   entries, schedules, months, settings, invitations, uploaded files (`events/{id}/` in Storage), participants and, last, the event, in batches of 400.
+  Everyone is told (`event:deleted`, email) once, by the call that marks it, and it stops counting towards the 3 per creator at once.
   If it is interrupted the mark stays: deleting again carries on, and so does any member listing their households.
   **A new sub-collection has to be added to `finishHouseholdDeletion`.**
 - **Archived households don't catch up.** Dates missed meanwhile are entered when it is reopened, exactly as if it had never been archived.

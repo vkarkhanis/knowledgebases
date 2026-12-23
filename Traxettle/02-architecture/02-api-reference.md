@@ -79,7 +79,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | PUT | `/:eventId` | 🛡 ⭐ | `UpdateEventDto` incl. `status` transitions. For a household, changing the type, currency, FX, status or funding gives `409 NOT_FOR_HOUSEHOLD`, and an archived one `409 HOUSEHOLD_READ_ONLY`; nothing can be turned into a household (`400`) |
 | DELETE | `/:eventId` | 🛡 | Blocked for `payment`/`settled`/`closed`. Deletes the invitations and participants, and marks pending settlements `terminated`. Expenses and groups stay. **A household** can also be deleted when archived, and leaves nothing behind (TA-49) |
 | GET | `/:eventId/participants` | 👥 | `EventParticipant[]` with display names resolved |
-| POST | `/:eventId/participants` | 🛡 | `{ userId, role? }`. `404` if the event has just been deleted |
+| POST | `/:eventId/participants` | 🛡 | `{ userId, role? }`. `404` if the event has just been deleted. In a household, someone already in it keeps their role and join date (or becomes admin) |
 | DELETE | `/:eventId/participants/:userId` | 🛡 or self | Creator cannot be removed. In a pool, triggers `onMembershipChanged` |
 | PUT | `/:eventId/participants/:userId/role` | 🛡 | `{ role: 'admin'\|'member' }` |
 | POST | `/:eventId/backfill-participants` | 🛡 | Repair utility for legacy events |
