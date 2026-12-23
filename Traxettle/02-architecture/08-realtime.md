@@ -80,7 +80,7 @@ close.
 ### Invitations — room `event:{id}`
 
 `invitation:created` `{ invitation }` · `invitation:accepted` `{ invitation }` ·
-`invitation:declined` `{ invitation }` · `invitation:revoked` `{ invitationId }`
+`invitation:declined` `{ invitation }` · `invitation:revoked` `{ invitationId }`. The invitation comes without its `token`.
 
 ### Settlements — room `event:{id}`
 

@@ -298,7 +298,7 @@ interface Invitation {
   groupId?: string;                 // auto-join this group on accept
   role: 'admin' | 'member';
   status: 'pending' | 'accepted' | 'declined' | 'expired';
-  token: string;                    // public lookup key
+  token: string;                    // lookup key in the emailed link; lets its holder accept
   message?: string;
   emailSent?: boolean; emailError?: string;
   createdAt: Date; expiresAt: Date; // +7 days

@@ -192,13 +192,15 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 |---|---|---|---|
 | GET | `/my` | 🔐 | Pending invitations for the caller, with inviter names |
 | GET | `/event/:eventId` | 🛡 | All invitations for an event |
-| GET | `/:invitationId` | 🔐 | |
+| GET | `/:invitationId` | 🔐 | The person invited, or anyone in the event; others get `403` |
 | GET | `/token/:token` | 🔓 | **Public** — so an invite link works before sign-in |
 | POST | `/` | 🛡 | `CreateInvitationDto { eventId, inviteeEmail?, inviteePhone?, inviteeUserId?, groupId?, role?, message? }` |
-| POST | `/:invitationId/accept` | 🔐 | Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
-| POST | `/:invitationId/decline` | 🔐 | |
+| POST | `/:invitationId/accept` | 🔐 | `{ token? }`. For the person invited (their user id or email) or whoever sends the link's `token`; others get `403`. Accepting again returns `200` and changes nothing while they're in the event, `400` once they aren't. Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
+| POST | `/:invitationId/decline` | 🔐 | `{ token? }`, for the same people as accepting |
 | DELETE | `/:invitationId` | inviter | Revoke |
 | POST | `/history-email` | 🔐 | Emails invitation history |
+
+An invitation's `token` is returned only to the admin who creates it and by `GET /token/:token`; lists, answers and socket messages leave it out.
 
 Invitations expire **7 days** after creation. An email goes out via nodemailer; when
 `SMTP_HOST` is unset the service runs in mock mode and logs the message to the console,
