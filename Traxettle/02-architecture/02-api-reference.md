@@ -334,7 +334,7 @@ deletion use the event routes.
 | GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, budget, `billsDue`, `moneyInDue`, and income and savings for those who may see them). Default: the current month |
 | GET | `/:eventId/entries?month=YYYY-MM` | 👥 | That month's `HouseholdEntry[]`, newest first. Default: the current month |
 | POST | `/:eventId/entries` | 👥 | `SaveHouseholdEntryDto` → `201 HouseholdEntry`, always with status `done` |
-| PUT | `/:eventId/entries/:entryId` | creator or 🛡 | The same body. **Replaces the entry**: an optional field left out is cleared, except `memberId`. So send `attachments` with every change: a receipt left out is deleted (TA-74). Status and schedule stay |
+| PUT | `/:eventId/entries/:entryId` | creator or 🛡 | The same body. **Replaces the entry**: an optional field left out is cleared, except `memberId` and `attachments`, which stay. **An `attachments` list replaces the old one, and the receipts missing from it are deleted; `[]` removes them all** (TA-74). Status and schedule stay |
 | DELETE | `/:eventId/entries/:entryId` | creator or 🛡 | Deletes its receipts too, unless another entry links to them. For this and `PUT`, a `500` because Storage failed changes nothing: send it again (TA-74) |
 | POST | `/:eventId/entries/:entryId/pay` | 👥 | `{ date, amountMinor }`, both required: the actual day (up to today) and amount → `HouseholdEntry`, now `done`. Also confirms scheduled money in. The entry moves to the month it was paid in |
 | POST | `/:eventId/entries/:entryId/skip` | 👥 | No body → `HouseholdEntry`, now `skipped`. It stays in the ledger and counts for nothing |

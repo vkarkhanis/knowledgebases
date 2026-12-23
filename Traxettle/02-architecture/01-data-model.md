@@ -200,7 +200,7 @@ under one of these, or added there.** Settlement proofs go through `storeSettlem
 | The last member of that trip deletes their account | Deleted with the trip |
 | A settlement is removed on its own: the plan is made again, or a pool claim or spend is edited or deleted (TA-67) | Its proofs are deleted. Pool payments folded into a plan stay, and keep theirs |
 | An expense is deleted, or a receipt is taken off it (TA-67) | The receipt is deleted, unless another expense of the trip links to it (private ones count) |
-| A household entry is deleted, or a change leaves a receipt off it (TA-74) | The receipt is deleted, unless another entry of the household links to it |
+| A household entry is deleted, or a change sends an `attachments` list without the receipt (TA-74) | The receipt is deleted, unless another entry of the household links to it. A change that sends no `attachments` keeps them all |
 
 - **Order:** files, then documents, then a second look for files. If the first step fails, nothing else has changed and deleting again
   works. The second look, and the check in `storeEventFile`, catch a file uploaded during the deletion.
