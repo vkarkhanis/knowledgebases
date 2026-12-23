@@ -74,6 +74,7 @@ above. CI does the same.
 | `routes/expenses.test.ts` | expense CRUD incl. the pool funding paths |
 | `routes/events.test.ts`, `events.pro-gating.test.ts` | event CRUD, Pro gating |
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
+| `routes/invitations.unverified-email.test.ts` | Matching an invitation by a confirmed email only, the confirmation email, and who sees the invited address (TA-69) |
 | `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68): how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
 | `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion. Also with their settlement or expense, and which links may delete a file (TA-67) |
@@ -168,6 +169,8 @@ Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-life
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
 `uploaded-file-links` (TA-66; skipped unless on the emulators), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
+`invitations` has one test that needs the emulators: opening the confirmation link (TA-69). Mock users count as having confirmed `mock@example.com`.
+The in-memory store keeps Firebase users too, so `POST /api/auth/register` works with it.
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).
 

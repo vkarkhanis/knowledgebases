@@ -316,6 +316,8 @@ interface Invitation {
 }
 ```
 
+The stored document may also have `confirmationSentAt` (when the invited person was last emailed a link to confirm their email, TA-69). The API doesn't return it.
+
 ### Balance — the universal money interface
 
 ```ts

@@ -75,7 +75,9 @@ PENDING ──accept──► ACCEPTED   (invitee becomes a participant; auto-jo
 The invitee sees pending invitations on the **Invitations** page/screen, or can open the
 tokenised link directly (`GET /api/invitations/token/:token` is public, so the link works
 before sign-in). The link works for whichever account they sign in with; the page sends its token with the
-answer. Without the link, the signed-in user id or email has to be the one invited. Someone who has left or
+answer. Without the link, the signed-in user id or email has to be the one invited, and the email has to be confirmed:
+someone who signed up with a password and taps Accept is emailed a link once, opens it, then taps Accept again (TA-69).
+Only admins see the address an invitation was sent to; other members see "Invited person" ("Unknown" in app versions up to 1.2.6). Someone who has left or
 been removed needs a new invitation.
 
 ### 2.3 Optionally form groups

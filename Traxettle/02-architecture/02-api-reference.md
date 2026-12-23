@@ -191,16 +191,21 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 | Method | Path | | Body / notes |
 |---|---|---|---|
 | GET | `/my` | 🔐 | Pending invitations for the caller, with inviter names |
-| GET | `/event/:eventId` | 🛡 | All invitations for an event |
-| GET | `/:invitationId` | 🔐 | The person invited, or anyone in the event; others get `403` |
+| GET | `/event/:eventId` | 🛡 | All invitations for an event. Only admins get `inviteeEmail` and `inviteePhone` (TA-69) |
+| GET | `/:invitationId` | 🔐 | The person invited, or anyone in the event; others get `403`. Members who aren't admins don't get the invited email or phone |
 | GET | `/token/:token` | 🔓 | **Public** — so an invite link works before sign-in |
 | POST | `/` | 🛡 | `CreateInvitationDto { eventId, inviteeEmail?, inviteePhone?, inviteeUserId?, groupId?, role?, message? }` |
-| POST | `/:invitationId/accept` | 🔐 | `{ token? }`. For the person invited (their user id or email) or whoever sends the link's `token`; others get `403`. Accepting again returns `200` and changes nothing while they're in the event, `400` once they aren't. Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
+| POST | `/:invitationId/accept` | 🔐 | `{ token? }`. For the person invited (their user id, or a **confirmed** email) or whoever sends the link's `token`; others get `403`. If the email is theirs but not confirmed: `403` with code `EMAIL_NOT_CONFIRMED`, and they're emailed a link to confirm it (at most one every 2 minutes per invitation), after which the same request works (TA-69). Accepting again returns `200` and changes nothing while they're in the event, `400` once they aren't. Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
 | POST | `/:invitationId/decline` | 🔐 | `{ token? }`, for the same people as accepting |
 | DELETE | `/:invitationId` | inviter | Revoke. Removing someone from the event also revokes theirs (TA-68) |
 | POST | `/history-email` | 🔐 | Emails invitation history |
 
 An invitation's `token` is returned only to the admin who creates it and by `GET /token/:token`; lists, answers and socket messages leave it out.
+
+**Confirmed emails (TA-69).** `emailOwnership` (`services/email-ownership.service.ts`) uses the Firebase token's `email_verified`, or else the Firebase
+user record, never the `users` document. Firebase marks an email verified after Google sign-in on the web, an email-link sign-in, a password reset or our
+confirmation link. The API marks it for Google and Apple sign-ins in the app, on accounts those created. Accounts with only a password start unconfirmed.
+The confirmation link opens Firebase's own page. Verified at branch `fix/TA-69-verified-invitee-email`, 2026-12-23.
 
 Invitations expire **7 days** after creation. An email goes out via nodemailer; when
 `SMTP_HOST` is unset the service runs in mock mode and logs the message to the console,

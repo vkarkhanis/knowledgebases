@@ -80,7 +80,8 @@ close.
 ### Invitations — room `event:{id}`
 
 `invitation:created` `{ invitation }` · `invitation:accepted` `{ invitation }` ·
-`invitation:declined` `{ invitation }` · `invitation:revoked` `{ invitationId }`. The invitation comes without its `token`.
+`invitation:declined` `{ invitation }` · `invitation:revoked` `{ invitationId }`. The invitation comes without its `token`, and without the invited email or phone (TA-69):
+the web page and the app load the invitations again, which gives admins the address.
 `invitation:revoked` is also sent, once per invitation, when an admin removes someone who had pending ones (TA-68; from `event.service`, not a route).
 On `invitation:revoked` the web event page removes the invitation with that `invitationId` from its list, without loading anything (TA-71; withdrawn invitations are deleted, so there is no status to show). The mobile one refetches on every event.
 
