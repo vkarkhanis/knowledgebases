@@ -200,6 +200,9 @@ under one of these, or added there.**
 
 - **Order:** files, then documents, then a second look for files. If the first step fails, nothing else has changed and deleting again
   works. The second look, and the check in `storeEventFile`, catch a file uploaded during the deletion.
+- **Clear files before reading what will be written.** Storage can be slow: `AccountDeletionService` clears households and the files of
+  trips the user is alone in first, then reads the trips again, so it doesn't write old data over what others have just changed.
+- **Who counts as "else":** anyone who has joined, and in older trips also a creator or admin without a participant record.
 - Verified at branch `fix/TA-64-delete-trip-files`, 2026-12-23.
 
 ### Group
