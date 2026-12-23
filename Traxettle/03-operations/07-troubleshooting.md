@@ -142,6 +142,7 @@ Symptom → cause → fix. Grouped by where you hit it.
 | "Java not found" | Emulators need a JDK | `brew install openjdk@21` |
 | Emulator data gone | It only persists to `.firebase/emulator-data/` on a **clean** shutdown | Stop with `rush dev:firebase:emulators:stop`, not `kill -9` |
 | Port already in use | A previous run is alive | `lsof -ti:8080,9099,9199,4000 \| xargs kill` |
+| Uploads fail partway through a run, and the emulator log ends with `ENOENT … firebase/storage/blobs` | Every Storage emulator on the machine keeps its files in `$TMPDIR/firebase/storage/blobs`, so a second one starting or stopping crashes the first, even on other ports | Run one at a time, or give each its own `TMPDIR` (seen in TA-67) |
 | API not using the emulators | Missing env | `FIREBASE_USE_EMULATOR=true` plus `FIREBASE_AUTH_EMULATOR_HOST`, `FIRESTORE_EMULATOR_HOST`, `STORAGE_EMULATOR_HOST` |
 | Uploaded receipt or proof links answer `403` | The API is older than TA-66: its `storage-proxy` route read the emulator's `/v0/` client API, where the deny-all `storage.rules` apply | Update the API. Don't loosen `storage.rules` |
 | Emulator ID tokens rejected | The emulator does not sign verifiably | The fallback decoder requires `aud`/`iss` to match `FIREBASE_PROJECT_ID` — it must be `traxettle-local` |
