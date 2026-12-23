@@ -82,16 +82,16 @@ The link `households/:householdId` opens one. An `events/:id` link to a househol
 
 | File | Purpose |
 |---|---|
-| `hooks/useHousehold.ts` | Used by every household screen. Loads the household and its members on focus and on live updates (only the screen in front reacts). **Every change goes through `run(key, change)`**: one at a time, says why it was refused, and loads again after a `403`, `404` or `409`. `runAndLeave` is for deleting and leaving. Goes back to the dashboard, once, when the household or the person's membership has gone |
+| `hooks/useHousehold.ts` | Used by every household screen. Loads the household and its members on focus, on live updates, and when the app returns from the background (`hooks/useAppResume.ts`); only the screen in front reacts. **Every change goes through `run(key, change)`**: one at a time, says why it was refused, and loads again after a `403`, `404` or `409`. `runAndLeave` is for deleting and leaving. Goes back to the dashboard, once, when the household or the person's membership has gone |
 | `hooks/useHouseholds.ts` | The dashboard's list |
 | `services/household.ts` | One method per endpoint; members, roles, rename and delete use the event routes |
-| `utils/household.ts` | No React: labels, reading and writing amounts, and the Add/Edit form (`buildForm`) with only the fields the API takes for each type. A future or repeated date makes a schedule. A new correction is typed as the real balance and sent as the difference |
+| `utils/household.ts` | No React: labels, reading and writing amounts, and the Add/Edit form (`buildForm`) with only the fields the API takes for each type. A future or repeated date makes a schedule. A new correction is typed as the real balance and sent as the difference, from the balance read again on save |
 | `HouseholdScreen` | One month: balances, budget bar, bills due, money to confirm, summary, bars by category and need, entries. Income and savings show only when the API sends them |
 | `HouseholdEntryScreen` | Add or change an entry or a schedule. Receipts use the pool's `ReceiptPicker` (`max`, `onUploading`); save waits for an upload |
 | `HouseholdSchedulesScreen`, `HouseholdSettingsScreen` | Coming up and finished; people, budget, income, own categories, accounts, archive, reopen, leave, delete. No buffer percentage yet (TA-51) |
 | `components/household/` | `HouseholdFrame` (loading, errors, archived notice), `ui.tsx` (cards, buttons, chips), `HouseholdBars`, `DueList`, `EntryList`, `HouseholdPeople` |
 
-Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-52-household-mobile` (`9ee9017`), 2026-12-23.
+Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-52-household-mobile` (`430e217`), 2026-12-23.
 
 ## 3. Components
 
@@ -252,7 +252,7 @@ migration, clear), `context/AuthContext.test.tsx` also covers TA-36 (PIN kept on
 `household/` renders the household screens against a pretend API (TA-52): put answers in `harness.tsx`'s `answers` by `METHOD /path`,
 read what was sent with `changes()`, and import `mocks.ts` first.
 
-> At `feat/TA-52-household-mobile` (2026-12-23), `npm test` passes **36 suites / 311 tests**.
+> At `feat/TA-52-household-mobile` (2026-12-23), `npm test` passes **36 suites / 314 tests**.
 >
 > At `fix/TA-36-keep-pin-on-signout` (2026-12-09), `npm test` passes **32 suites / 233 tests**
 > and CI's *Test mobile* step is blocking. The two failures this page used to list
