@@ -200,7 +200,7 @@ under one of these, or added there.** Settlement proofs go through `storeSettlem
 | The last member of that trip deletes their account | Deleted with the trip |
 | A settlement is removed on its own: the plan is made again, or a pool claim or spend is edited or deleted (TA-67) | Its proofs are deleted. Pool payments folded into a plan stay, and keep theirs |
 | An expense is deleted, or a receipt is taken off it (TA-67) | The receipt is deleted if the person doing it uploaded it, unless another expense of the trip links to it (private ones count). A receipt someone else uploaded comes off the expense, but its file stays until the trip is deleted, whoever is an admin |
-| A household entry is deleted, or a change sends an `attachments` list without the receipt (TA-74) | The receipt is deleted, unless another entry of the household links to it. A change that sends no `attachments` keeps them all |
+| A household entry is deleted, or a change sends an `attachments` list without the receipt (TA-74) | The same rule: the receipt is deleted if the person doing it uploaded it, unless another entry of the household links to it. One someone else uploaded comes off the entry, but its file stays until the household is deleted. A change that sends no `attachments` keeps them all |
 
 - **Order:** files, then documents, then a second look for files. If the first step fails, nothing else has changed and deleting again
   works. The second look, and the check in `storeEventFile`, catch a file uploaded during the deletion.
@@ -210,10 +210,11 @@ under one of these, or added there.** Settlement proofs go through `storeSettlem
 - Verified at branch `fix/TA-64-delete-trip-files`, 2026-12-23.
 
 - **`attachments` and `proofUrl` can hold any link.** `uploadPathOf` (`upload.service.ts`) turns only links to our own bucket into a
-  path, and `unusedReceipts` deletes only single files in that trip's `receipts/` folder. Links from another trip, or in a `proofUrl`,
+  path, and only single files in that trip's or household's `receipts/` folder are deleted. Links from another trip, or in a `proofUrl`,
   don't keep a receipt: a file belongs to the trip it was uploaded for.
 - **Who uploaded a file** is only in its name: `storeUpload` writes `{uploaderId}-{time}-{name}`, and `isUploadedBy(path, userId)` reads it.
-  There is no field for it, so keep that name format. `unusedReceipts` takes the user and leaves out what others uploaded (TA-67).
+  There is no field for it, so keep that name format. `droppedReceipts` (`event-files.ts`), used for expenses and household entries,
+  takes the user and leaves out what others uploaded (TA-67, TA-74).
 - **`deleteUploads(path)`** deletes one file, or a whole folder if the path ends in `/`.
 - **An expense and its pool payment (TA-67):** receipts and proofs go before either record changes. Then the payment is checked again, so
   one marked paid meanwhile is refused with `409` and kept; the proofs uploaded for it are gone by then.
