@@ -339,7 +339,7 @@ deletion use the event routes.
 | POST | `/:eventId/entries/:entryId/pay` | 👥 | `{ date, amountMinor }`, both required: the actual day (up to today) and amount → `HouseholdEntry`, now `done`. Also confirms scheduled money in. The entry moves to the month it was paid in |
 | POST | `/:eventId/entries/:entryId/skip` | 👥 | No body → `HouseholdEntry`, now `skipped`. It stays in the ledger and counts for nothing |
 | GET | `/:eventId/schedules` | 👥 | `HouseholdSchedule[]`: the next to come first, finished ones (`nextDate: null`) last |
-| POST | `/:eventId/schedules` | 👥 | `SaveHouseholdScheduleDto` → `201 HouseholdSchedule`. Dates up to today become entries at once |
+| POST | `/:eventId/schedules` | 👥 | `SaveHouseholdScheduleDto`, plus an optional `requestId` (16–64 letters, digits or hyphens) → `201 HouseholdSchedule`. Dates up to today become entries at once. **The `requestId` becomes the schedule's id**: sending it again gives the same person the schedule it made, changing nothing; anyone else gets `400` (TA-51) |
 | PUT | `/:eventId/schedules/:scheduleId` | creator or 🛡 | The same body. **Replaces the schedule** from its next date on; entries already created keep their amounts |
 | DELETE | `/:eventId/schedules/:scheduleId` | creator or 🛡 | Stops it. Entries already created stay, unpaid bills included |
 | PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. A list replaces the whole list. The time zone can't be changed |

@@ -96,11 +96,12 @@ its rooms after losing the connection. Correcting a balance reads the balance ag
 | `ItemModal.tsx` | That form, for entries and schedules. Remembers the last category in `localStorage` (`traxettle.household.category.{id}`) |
 | `Overview.tsx`, `EntryModals.tsx` | Balances, budget bar, bills due, money to confirm, entries; entry details, pay/receive, correct a balance |
 | `Schedules.tsx`, `Insights.tsx` | Upcoming and finished schedules; bars by category and by need, and savings (hidden when the API leaves them out) |
-| `Settings.tsx`, `Members.tsx` | Members and invitations, budget, income, own categories, account names, rename, archive, delete. No buffer percentage yet: it belongs with the calculator (TA-51) |
+| `Settings.tsx`, `Members.tsx` | Members and invitations, budget, income, own categories, account names, rename, archive, delete. The buffer is shown here and changed in the calculator |
+| `Calculator.tsx`, `CostModal.tsx`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51). Opens from the Budget card and Settings, not from a tab (a fifth doesn't fit at 375 px). The figures, what a cost needs and saving as schedules come from shared `household-costs.ts`. Always works from the current month |
 | `HouseholdCards.tsx` | The dashboard's cards; archived ones behind a button |
 | `format.ts`, `parts.tsx`, `MonthSwitcher.tsx` | Labels, amounts and dates; shared pieces, including `Bar` and `Confirm` |
 
-Verified at `feat/TA-50-household-web` (`942b7ad`), 2026-12-23.
+Verified at `feat/TA-51-household-calculator`, 2026-12-24.
 
 ## 3. Other components
 

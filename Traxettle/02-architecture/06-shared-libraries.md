@@ -29,12 +29,13 @@ is why the API, the web app and the mobile app can all depend on it.
 | `src/household.ts` | ~205 | **Household tracker types** (TA-45): entries, schedules, monthly totals, settings, `HOUSEHOLD_CATEGORIES`; the `/api/households` contracts, limits and access helpers (TA-46). See [Household tracker](#household-tracker-ta-45) |
 | `src/household-dates.ts` | ~160 | Calendar rules: today in a time zone, month keys, the dates a schedule falls on |
 | `src/household-math.ts` | ~155 | Monthly totals, balances with carry-over, after bills due, savings |
-| `src/household-calculator.ts` | ~130 | Recommended monthly amount and the 12-month check |
+| `src/household-calculator.ts` | ~150 | Recommended monthly amount and the 12-month check |
+| `src/household-costs.ts` | ~185 | The calculator's list of costs (TA-51): checks, figures, saving as schedules, and what each person is trying out |
 | `src/passwordRules.ts` | 8 | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 
 Tests (`src/__tests__/`): `index.test.ts` (615, with a snapshot), `pool.test.ts` (156),
 `pool-math.test.ts` (**700**, including randomised invariant checks), `pool-ui.test.ts` (183), and
-`household-{dates,math,calculator}.test.ts` (every formula and worked example in the design, plus random
+`household-{dates,math,calculator,costs}.test.ts` (every formula and worked example in the design, plus random
 ledgers checked against a full recount).
 
 ```bash
@@ -76,7 +77,7 @@ the clients (rendering the balance meter), so both always agree."*
 | Pool — money | `currencyExponent`, `toMinor`, `fromMinor`, `entityKey`, `parseEntityKey`, `resolveFundingModel`, `resolveFundingSource`, `isPoolFundedEvent`, `isPoolFundedExpense`, `allowedFundingSources`, **`canApproveDraw()`** |
 | Pool — UI | `CURRENCY_SYMBOLS`, `currencySymbol`, `formatMinor`, `POOL_NOUN`, `poolNoun`, `ZONE_TONE`, `CONTRIBUTION_STATUS`, `describePoolRefusal`, `canRecordAnyway`, `toPoolError`, `poolErrorText`, `PoolErrorInfo`, `isReceiptRequired`, `meterGeometry`, `meterCaption`, `FundingKind`, `FunderChoice`, `FundingChoice`, `DEFAULT_FUNDING_CHOICE`, `CONTRIBUTOR_PRESETS`, `withPreset`, `needsTarget`, `validateFundingChoice`, `buildFundingPayload`, **`poolPaymentActionsText()`**, **`ReimbursementStatus`**, **`REIMBURSEMENT_STATUS`**, **`reimbursementStatus()`**, **`CONTRIBUTOR_POOLS_IN_PRODUCTION`**, **`contributorPoolsAvailable()`**, **`choosePool()`** |
 | Household API (TA-46) | `Household`, `HouseholdRole`, `CreateHouseholdDto`, `UpdateHouseholdSettingsDto`, `HouseholdAmountChange`, `HouseholdDetails`, `HouseholdMonth`, `SaveHouseholdEntryDto` (TA-47), `SaveHouseholdScheduleDto`, `PayHouseholdEntryDto`, `HOUSEHOLD_SCHEDULE_MAX_MONTHS_BACK` (TA-48), **`isHousehold()`**, `isArchivedHousehold()` (TA-49), **`canSeeHouseholdIncome()`** (use it for savings too), `HOUSEHOLD_MAX_PER_CREATOR`, `HOUSEHOLD_MAX_AMOUNT_MINOR` |
-| Household (TA-45) | Types: `HouseholdEntry`, `HouseholdSchedule`, `HouseholdMonthTotals`, `HouseholdBalances`, `HouseholdSettings`, `HouseholdCost`, `HouseholdPlan`, `HouseholdForecast`. Dates: `todayInTimeZone`, `isTimeZone`, `isCalendarDate`, `isMonthKey`, `monthKeyOf`, `addMonths`, `monthEndDate`, `needsSchedule`. Schedules: `scheduleDatesBetween`, `nextScheduleDate`, `catchUpSchedule`, `scheduleEntryId`, `scheduleEntryStatus`, `scheduleIsInfrequent`, `isInfrequent`. Ledger: `entryEffect`, `computeMonthTotals`, `rebuildMonthTotals`, `computeBalances`, `computeAfterBillsDue`, `emergencyShortfall`, `amountForMonth`, `computeSavings`. Calculator: `computeHouseholdPlan`, `forecastHousehold`, `HOUSEHOLD_TIMES_PER_YEAR`, `HOUSEHOLD_DEFAULT_BUFFER_PERCENT` |
+| Household (TA-45) | Types: `HouseholdEntry`, `HouseholdSchedule`, `HouseholdMonthTotals`, `HouseholdBalances`, `HouseholdSettings`, `HouseholdCost`, `HouseholdPlan`, `HouseholdForecast`. Dates: `todayInTimeZone`, `isTimeZone`, `isCalendarDate`, `isMonthKey`, `monthKeyOf`, `addMonths`, `monthEndDate`, `needsSchedule`. Schedules: `scheduleDatesBetween`, `nextScheduleDate`, `catchUpSchedule`, `scheduleEntryId`, `scheduleEntryStatus`, `scheduleIsInfrequent`, `isInfrequent`. Ledger: `entryEffect`, `computeMonthTotals`, `rebuildMonthTotals`, `computeBalances`, `computeAfterBillsDue`, `emergencyShortfall`, `amountForMonth`, `computeSavings`. Calculator: `computeHouseholdPlan`, `forecastHousehold`, `HOUSEHOLD_TIMES_PER_YEAR`, `HOUSEHOLD_DEFAULT_BUFFER_PERCENT`. Calculator costs (TA-51): `HouseholdCostItem`, `calculateHousehold`, `costProblem`, `missingForSchedule`, `saveCostsAsSchedules`, `householdCalculatorDrafts` |
 | Password | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 
 ### Household tracker (TA-45)
@@ -96,7 +97,10 @@ configure households, keep their entries and monthly totals, run their schedules
 | "Less than once a month" | Quarterly, half-yearly and yearly. A one-off isn't, unless the person sets `infrequent` on it. Use `scheduleIsInfrequent(schedule)` for the entries a schedule creates |
 | Bad data | Throws rather than showing a wrong figure: amounts that aren't whole minor units, anything but a correction at 0 or less, and invalid dates or months. Validate input first with `isCalendarDate`, `isMonthKey` and `isTimeZone` (which refuses offsets such as `+05:30`) |
 | Calculator | The rounding step comes from the exact monthly cost. The buffer is added after rounding, and rounded up only where the currency has no smaller unit (yen) |
-| 12-month check | Twelve whole months from `startMonth`. Costs with a `nextDueDate` land in the months they fall due. Daily, weekly and monthly costs without one are spread evenly. Quarterly or rarer costs without one throw |
+| 12-month check | Twelve whole months from `startMonth`. Costs with a `nextDueDate` land in the months they fall due. Daily, weekly and monthly costs without one are spread evenly. Quarterly or rarer costs without one throw. With `today` in a month before `startMonth`, the dated bills until then come off the balance first |
+| Costs being tried (TA-51) | Kept in memory for each person and household (`householdCalculatorDrafts`), never stored or sent: gone after a reload or when the app closes |
+| Saving costs as schedules (TA-51) | One after the other, each with its own id as `requestId`. A `400` skips that cost and carries on; anything else stops. A cost without an answer is `sent`: locked, and sent again with the same id, so nothing is added twice. Daily costs never go |
+| Calculator and income (TA-51) | It uses only the pool balance and the money put in this month, which every member sees anyway. Keep income and savings out of it |
 
 ---
 

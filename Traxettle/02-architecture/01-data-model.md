@@ -182,6 +182,7 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 - **The entry's id is `<scheduleId>_<date due>`** and stays so after it is paid on another day. An id already there is never overwritten.
   Its `createdBy` is the schedule's creator, whoever opened the household.
 - An automatic payment the emergency fund can't cover arrives as `due`. Earlier dates get the money first.
+- A schedule's id is made by Firestore, or is the `requestId` it was added with (the calculator sends one for each cost, TA-51).
 - Changing a schedule never enters past dates again: it carries on from today, or after today if the old dates had reached it.
 - `services/household-occurrences.ts` holds these rules as pure functions. `HouseholdLedgerService.prepare()` is the only place that writes an entry (`save()` calls it).
 - Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23.

@@ -88,10 +88,11 @@ The link `households/:householdId` opens one. An `events/:id` link to a househol
 | `utils/household.ts` | No React: labels, reading and writing amounts, and the Add/Edit form (`buildForm`) with only the fields the API takes for each type. A future or repeated date makes a schedule. A new correction is typed as the real balance and sent as the difference, from the balance read again on save |
 | `HouseholdScreen` | One month: balances, budget bar, bills due, money to confirm, summary, bars by category and need, entries. Income and savings show only when the API sends them |
 | `HouseholdEntryScreen` | Add or change an entry or a schedule. Receipts use the pool's `ReceiptPicker` (`max`, `onUploading`); save waits for an upload |
-| `HouseholdSchedulesScreen`, `HouseholdSettingsScreen` | Coming up and finished; people, budget, income, own categories, accounts, archive, reopen, leave, delete. No buffer percentage yet (TA-51) |
+| `HouseholdSchedulesScreen`, `HouseholdSettingsScreen` | Coming up and finished; people, budget, income, own categories, accounts, archive, reopen, leave, delete. The buffer is shown here and changed in the calculator |
+| `HouseholdCalculatorScreen`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51), from the Budget card and Settings. Same shared logic as on web (`household-costs.ts`) |
 | `components/household/` | `HouseholdFrame` (loading, errors, archived notice), `ui.tsx` (cards, buttons, chips), `HouseholdBars`, `DueList`, `EntryList`, `HouseholdPeople` |
 
-Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-52-household-mobile` (`430e217`), 2026-12-23.
+Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-51-household-calculator`, 2026-12-24.
 
 ## 3. Components
 
@@ -252,7 +253,7 @@ migration, clear), `context/AuthContext.test.tsx` also covers TA-36 (PIN kept on
 `household/` renders the household screens against a pretend API (TA-52): put answers in `harness.tsx`'s `answers` by `METHOD /path`,
 read what was sent with `changes()`, and import `mocks.ts` first.
 
-> At `feat/TA-52-household-mobile` (2026-12-23), `npm test` passes **36 suites / 314 tests**.
+> At `feat/TA-51-household-calculator` (2026-12-24), `npm test` passes **38 suites / 329 tests**.
 >
 > At `fix/TA-36-keep-pin-on-signout` (2026-12-09), `npm test` passes **32 suites / 233 tests**
 > and CI's *Test mobile* step is blocking. The two failures this page used to list
