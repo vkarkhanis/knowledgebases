@@ -86,6 +86,9 @@ The page loads the household, one month of entries and its people through `hooks
 request may change the screen) and shares them, with `change()`, through `HouseholdContext`. **Every change goes
 through `change(action, toast)`**: it runs the request, loads the household again and returns null, or the reason it
 was refused. A `403`, `404` or `409` also loads it again, because someone else was first.
+It also loads again when the page comes back into view: the day may have changed, and the shared socket doesn't rejoin
+its rooms after losing the connection. Correcting a balance reads the balance again first, so the difference is right.
+`POST /api/invitations` succeeds even if its email fails (`emailSent: false`), and the invite form says so.
 
 | File | Purpose |
 |---|---|
@@ -97,7 +100,7 @@ was refused. A `403`, `404` or `409` also loads it again, because someone else w
 | `HouseholdCards.tsx` | The dashboard's cards; archived ones behind a button |
 | `format.ts`, `parts.tsx`, `MonthSwitcher.tsx` | Labels, amounts and dates; shared pieces, including `Bar` and `Confirm` |
 
-Verified at `feat/TA-50-household-web` (`dd6f0be`), 2026-12-23.
+Verified at `feat/TA-50-household-web` (`942b7ad`), 2026-12-23.
 
 ## 3. Other components
 
