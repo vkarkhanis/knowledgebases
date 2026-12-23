@@ -188,6 +188,10 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
 
 ### Uploaded files (TA-64)
 
+> **Not in production yet (2026-12-23).** Everything here about deleting files (TA-64, TA-67, TA-74) is only on `feat/TA-44-household-tracker`.
+> On `stage` (`f312e19`), which staging and production run, deleting an expense or a trip leaves its files in Storage and their links keep
+> working. Files left that way are [TA-76](https://vkarkhanis.atlassian.net/browse/TA-76). The production bucket keeps a deleted file for 7 days (soft delete).
+
 An event's files are under `events/{eventId}/`, `pools/{eventId}/` and, for each of its settlements, `settlements/{settlementId}/`.
 `eventFilePrefixes` (`services/event-files.ts`) lists them. **A new kind of upload has to be stored with `storeEventFile` and be
 under one of these, or added there.** Settlement proofs go through `storeSettlementProof`, which also checks the settlement.
