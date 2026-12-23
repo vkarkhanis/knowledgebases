@@ -74,6 +74,7 @@ above. CI does the same.
 | `routes/expenses.test.ts` | expense CRUD incl. the pool funding paths |
 | `routes/events.test.ts`, `events.pro-gating.test.ts` | event CRUD, Pro gating |
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
+| `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68): how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
 | `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion |
 | `routes/households.lifecycle.test.ts` | Deleting and archiving households (TA-49): nothing left behind, interrupted deletion, account deletion, read-only. Its store keeps the sub-collections of a deleted document, as Firestore does: `createMemoryFirestore({ keepOrphans: true })` |

@@ -80,7 +80,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | DELETE | `/:eventId` | 🛡 | Blocked for `payment`/`settled`/`closed`. Deletes the invitations and participants, and marks pending settlements `terminated`. Expenses, settlements and groups stay, but its uploaded receipts and proofs are deleted (TA-64). They go first, so a `500` from Storage leaves the event in place to delete again. **A household** can also be deleted when archived, and leaves nothing behind (TA-49) |
 | GET | `/:eventId/participants` | 👥 | `EventParticipant[]` with display names resolved |
 | POST | `/:eventId/participants` | 🛡 | `{ userId, role? }`. `404` if the event has just been deleted. In a household, someone already in it keeps their role and join date (or becomes admin) |
-| DELETE | `/:eventId/participants/:userId` | 🛡 or self | Creator cannot be removed. In a pool, triggers `onMembershipChanged` |
+| DELETE | `/:eventId/participants/:userId` | 🛡 or self | Creator cannot be removed. In a pool, triggers `onMembershipChanged`. When an admin removes someone, their pending invitations to the event are deleted first (`withdrawPendingInvitations`), matched by user id, profile or Firebase email, or the email of an invitation they accepted. Someone who leaves by themself keeps theirs ([TA-68](https://vkarkhanis.atlassian.net/browse/TA-68), verified at `fix/TA-68-withdraw-invitations-on-removal`, 2026-12-23) |
 | PUT | `/:eventId/participants/:userId/role` | 🛡 | `{ role: 'admin'\|'member' }` |
 | POST | `/:eventId/backfill-participants` | 🛡 | Repair utility for legacy events |
 | GET | `/:eventId/fx-preview` | 👥 ⭐ | **Expenses in another currency**: what an amount entered in another currency comes to in the event currency, before saving. Needs the **organiser's** multi-currency Pro — everyone in their events can then use it. `services/expense-fx.service.ts` |
@@ -197,7 +197,7 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 | POST | `/` | 🛡 | `CreateInvitationDto { eventId, inviteeEmail?, inviteePhone?, inviteeUserId?, groupId?, role?, message? }` |
 | POST | `/:invitationId/accept` | 🔐 | `{ token? }`. For the person invited (their user id or email) or whoever sends the link's `token`; others get `403`. Accepting again returns `200` and changes nothing while they're in the event, `400` once they aren't. Adds the participant; auto-joins `groupId` if set; expired invitations are marked `expired` and refused. `404` if the event has gone; `409 HOUSEHOLD_READ_ONLY` for an archived household (the invitation stays pending) |
 | POST | `/:invitationId/decline` | 🔐 | `{ token? }`, for the same people as accepting |
-| DELETE | `/:invitationId` | inviter | Revoke |
+| DELETE | `/:invitationId` | inviter | Revoke. Removing someone from the event also revokes theirs (TA-68) |
 | POST | `/history-email` | 🔐 | Emails invitation history |
 
 An invitation's `token` is returned only to the admin who creates it and by `GET /token/:token`; lists, answers and socket messages leave it out.

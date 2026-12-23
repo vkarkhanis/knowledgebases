@@ -81,6 +81,8 @@ close.
 
 `invitation:created` `{ invitation }` · `invitation:accepted` `{ invitation }` ·
 `invitation:declined` `{ invitation }` · `invitation:revoked` `{ invitationId }`. The invitation comes without its `token`.
+`invitation:revoked` is also sent, once per invitation, when an admin removes someone who had pending ones (TA-68; from `event.service`, not a route).
+The web event page looks for `payload.invitation`, so it ignores `invitation:revoked` until it reloads; the mobile one refetches on every event.
 
 ### Settlements — room `event:{id}`
 
