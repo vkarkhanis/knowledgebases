@@ -70,7 +70,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | ClosedEvents | `screens/ClosedEventsScreen.tsx` | History (latest 5) + email last 3 months. No export |
 | UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs + CSV/PDF export (`utils/openFile.ts` opens the file) |
 | ProUpgrade | `screens/ProUpgradeScreen.tsx` | RevenueCat offering + purchase |
-| Help | `screens/HelpScreen.tsx` | Help & features |
+| Help | `screens/HelpScreen.tsx` | Help & features. Households (`householdHelp('mobile')` from shared) only when creating is enabled (TA-54) |
 | **Household** (five screens) | `screens/{Household,CreateHousehold,HouseholdEntry,HouseholdSchedules,HouseholdSettings}Screen.tsx` | See §2a |
 | Analytics | `screens/AnalyticsScreen.tsx` | 🚧 "coming soon" placeholder |
 

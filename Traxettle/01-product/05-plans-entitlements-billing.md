@@ -25,6 +25,9 @@ to do with settling an event.
 | **Free** | default for every account | Everything in the capability matrix *except* the Pro capabilities below |
 | **Pro** | active subscriber | Pro capabilities |
 
+**Households are free and outside every Pro check:** 3 per creator for everyone, and they don't use up the free
+plan's 3 events (`HOUSEHOLD_MAX_PER_CREATOR`; [Household tracker](06-household-tracker.md)).
+
 ### What Pro unlocks
 
 Two distinct mechanisms — a **capability** and a **quota**.

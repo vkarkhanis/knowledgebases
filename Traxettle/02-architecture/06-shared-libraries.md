@@ -30,6 +30,7 @@ is why the API, the web app and the mobile app can all depend on it.
 | `src/household-dates.ts` | ~160 | Calendar rules: today in a time zone, month keys, the dates a schedule falls on |
 | `src/household-math.ts` | ~155 | Monthly totals, balances with carry-over, after bills due, savings, what is free to spend (TA-78) |
 | `src/household-calculator.ts` | ~150 | Recommended monthly amount, what of it to set aside (TA-78) and the 12-month check |
+| `src/household-help.ts` | ~85 | What Help says about households, for web and mobile (TA-54) |
 | `src/household-costs.ts` | ~185 | The calculator's list of costs (TA-51): checks, figures, saving as schedules, and what each person is trying out |
 | `src/passwordRules.ts` | 8 | `isStrongPassword`, `PASSWORD_RULE_MESSAGE` |
 

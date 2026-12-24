@@ -39,6 +39,7 @@ one command.
 | `api-deployment/deploy-staging.sh` | Deploy the API to `traxettle-api-staging` |
 | `api-deployment/deploy-prod.sh` | Deploy the API to `traxettle-api-prod` |
 | `api-deployment/deploy-staging-gmail.sh` / `deploy-prod-gmail.sh` | Thin wrappers that pre-set the Gmail SMTP path |
+| `api-deployment/household-switch.sh` | Sourced by both deploy scripts: checks `HOUSEHOLD_TRACKER_ENABLED` and says what was chosen (TA-54) |
 | `api-deployment/verify-deployed-api-env.sh` | Compares a deployed service's environment against expectations |
 | `api-deployment/SECRET_CLEANUP.md` | How to rotate and remove secrets |
 | `web-deployment/configure-prod.sh` | Production web configurator |
@@ -199,6 +200,16 @@ Both rule sets are **deny-all for clients** by design — see
 `../02-architecture/07-auth-and-security.md` §5.
 
 ---
+
+## 4a. Releasing the household tracker (TA-54)
+
+The steps are in the repo: `traxettle-app/docs/deployment/RELEASE_1.3.0_CHECKLIST.md`. In short:
+
+1. The household branch goes into `stage` in one pull request; then TA-77.
+2. **API, then web, then the apps.** The API before this release refuses `requestId` and `budget.setAsideMinor`.
+3. No migration and no index. Creating a household on staging proves the second. Rules only if they changed.
+4. Production stays off until TA-77 is live. Then set `HOUSEHOLD_TRACKER_ENABLED='true'`, just before submitting to the stores.
+5. **Once production has a household, don't send traffic back to an older API revision:** it would list households as events. Turn the switch off instead.
 
 ## 5. Containers
 

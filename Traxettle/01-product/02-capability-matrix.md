@@ -221,7 +221,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | Notification preferences | ❌ | `UserPreferences.notifications` exists but is not acted on |
 | Expense summary per event | ✅ | |
 | CSV / PDF-style export | ✅ | Unsettled payments only, web and mobile. Export from every data screen, with Excel, is proposed in `traxettle-app/docs/proposal/data-export/` (TA-55) |
-| Charts, spending trends, category breakdown | ❌ | |
+| Charts, spending trends, category breakdown | ❌ | For events. The Pro lists call it *Event analytics (coming soon)*, because household charts are free (TA-54) |
 | Admin / ops dashboard | ❌ | |
 | Rush monorepo with custom commands | ✅ | |
 | GitHub Actions CI on Node 24 | ✅ | Typecheck + shared/UI/API/web tests; mobile non-blocking |
@@ -230,6 +230,19 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | Structured monitoring / log aggregation | ❌ | Console logging only |
 | Rate limiting | ❌ | |
 | OpenAPI / Swagger spec | ❌ | Use [`../02-architecture/02-api-reference.md`](../02-architecture/02-api-reference.md) |
+
+## 9a. Household tracker
+
+Built, not released: production needs the switch ([Household tracker](06-household-tracker.md)).
+
+| Capability | | Notes |
+|---|---|---|
+| Create, share, archive, delete a household | ✅ | Free, 3 per creator |
+| Entries, monthly carry-over, emergency fund | ✅ | |
+| Schedules and bills due | ✅ | No background job or reminders |
+| Budget, calculator, 12-month check | ✅ | |
+| Spending by category and by need | ✅ | For the month on screen |
+| Pie chart, 12-month trends, export, reminders | ❌ | Release 2 |
 
 ## 10. Entitlements & billing controls
 

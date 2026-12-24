@@ -19,6 +19,7 @@
 | What is a Kitty vs Fund vs Treasury vs Budget vs Collection? | [`01-product/04-money-pooling-functional.md`](01-product/04-money-pooling-functional.md) § The five presets |
 | What happens if the pool runs out of money? | [`01-product/04-money-pooling-functional.md`](01-product/04-money-pooling-functional.md) § Graduated overdraft |
 | Who gets refunded how much when a kitty closes? | [`01-product/04-money-pooling-functional.md`](01-product/04-money-pooling-functional.md) § Fair shares |
+| What is a household? How does it differ from an event or a Fund pool? | [`01-product/06-household-tracker.md`](01-product/06-household-tracker.md) |
 | What is free vs Pro? What does Pro unlock? | [`01-product/05-plans-entitlements-billing.md`](01-product/05-plans-entitlements-billing.md) |
 | How are subscriptions bought and validated? | [`01-product/05-plans-entitlements-billing.md`](01-product/05-plans-entitlements-billing.md) § RevenueCat |
 | I need to write a functional spec / BRD / user story for Traxettle | Start with [`01-product/03-user-journeys.md`](01-product/03-user-journeys.md), then [`02-capability-matrix.md`](01-product/02-capability-matrix.md) for scope boundaries |
@@ -54,6 +55,8 @@
 |---|---|
 | Understand the environments (local / test / staging / prod) | [`03-operations/00-environments.md`](03-operations/00-environments.md) |
 | Know the staging API URL / Firebase project / web URL | [`03-operations/00-environments.md`](03-operations/00-environments.md) § Environment matrix |
+| Turn household creation on or off | Repo `traxettle-app/docs/runbook/COMMAND_REFERENCE.md` §12.6 |
+| Answer the App Store and Google Play privacy forms | Repo `traxettle-app/docs/runbook/STORE_PRIVACY_ANSWERS.md` |
 | Know every environment variable and where it is consumed | [`03-operations/00-environments.md`](03-operations/00-environments.md) § Variable reference |
 | Run the app locally (any of the run modes) | [`03-operations/01-local-development.md`](03-operations/01-local-development.md) |
 | Run the stack with no Firebase at all, fastest possible | [`03-operations/01-local-development.md`](03-operations/01-local-development.md) § Mode 0 |

@@ -1,0 +1,54 @@
+# Household Tracker — Functional
+
+A free, shared record of one household's money: what it sets aside at home, what it spends, and what is left.
+On web, iOS and Android. Epic [TA-44](https://vkarkhanis.atlassian.net/browse/TA-44), release 1.
+
+> **Built, not released.** Production offers it only once `HOUSEHOLD_TRACKER_ENABLED` is on
+> ([Environments](../03-operations/00-environments.md)). It ships with 1.3.0:
+> `traxettle-app/docs/deployment/RELEASE_1.3.0_CHECKLIST.md`.
+
+## 1. What it is, and what it isn't
+
+- **It never works out who owes whom.** For fair shares and settling up, people use an event or a pool.
+- **It isn't the Pro "Fund" pool**, whose internal preset key is also `household` ([Pooling](04-money-pooling-functional.md)).
+- **It moves no money** and connects to no bank. People type everything in.
+- **It is free.** Nothing in the Pro lists, the paywall or the store text may suggest otherwise.
+
+## 2. Rules people meet
+
+| Topic | Rule |
+|---|---|
+| How many | 3 per creator, archived ones included. Joining others' is unlimited. They don't count towards the free plan's 3 events |
+| Currency | Chosen when creating it, then fixed |
+| Members | Invited by email as a member or an admin. If the invited email address isn't confirmed, the person is asked to confirm it, unless they open the emailed invitation link. The creator can't leave or be removed |
+| Who sees what | Everyone: balances, entries, receipts, bills due. **Income and savings: admins only**, unless an admin shows them to all. Only admins change settings or someone else's entry |
+| Months | What is left carries over, also when it is below zero |
+| Schedules | A future date or a repeat. Due expenses wait under **Bills due** until paid or skipped, unless *Paid automatically*; money in waits under **Money to confirm**. Nothing runs in the background and nobody is reminded |
+| Emergency fund | Kept apart from the balance; can't go below zero |
+| Calculator | Recommends a monthly amount, with a 10% buffer unless changed. The **12-month check** shows the first month that would end below zero. Costs being tried are never sent or stored: gone after a reload or when the app closes. Daily costs can't become schedules |
+| Budget card | **Free to spend**, and **Set aside for less frequent bills**: the part kept for costs that come less than once a month |
+| Archive | Readable, not changeable; schedules pause until an admin reopens it |
+| Delete | Removes entries, schedules, settings, invitations and receipts for everyone |
+| Deleting an account | Deletes households only that person is in. Shared ones keep their entries, by "Deleted user", and another member becomes admin if needed |
+
+Planned for release 2: pie chart and 12-month trends, export, email reminders.
+
+## 3. Help and the release switch
+
+Both Help screens explain households from one text, `householdHelp()` in `libraries/shared/src/household-help.ts`
+(TA-54). **They show it only when the API offers households**, the same answer that shows **New Household**, so
+nothing is advertised while the switch is off. If the switch is turned off later, members of existing
+households lose that section but nothing else.
+
+## 4. Personal data
+
+Income, balances and spending count as *Other financial info* in both stores. The questions and answers for both
+consoles are in `traxettle-app/docs/runbook/STORE_PRIVACY_ANSWERS.md`. Change that page, the privacy policy
+(`apps/web/public/privacy.html`) and the store forms together.
+
+---
+
+**Sources:** `libraries/shared/src/household*.ts` · `apps/api/src/services/household*.ts` ·
+`apps/web/src/components/household/` · `traxettle-app/docs/proposal/household-tracker/` ·
+`traxettle-app/docs/app/Functional.md` §17
+**Verified at:** branch `chore/TA-54-household-release-prep`, 2026-12-24.

@@ -90,6 +90,12 @@ to confirm receipt of.
 **Closed events** — events whose lifecycle has ended; hidden from the dashboard, available
 in a dedicated history view.
 
+**Household** — a free shared ledger for a home's money (TA-44), stored as an event of type `household`. Not the
+`household` pool preset, which people see as **Fund**. See [Household tracker](06-household-tracker.md).
+
+**Free to spend / Set aside** — on a household's Budget card: what is left of the budget, without the part kept for
+bills that come less than once a month.
+
 ---
 
 ## Currency & FX

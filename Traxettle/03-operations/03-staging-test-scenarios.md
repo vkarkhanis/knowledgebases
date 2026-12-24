@@ -485,6 +485,14 @@ Run with web + iOS + Android all pointed at the same API (guide §5).
 
 ---
 
+## L2 · Household tracker
+
+The steps, for two accounts, are in the repo's `RELEASE_1.3.0_CHECKLIST.md`, C2: create (this proves no index is missing),
+entries and a receipt, a bill due, a balance below zero carried over, calculator, invite, what a member can't see, archive,
+delete, the limit of 3, Help, the switch off and on, and a 1.2.6 app that shows no household.
+
+---
+
 ## M · Automated suites to run alongside
 
 ```bash
@@ -534,6 +542,7 @@ Details: [`06-testing-and-qa.md`](06-testing-and-qa.md).
 | J access control | API | | |
 | K edge cases | API/web | | |
 | L non-pool pass | all | | |
+| L2 household tracker | web+iOS+Android | | |
 | M automated suites | CI | | |
 
 ---

@@ -340,6 +340,8 @@ This is why `/api/config` exists: the binary does not hard-code its environment.
 ## 7. Store assets
 
 `play-store-assets/` holds the Play Console listing material (icons, screenshots, copy).
+What to answer in both stores' privacy forms: repo `traxettle-app/docs/runbook/STORE_PRIVACY_ANSWERS.md` (TA-54). What the
+consoles say today was never recorded.
 
 ---
 
@@ -408,7 +410,14 @@ whoever writes the next release checklist doesn't miss a feature that was merged
 
 | Jira | PR | Change | Merged | Planned for |
 |---|---|---|---|---|
-| TA-37 | #59 | Change PIN in Profile → Security | 2026-12-09, `stage@c4d002d` | 1.2.6 (Jira fix version) |
+| TA-62 | #72 | "Just me" is chosen when the group-pool lock arrives late | `stage` | 1.3.0 |
+| TA-68 … TA-72 | #78, #81, #82, #85 | Invitations: confirm your email first, withdrawn ones disappear | `stage` | 1.3.0 |
+| TA-79, TA-80 | #94, #93 | Web only: pages fit 375 px, no flicker on load | `stage` | web, with 1.3.0 |
+| TA-81 | #96 | Taps go through a message to the back button | household branch | 1.3.0 |
+| TA-44 | one PR to come | Household tracker ([Functional](../01-product/06-household-tracker.md)) | household branch | 1.3.0 |
+
+1.2.6 (TA-37 and others) is live on both stores: iOS `2612181210`, Android 49. **1.3.0 is a plan:** the version files still say
+1.2.6 until `npm run version:bump -- minor` is run (checklist A3).
 
 
 ---

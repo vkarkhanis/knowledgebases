@@ -173,7 +173,7 @@ for the per-environment secret file list.
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` (or `SMTP_PASSWORD`), `SMTP_FROM`, `SMTP_SERVICE` | Email. **No `SMTP_HOST` ⇒ mock mode, messages logged to the console** |
 | `INTERNAL_TIER_SWITCH_ENABLED` | Enables `/api/internal/entitlements/*` (non-prod only) |
 | *(no env var)* | **Pro gating** is code, not configuration — `apps/api/src/utils/pro-gates.ts`, capabilities `multiCurrencySettlement` / `contributorPools` / `otherCurrencyExpenses`. The client-side `CONTRIBUTOR_POOLS_IN_PRODUCTION` only decides whether the apps *offer* group pools; the API enforces Pro regardless |
-| `HOUSEHOLD_TRACKER_ENABLED` | Whether new households can be created (TA-46, `config/features.ts`). `true` ⇒ on, any other value ⇒ off. **Unset ⇒ on for local, test and staging, off in production.** The deploy scripts don't set it yet (TA-54 owns the release switch) |
+| `HOUSEHOLD_TRACKER_ENABLED` | Whether new households can be created (TA-46, `config/features.ts`). `true` ⇒ on, any other value ⇒ off. **Unset ⇒ on for local, test and staging, off in production.** The deploy scripts pass it on from `.traxettle/api-<env>.env` and stop if it is anything but `true`, `false` or empty (`api-deployment/household-switch.sh`, TA-54). Turning it on and off: repo `COMMAND_REFERENCE.md` §12.6. Changed only in the Cloud Run console, it is lost on the next deploy |
 | `REVENUECAT_WEBHOOK_SECRET` | Authenticates the webhook |
 | `REVENUECAT_PRO_ENTITLEMENT_ID` | default `pro`; staging uses `traxettle-pro` |
 | `REVENUECAT_OFFERING_ID` | default `default`; not set on staging or production (both report `default`, checked 2026-12-16). The app then falls back to RevenueCat's current offering |

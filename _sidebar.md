@@ -10,6 +10,7 @@
     * [User Journeys](/Traxettle/01-product/03-user-journeys.md)
     * [Money Pooling — Functional](/Traxettle/01-product/04-money-pooling-functional.md)
     * [Plans, Entitlements & Billing](/Traxettle/01-product/05-plans-entitlements-billing.md)
+    * [Household Tracker — Functional](/Traxettle/01-product/06-household-tracker.md)
   * **Architecture**
     * [System Architecture](/Traxettle/02-architecture/00-system-architecture.md)
     * [Data Model](/Traxettle/02-architecture/01-data-model.md)

@@ -41,6 +41,12 @@ ledger — `Event.fundingModel` and `Expense.fundingSource`. A single event can 
 An event with no `fundingModel` field is peer-to-peer. Every existing event is therefore
 unaffected by pooling, by construction.
 
+## Households: a third thing, not a funding model
+
+A **household** is a free shared ledger of the money a home sets aside and spends. It has no splits, pools or
+settlement, and is stored as an event of type `household` that the event screens never show. Built, not released:
+[Household tracker](06-household-tracker.md).
+
 ## Personas
 
 | Persona | What they need | Where the product serves them |

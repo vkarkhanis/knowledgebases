@@ -34,7 +34,7 @@ npm test           # jest (jsdom) — coverage thresholds include the pool compo
 | `/unsettled-payments` | `src/app/unsettled-payments/page.tsx` | Cross-event outstanding legs + export |
 | `/profile` | `src/app/profile/page.tsx` | Profile, payment methods, theme, local tier switch (flag-gated) |
 | `/pro` | `src/app/pro/page.tsx` | Pro explainer; purchase happens on mobile |
-| `/help` | `src/app/help/page.tsx` | Help content |
+| `/help` | `src/app/help/page.tsx` | Help content. The household card shows only when creating is enabled (TA-54) |
 | `/open/event/[eventId]` | `src/app/open/event/[eventId]/page.tsx` | Deep-link entry that routes into the event |
 | — | `src/app/layout.tsx` | Root layout, providers, `StyledComponentsRegistry` |
 
