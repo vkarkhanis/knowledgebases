@@ -183,7 +183,8 @@ The in-memory store keeps Firebase users too, so `POST /api/auth/register` works
 loaded only into the API under test, makes it trust them. The web profile page needs a real Firebase session, so it can't be opened with a mock token.
 `hydration` (TA-80) fails on any React hydration warning on sign-in, the dashboard and an event page, in light and dark, and with a theme saved only in `localStorage`. React logs these only in development, which is what the suite runs.
 **Two checkouts can't run the suite at once** on the same ports: the second API stops with `EADDRINUSE` and its tests may reach the other one's API. Use a temporary copy of `playwright.config.ts` with other ports.
-`page-width` (TA-79) checks that no page is wider than a 375 px screen, with the event page on every tab, and that the header's controls fit and work at 375 and 1280 px in light and dark. Add new pages to its lists.
+`page-width` (TA-79) checks that no page is wider than a 375 px screen, with the event page on every tab, and that the header's controls fit and work at 375 and 1280 px in light and dark. Add new pages to its lists. It also covers households with long names and large amounts (TA-82): the dashboard card, create, every tab, the calculator and the dialogs. A dialog that is too wide scrolls inside itself, not the page, so check it with `visitDialog` or `expectDialogFits`.
+**Filtering to one spec:** the filter is matched against the full path, folders included. `npx playwright test page-width` in a worktree named `ta-82-page-width` runs the whole suite; use `npx playwright test 'tests/page-width\.spec'` (TA-82).
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick), `helpers/household.ts` (TA-53).
 
