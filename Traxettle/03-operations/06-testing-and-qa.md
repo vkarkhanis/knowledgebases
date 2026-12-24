@@ -187,6 +187,10 @@ loaded only into the API under test, makes it trust them. The web profile page n
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick), `helpers/household.ts` (TA-53).
 
+**Don't save files under `apps/` while a suite runs (TA-54).** The Playwright and Maestro runners start the API with `nodemon`, which
+restarts it on every saved file in `apps/api/src`, tests included. A page that loads at that moment shows *Unable to reach server* and the
+test times out, which looks like a flake.
+
 **Household tests and dates (TA-53).** Take `ZONE`, `day()`, `month()` and `createHousehold()` from `helpers/household.ts`. `ZONE` is
 `Pacific/Pago_Pago` or `Pacific/Kiritimati`, whichever has midnight at least an hour away, and its date is never the UTC one: a test
 passes on a month's last day, and code that takes the UTC date instead of the household's fails. To try another date, load a script
