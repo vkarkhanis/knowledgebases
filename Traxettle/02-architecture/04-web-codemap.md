@@ -107,7 +107,7 @@ Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24.
 
 | File | Purpose |
 |---|---|
-| `components/WebAppShell.tsx` | Navigation shell: dashboard, invitations, profile, theme |
+| `components/WebAppShell.tsx` | Navigation shell: dashboard, invitations, profile, theme. Up to 480 px (`COMPACT_HEADER`) spacing is tighter and the theme select, still a native one, shows only an icon; without that the signed-in header is 441 px wide and every page scrolls sideways at 375 px (TA-79). It now needs 339 px, so there is little room for another control |
 | `components/GuidedTour.tsx` | Onboarding walkthrough |
 | `components/PasswordInput.tsx` | Password field with a visibility toggle |
 | `components/OtherCurrency.tsx` | **Expenses in another currency** — enter what you paid, see the converted amount via `GET /api/events/:id/fx-preview` |

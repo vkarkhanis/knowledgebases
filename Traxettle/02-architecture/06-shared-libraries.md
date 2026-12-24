@@ -120,7 +120,7 @@ Styled-components primitives and the theme system. **Web only** — React 19 + `
 | `src/components/Card.tsx` | `Card`, `CardTitle` |
 | `src/components/Modal.tsx` | `Modal` — takes `dataTestId`; used for every confirmation (there are no browser `alert`/`confirm` calls anywhere in the web app) |
 | `src/components/Badge.tsx` | `Badge` — status/tone colours shared by dashboard tiles and the event detail page |
-| `src/components/Tabs.tsx` | `Tab`, `TabList`, `TabPanel` |
+| `src/components/Tabs.tsx` | `Tab`, `TabList`, `TabPanel`. Tabs that don't fit scroll inside `TabList`, never the page; padding is smaller up to 480 px (TA-79) |
 | `src/components/EmptyState.tsx` | `EmptyState` |
 | `src/components/AppShell.tsx` | `AppShell` layout frame |
 | `src/theme/themes.ts` | Four themes: **light, dark, ocean, forest** |
