@@ -196,9 +196,23 @@ npm run version:bump            # = bash scripts/version.sh bump   (also: patch 
 | Command | Effect |
 |---|---|
 | `version.sh status` | current version, what each platform last shipped, what the next builds get |
+| `version.sh --json` (or `status --json`) | the same facts as one JSON object, for scripts and the release agent (TA-30) |
 | `version.sh prepare <ios\|android>` | picks this build's version and writes it to the files |
 | `version.sh record <ios\|android> [build]` | records a finished store build (Android reads its `versionCode`) |
 | `version.sh bump <patch\|minor\|major\|x.y.z>` | starts a release by hand, e.g. `bump minor` for new features |
+
+`--json` prints this and changes nothing. Errors go to stderr with exit code 1. The release agent reads it, so add
+fields but don't rename or remove any. `shipped.<platform>` is `null` when nothing is recorded; `build` is a string
+or `null`. `android` is what `build.gradle` holds now: its `version` should equal the top-level one.
+
+```json
+{ "version": "1.2.6",
+  "android": { "version": "1.2.6", "versionCode": 49 },
+  "shipped": { "ios": { "version": "1.2.6", "build": "2612181210" },
+               "android": { "version": "1.2.6", "build": "49" } },
+  "next":    { "ios": { "version": "1.2.7" },
+               "android": { "version": "1.2.7", "versionCode": 50 } } }
+```
 
 **The store build scripts call `prepare` and `record` themselves** —
 `build-android.sh production` and `build-ios.sh testflight`. A *failed* build therefore
