@@ -40,7 +40,7 @@ their status (and pool status) live without polling.
 - **Removed from an event or household, or left it:** `stopListening` takes the person's connections out of the room and sends them `access:lost`. The
   others get `participant:removed`. Signing out, a deleted account and removed old sign-ins end the connections (`disconnectUser`).
 - These reach the connections of the **same API instance** only. Rooms aren't shared between instances (no Socket.IO adapter), and
-  the 5-minute check covers the others.
+  the 5-minute check covers the others. Planned after 1.3.0: [TA-88](https://vkarkhanis.atlassian.net/browse/TA-88).
 - Refusals are logged with the reason only: never a token, a person or an event.
 - **Apps up to 1.2.6 send no token, so they get no live updates.** They load again when a screen comes into focus and on pull to refresh.
 
@@ -181,7 +181,7 @@ useMultiEventSocket(eventIds, (type, payload) => { … });   // a dashboard
   on mobile, `AuthContext` calls `setLiveUpdatesUser`. Signing out, or in as someone else, closes it.
 - Each connection asks for the current token, and for a new one after a refusal (`getLiveUpdatesToken` in each app's `api.ts`).
 - After a drop it joins every room again. Before TA-77 it didn't, so live updates stopped at the first dropped connection.
-- Messages missed during a drop aren't fetched: the screen is current again at the next message or load.
+- Messages missed during a drop aren't fetched: the screen is current again at the next message or load ([TA-88](https://vkarkhanis.atlassian.net/browse/TA-88)).
 
 Both clients treat most events as **invalidation signals** rather than authoritative state:
 they refetch the affected resource. That is deliberate — it keeps the server the single source
