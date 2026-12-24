@@ -173,7 +173,7 @@ failure, 2 retries in CI.
 `rushx`, so a **global `rushx`** is required to run Playwright.
 
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
-`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member; TA-51: the calculator, including a save whose answer is lost; TA-78: what is free to spend), `household-api`,
+`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member; TA-51: the calculator, including a save whose answer is lost; TA-78: what is free to spend; TA-53: last month's balance below zero, paying from the emergency fund, another budget than the recommended one and a budget from next month), `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
 `uploaded-file-links` (TA-66; skipped unless on the emulators), `security-rules` (TA-73; skipped unless on the emulators: a user's own token against the real rules files. In CI only the API's `config/security-rules.test.ts` checks them, by reading the files), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
@@ -185,7 +185,15 @@ loaded only into the API under test, makes it trust them. The web profile page n
 **Two checkouts can't run the suite at once** on the same ports: the second API stops with `EADDRINUSE` and its tests may reach the other one's API. Use a temporary copy of `playwright.config.ts` with other ports.
 `page-width` (TA-79) checks that no page is wider than a 375 px screen, with the event page on every tab, and that the header's controls fit and work at 375 and 1280 px in light and dark. Add new pages to its lists.
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
-trick).
+trick), `helpers/household.ts` (TA-53).
+
+**Household tests and dates (TA-53).** Take `ZONE`, `day()`, `month()` and `createHousehold()` from `helpers/household.ts`. `ZONE` is
+`Pacific/Pago_Pago` or `Pacific/Kiritimati`, whichever has midnight at least an hour away, and its date is never the UTC one: a test
+passes on a month's last day, and code that takes the UTC date instead of the household's fails. To try another date, load a script
+that shifts `Date` into both the tests and the API with `NODE_OPTIONS=--require`.
+
+**The expense form needs its people first (TA-53).** On web, **Create** is enabled before the people to split with have loaded, and pressing it then
+shows "Select at least one group or individual to split with". `expenses.spec.ts` accepted that error as a pass; it now waits with `splitRow()`.
 
 ```bash
 cd e2e
@@ -210,7 +218,8 @@ npx playwright show-report
 | `flows/groups/create-group.yaml` | group creation |
 | `flows/settlement/same-currency-mock.yaml` | same-currency settlement **including payer retry** (asserts `Retry Payment` then re-triggers before payee confirmation) |
 | `flows/settlement/multi-currency-mock.yaml` | USD → INR with the EOD FX path |
-| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, a calculator cost saved as a schedule (TA-51), a budget from the calculator and what is free to spend (TA-78), archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. The full set is TA-53 |
+| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, a calculator cost saved as a schedule (TA-51), a budget from the calculator and what is free to spend (TA-78), archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. |
+| `flows/households/shared-household.yaml` (TA-53) | two people: invite by email and accept, last month's ₹3,000 shortfall in this month's balance, add money, move some to the emergency fund and pay from it, what a member can't do. `scripts/seed-household.js` makes the household and last month's expense through the local API, since the calendar needs a different number of taps each day |
 
 ```bash
 cd apps/mobile
@@ -266,8 +275,21 @@ pinned), and only if it's still missing go back. It ends by waiting for the tab.
 that may be scrolled away; test for where you want to end up. In PR #66 (`test/TA-41-pool-flow-go-back@a2c6d21`): `maestro check-syntax` OK; verified on Android in run `20261217-212406` (`release/1.2.6@4ef51df`, Medium Phone API 36.1): `back-to-event` reached the event's tabs in `phase3-permissions` and `other-currency` (which passed).
 
 **A toast covers the back button on iOS (TA-78).** For about 3 seconds after `Alert.alert` shows a toast, its card lies over the
-header. A tap on `BackButton` is reported as done but does nothing, so the flow stays on the same screen. Before `go-back.yaml`,
-wait for the toast to go: `extendedWaitUntil: { notVisible: { id: "app-toast" } }`. An alert without buttons is a toast: there is no **OK** to tap.
+header. A tap on `BackButton` is reported as done but does nothing, so the flow stays on the same screen. Since TA-53 `go-back.yaml` and
+`sign-out.yaml` wait for the toast to go, so a flow doesn't have to. If the toast comes only after the API answers, wait for something that
+shows the answer first. An alert without buttons is a toast: there is no **OK** to tap.
+
+**Two Maestro steps to avoid (TA-53).** `scrollUntilVisible` with `centerElement: true` swipes even when the element is on screen already, and can push
+it under the header, where the tap misses it. And don't wait for a success message on Android: on a slow emulator a tap can take over 10 seconds to
+return, and the message is gone after 3. Check what the change leaves on the screen (`pools/phase3-permissions` checks that `approvers-unused` is gone).
+
+**Accepting an invitation sent to an email (TA-53).** Since TA-69 the API answers 403 `EMAIL_NOT_CONFIRMED` until the person has confirmed that
+email, and a user made by `sign-up` hasn't. From then until TA-53 every flow where someone accepts failed (`groups/create-group`, both `settlement`
+flows, `pools/phase3-permissions`), unnoticed because Maestro isn't in CI. `subflows/tap-accept.yaml` now runs `scripts/confirm-email.js`, which confirms
+it in the Auth emulator; `accept-invitation.yaml` uses it, needs `EMAIL`, and waits for "Accepted". An accepted event invitation stays in the list with
+that badge, while a household's opens the household. Verified at `test/TA-53-household-regression@1a43635` (PR #95): all 14 flows pass
+on iOS (iPhone 17 Pro) and Android (Pixel 8 Pro and Medium Phone), three after correcting a step; Playwright 190 passed and 16 skipped in memory, 206 passed on the
+emulators; unit suites 463 shared, 17 UI, 1,871 API, 321 web, 336 mobile.
 
 **Text typed into the wrong field on Android (TA-42).** Maestro sometimes reports a tap on the next
 text field as done while the cursor stays in the previous field, so the next `inputText` lands there.
@@ -308,12 +330,13 @@ Firebase test data is cleaned **before and after** every run via
 The earlier gap is closed. `maestro/flows/pools/` has **`kitty.yaml`**,
 **`other-currency.yaml`** and **`phase3-permissions.yaml`**, and the suite was restructured
 around a reusable **`subflows/`** library (`sign-in`, `sign-up`, `sign-out`,
-`create-split-event`, `add-expense`, `invite`, `accept-invitation`, `open-event`, `set-pin`,
+`create-split-event`, `add-expense`, `invite`, `accept-invitation`, `tap-accept`, `open-event`, `set-pin`,
 `switch-to-pro`, `go-back`, `close-number-pad`, `after-sign-in`, `enter-pin`, `enter-text`, `back-to-event`) plus `flows/config.yaml` and
 `preflight.yaml`.
 
 Supporting scripts: `maestro/scripts/build-test-app.sh` (builds a Debug app for the local
 API), `capture-screenshots.sh`, `seed-screenshots.js`, `png-orientation.js`, `user-id.js`,
+`confirm-email.js`, `seed-household.js`,
 and `maestro/screenshots/app-store.yaml` — **App Store screenshots are generated by Maestro**.
 
 Flows are confirmed passing **on Android as well as iOS**.
