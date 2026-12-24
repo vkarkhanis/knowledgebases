@@ -289,6 +289,12 @@ toast, so on iOS a flow that calls `go-back` right after a toast fails if toasts
 it under the header, where the tap misses it. And don't wait for a success message on Android: on a slow emulator a tap can take over 10 seconds to
 return, and the message is gone after 3. Check what the change leaves on the screen (`pools/phase3-permissions` checks that `approvers-unused` is gone).
 
+**A slow Android emulator (TA-54).** After about 70 minutes beside an iOS run, the app took 9 to 11 seconds to open instead of 2 to 6. `sign-out`
+waited 6, then pressed Back on the splash screen and closed the app, so 9 of 14 flows failed on `login-email-input`. `subflows/sign-up.yaml` now waits up
+to 60 seconds for the sign-in screen on Android. Restart the emulator before a long run. Verified at `chore/TA-54-household-release-prep` (PR #98): 14 of 14 on
+iOS (66 minutes) and on Android (2 hours 29 minutes); Playwright 219 on the emulators, 202 passed and 16 skipped in memory with one test rerun; unit suites
+467 shared, 19 UI, 1,882 API, 326 web, 340 mobile.
+
 **Accepting an invitation sent to an email (TA-53).** Since TA-69 the API answers 403 `EMAIL_NOT_CONFIRMED` until the person has confirmed that
 email, and a user made by `sign-up` hasn't. From then until TA-53 the flows where someone accepts were broken (seen in `groups/create-group`; both `settlement`
 flows and `pools/phase3-permissions` accept the same way), unnoticed because Maestro isn't in CI. `subflows/tap-accept.yaml` now runs `scripts/confirm-email.js`, which confirms
