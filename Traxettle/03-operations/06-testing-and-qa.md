@@ -274,10 +274,11 @@ visible (at most 3 times), scroll up looking for it (the event's tabs scroll wit
 pinned), and only if it's still missing go back. It ends by waiting for the tab. Don't test for a card
 that may be scrolled away; test for where you want to end up. In PR #66 (`test/TA-41-pool-flow-go-back@a2c6d21`): `maestro check-syntax` OK; verified on Android in run `20261217-212406` (`release/1.2.6@4ef51df`, Medium Phone API 36.1): `back-to-event` reached the event's tabs in `phase3-permissions` and `other-currency` (which passed).
 
-**A toast covers the back button on iOS (TA-78).** For about 3 seconds after `Alert.alert` shows a toast, its card lies over the
-header. A tap on `BackButton` is reported as done but does nothing, so the flow stays on the same screen. Since TA-53 `go-back.yaml` and
-`sign-out.yaml` wait for the toast to go, so a flow doesn't have to. If the toast comes only after the API answers, wait for something that
-shows the answer first. The app itself is unchanged: a person's tap on Back is lost too, and no flow shows it any more. An alert without buttons is a toast: there is no **OK** to tap.
+**A toast lies over the back button, but lets taps through (TA-81).** For about 3 seconds after `Alert.alert` shows a toast, its card
+covers the header. Until TA-81 the card took the tap, so Back did nothing: `BackButton` on iOS and the header arrow on Android (not the system
+back, which `go-back.yaml` uses there). Now the whole toast layer has `pointerEvents="none"`. `go-back.yaml` and `sign-out.yaml` don't wait for the
+toast, so on iOS a flow that calls `go-back` right after a toast fails if toasts block Back again: don't add a wait. No flow covers Android's header arrow; the unit tests in
+`FeedbackContext.test.tsx` do. An alert without buttons is a toast: there is no **OK** to tap. Verified at `fix/TA-81-toast-blocks-back@d188fb7`: Back works while a toast shows on iOS (iPhone 17 Pro) and Android (Pixel 8 Pro), and toasts still show above an open sheet; `households/household`, `households/shared-household` and `pools/phase3-permissions` pass on iOS, `households/household` on Android.
 
 **Two Maestro steps to avoid (TA-53).** `scrollUntilVisible` with `centerElement: true` swipes even when the element is on screen already, and can push
 it under the header, where the tap misses it. And don't wait for a success message on Android: on a slow emulator a tap can take over 10 seconds to

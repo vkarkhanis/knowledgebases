@@ -155,7 +155,7 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 | `context/AuthContext.tsx` | Session, token persistence, entitlement hydration, lock state |
 | `context/PurchaseContext.tsx` | Purchase state and entitlement refresh |
 | `context/ThemeContext.tsx` | Theme selection |
-| `context/FeedbackContext.tsx` | Toasts / feedback |
+| `context/FeedbackContext.tsx` | Replaces `Alert.alert`: one button → a toast, choices → a dialog. Toasts lie over the header and never take touches (`pointerEvents="none"`, TA-81), so don't put anything tappable in one. A sheet renders `<ModalToasts />` last to show toasts above itself on Android |
 | `hooks/useSocket.ts` | Socket.IO subscription incl. `pool:updated` and `household:updated`. All screens share one socket, so it counts the screens using each event's room and leaves with the last one (TA-52) |
 | `hooks/usePaymentProviders.ts` | Gateway availability |
 | `hooks/useSharedContent.ts` | Handles images shared into the app (Android SEND intent) |
