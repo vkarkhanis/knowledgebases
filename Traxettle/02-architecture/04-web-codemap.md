@@ -117,6 +117,19 @@ Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24.
 | `utils/proFeatures.ts` | `proBadges(groupPools)` / `poolingHelpLine()` — the Pro list shown on `/pro` and Help. **Group pools appear only once released**, so Pro never advertises what users can't open |
 | `lib/StyledComponentsRegistry.tsx` | SSR style collection for styled-components |
 
+### Hydration: the browser's first render must match the server's HTML (TA-80)
+
+- **The React Compiler is off** (`reactCompiler: false` in `next.config.ts`). Next 16.1.6 runs it on browser code
+  only (`getReactCompilerPlugins` in `next/dist/build/get-babel-loader-config.js` returns nothing for the server),
+  before SWC's styled-components transform. That transform hashes the source it is given into each component's id,
+  so the same component got different class names on each side, on every page, in production builds too (where React
+  doesn't warn). Before turning it on again, for example after a Next upgrade, run `e2e/tests/hydration.spec.ts`.
+  `babel-plugin-react-compiler` is still installed for that.
+- **Saved browser state is read after the first render, in an effect**, never in `useState(() => localStorage…)` or
+  behind `typeof window`. The theme works this way: see [`ThemeProvider`](06-shared-libraries.md).
+
+Verified at `fix/TA-80-hydration-mismatch`, 2026-12-24.
+
 ## 4. Config, hooks, services, utils
 
 | File | Purpose |

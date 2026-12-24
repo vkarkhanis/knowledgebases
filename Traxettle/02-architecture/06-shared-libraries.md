@@ -123,8 +123,8 @@ Styled-components primitives and the theme system. **Web only** — React 19 + `
 | `src/components/Tabs.tsx` | `Tab`, `TabList`, `TabPanel`. Tabs that don't fit scroll inside `TabList`, never the page; padding is smaller up to 480 px (TA-79) |
 | `src/components/EmptyState.tsx` | `EmptyState` |
 | `src/components/AppShell.tsx` | `AppShell` layout frame |
-| `src/theme/themes.ts` | Four themes: **light, dark, ocean, forest** |
-| `src/theme/ThemeProvider.tsx` | `ThemeProvider` |
+| `src/theme/themes.ts` | Five themes: **light, dark, ocean, forest, midnight** |
+| `src/theme/ThemeProvider.tsx` | `TraxettleThemeProvider`, `useTraxettleTheme`. First renders `defaultTheme` (the web layout passes the `traxettle.theme` cookie), then applies the saved theme: the cookie, else `localStorage`. Saves to both, so the server knows it next time (TA-80) |
 | `src/toast/ToastProvider.tsx` | `ToastProvider` + the toast hook — all success/error feedback |
 | `src/types/styled.d.ts` | Theme type augmentation |
 

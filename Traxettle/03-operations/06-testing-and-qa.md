@@ -181,6 +181,8 @@ On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (po
 The in-memory store keeps Firebase users too, so `POST /api/auth/register` works with it. It issues no Firebase ID tokens and refuses any (TA-72).
 `sign-in-linking` (TA-72; half of it needs the emulators) signs in with Google and Apple through `helpers/providers.ts`: the run signs its own tokens, and `helpers/trust-test-tokens.cjs`,
 loaded only into the API under test, makes it trust them. The web profile page needs a real Firebase session, so it can't be opened with a mock token.
+`hydration` (TA-80) fails on any React hydration warning on sign-in, the dashboard and an event page, in light and dark, and with a theme saved only in `localStorage`. React logs these only in development, which is what the suite runs.
+**Two checkouts can't run the suite at once** on the same ports: the second API stops with `EADDRINUSE` and its tests may reach the other one's API. Use a temporary copy of `playwright.config.ts` with other ports.
 `page-width` (TA-79) checks that no page is wider than a 375 px screen, with the event page on every tab, and that the header's controls fit and work at 375 and 1280 px in light and dark. Add new pages to its lists.
 Helpers: `helpers/api.ts`, `helpers/auth.ts` (which uses the `localStorage` mock-token
 trick).
