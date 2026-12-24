@@ -277,19 +277,19 @@ that may be scrolled away; test for where you want to end up. In PR #66 (`test/T
 **A toast covers the back button on iOS (TA-78).** For about 3 seconds after `Alert.alert` shows a toast, its card lies over the
 header. A tap on `BackButton` is reported as done but does nothing, so the flow stays on the same screen. Since TA-53 `go-back.yaml` and
 `sign-out.yaml` wait for the toast to go, so a flow doesn't have to. If the toast comes only after the API answers, wait for something that
-shows the answer first. An alert without buttons is a toast: there is no **OK** to tap.
+shows the answer first. The app itself is unchanged: a person's tap on Back is lost too, and no flow shows it any more. An alert without buttons is a toast: there is no **OK** to tap.
 
 **Two Maestro steps to avoid (TA-53).** `scrollUntilVisible` with `centerElement: true` swipes even when the element is on screen already, and can push
 it under the header, where the tap misses it. And don't wait for a success message on Android: on a slow emulator a tap can take over 10 seconds to
 return, and the message is gone after 3. Check what the change leaves on the screen (`pools/phase3-permissions` checks that `approvers-unused` is gone).
 
 **Accepting an invitation sent to an email (TA-53).** Since TA-69 the API answers 403 `EMAIL_NOT_CONFIRMED` until the person has confirmed that
-email, and a user made by `sign-up` hasn't. From then until TA-53 every flow where someone accepts failed (`groups/create-group`, both `settlement`
-flows, `pools/phase3-permissions`), unnoticed because Maestro isn't in CI. `subflows/tap-accept.yaml` now runs `scripts/confirm-email.js`, which confirms
+email, and a user made by `sign-up` hasn't. From then until TA-53 the flows where someone accepts were broken (seen in `groups/create-group`; both `settlement`
+flows and `pools/phase3-permissions` accept the same way), unnoticed because Maestro isn't in CI. `subflows/tap-accept.yaml` now runs `scripts/confirm-email.js`, which confirms
 it in the Auth emulator; `accept-invitation.yaml` uses it, needs `EMAIL`, and waits for "Accepted". An accepted event invitation stays in the list with
 that badge, while a household's opens the household. Verified at `test/TA-53-household-regression@1a43635` (PR #95): all 14 flows pass
 on iOS (iPhone 17 Pro) and Android (Pixel 8 Pro and Medium Phone), three after correcting a step; Playwright 190 passed and 16 skipped in memory, 206 passed on the
-emulators; unit suites 463 shared, 17 UI, 1,871 API, 321 web, 336 mobile.
+emulators; unit suites 463 shared, 17 UI, 1,871 API, 321 web, 336 mobile. After the review fixes (`57c9a78`): Playwright in memory again, and `shared-household` on both platforms.
 
 **Text typed into the wrong field on Android (TA-42).** Maestro sometimes reports a tap on the next
 text field as done while the cursor stays in the previous field, so the next `inputText` lands there.
