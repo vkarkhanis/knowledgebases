@@ -55,7 +55,7 @@ the pool ledger, it is an **integer minor-unit** field suffixed `Minor`.
 | 5 | `apps/api/src/config/websocket.ts` | Add the event name to `WsEventType` if you emit something new |
 | 6 | `apps/web/src/utils/<domain>-api.ts` | A client method |
 | 7 | `apps/mobile/src/services/<domain>.ts` | The mirroring client method |
-| 8 | Both `useSocket.ts` | Subscribe to any new event |
+| 8 | The screens using `useEventSocket` | Handle any new event |
 | 9 | `apps/api/src/__tests__/routes/<domain>.test.ts` | Happy path, every refusal (assert `code` **and** `data`), and access control |
 | 10 | This KB | `02-architecture/02-api-reference.md`, and `08-realtime.md` if you added an event |
 
@@ -179,8 +179,8 @@ intend.
 |---|---|
 | 1 | `apps/api/src/config/websocket.ts` — add to `WsEventType` |
 | 2 | Emit from the service/route with `emitToEvent` / `emitToUser` |
-| 3 | `apps/web/src/hooks/useSocket.ts` — subscribe |
-| 4 | `apps/mobile/src/hooks/useSocket.ts` — subscribe |
+| 3 | `apps/web`: the pages using `useEventSocket`; `LIST_TYPES` in `hooks/useSocket.ts` for the dashboard |
+| 4 | `apps/mobile`: the same, in its screens and `hooks/useSocket.ts` |
 | 5 | `apps/api/src/__tests__/config/websocket.test.ts` and/or the route test |
 | 6 | This KB: `02-architecture/08-realtime.md` |
 

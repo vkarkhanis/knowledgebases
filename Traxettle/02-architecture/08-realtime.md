@@ -3,7 +3,7 @@
 Attached to the same HTTP server as the API. **Path `/ws`**, CORS `origin: '*'`,
 methods `GET, POST`.
 
-`apps/api/src/config/websocket.ts` · clients: `apps/web/src/hooks/useSocket.ts`,
+`apps/api/src/config/websocket-server.ts` (who may listen) · `config/websocket.ts` (sending) · clients: `apps/web/src/hooks/useSocket.ts`,
 `apps/mobile/src/hooks/useSocket.ts`.
 
 ```
@@ -26,10 +26,23 @@ Leave with `socket.emit('leave-event', eventId)`.
 The **dashboard subscribes to many event rooms at once**, which is how event tiles update
 their status (and pool status) live without polling.
 
-> There is **no authentication on room joins.** Any connected client can join any
-> `event:{id}` or `user:{id}` room if it knows the id. Payloads carry entity data, so this
-> is a real information-disclosure surface. Logged in
-> `../04-engineering/02-known-issues-and-debt.md`.
+### Who may listen (TA-77, since 1.3.0)
+
+`apps/api/src/config/websocket-server.ts`, with `verifyToken` and `isTokenRevoked` from `middleware/auth.ts`, which `requireAuth` uses too.
+
+- **Connecting** needs a current sign-in token in Socket.IO's `auth: { token }`, under the same rules as a REST request, including that the
+  session wasn't signed out. A refusal is a `connect_error` whose `data.code` is `AUTH_MISSING`, `AUTH_INVALID` or `AUTH_SESSION_REVOKED` (get
+  another token), or `UNAVAILABLE` (the check itself failed: try later).
+- **`join-event`** needs `canAccessEvent`, the rule for reading the event. **`join-user`** works only for one's own id. Both answer a callback:
+  `{ ok: true }` or `{ ok: false, reason }`, with `forbidden`, `busy` (over 600 joins a minute), `unavailable` or `cancelled` (left meanwhile).
+- **While it is open**, the token and every joined event are checked again every 5 minutes, and when the token expires. If the token no longer
+  counts, the server disconnects and the app connects again with a new one.
+- **Removed from an event or household, or left it:** `stopListening` takes the person's connections out of the room and sends them `access:lost`. The
+  others get `participant:removed`. Signing out, a deleted account and removed old sign-ins end the connections (`disconnectUser`).
+- These reach the connections of the **same API instance** only. Rooms aren't shared between instances (no Socket.IO adapter), and
+  the 5-minute check covers the others.
+- Refusals are logged with the reason only: never a token, a person or an event.
+- **Apps up to 1.2.6 send no token, so they get no live updates.** They load again when a screen comes into focus and on pull to refresh.
 
 ## 2. Emitters
 
@@ -54,8 +67,8 @@ emitToUser  → { userId,  ...payload, timestamp: ISO }
 
 | Event | Payload | Emitted from |
 |---|---|---|
-| `expense:created` | `{ expense }` | `POST /api/expenses` |
-| `expense:updated` | `{ expense }` | `PUT /api/expenses/:id`, pool draw approve/reject |
+| `expense:created` | `{ expenseId }` (TA-77: some expenses are private, so load it) | `POST /api/expenses` |
+| `expense:updated` | `{ expenseId }` | `PUT /api/expenses/:id`, pool draw approve/reject |
 | `expense:deleted` | `{ expenseId }` | `DELETE /api/expenses/:id` |
 
 ### Events — room `event:{id}`
@@ -75,7 +88,7 @@ close.
 
 ### Participants — room `event:{id}`
 
-`participant:added` `{ userId }` · `participant:removed` · `participants:updated` `{ participants }`
+`participant:added` `{ userId }` · `participant:removed` `{ userId }` (events too since TA-77; not to the person removed) · `participants:updated` `{ participants }`
 
 ### Invitations — room `event:{id}`
 
@@ -128,10 +141,15 @@ The contribution-action reasons are generated as `` `contribution_${path}` `` in
 | `household:updated` | `{ reason: 'settings' }` | `PUT /api/households/:id/settings` (TA-46) |
 | `household:updated` | `{ reason: 'archived' }`, `{ reason: 'reopened' }` | `POST /api/households/:id/archive`, `/reopen` (TA-49) |
 
-It carries **a reason only, never amounts**, because joining a room needs no sign-in (§1). The other reasons are listed in the
+It carries **a reason only, never amounts**: the pages load what they show. The other reasons are listed in the
 [API reference](02-api-reference.md). The web household page and dashboard load again on it (TA-50), and the page also on `participants:updated`.
-The mobile household screens and dashboard do too (TA-52). Removing someone from a household, or leaving it, sends `participant:removed` `{ userId }`
-(TA-52), so the removed person's open screens close.
+The mobile household screens and dashboard do too (TA-52). Removing someone from a household, or leaving it, sends
+`participant:removed` `{ userId }` to the others (TA-52) and `access:lost` to that person, so their open screens close (TA-77).
+
+### Access — to one person's connections (TA-77)
+
+`access:lost` `{ eventId }`: they no longer get this event's updates. The open screen loads again and, if that is refused, says so and goes to the
+dashboard. The clients raise the same message themselves when a join is refused as `forbidden` or no token works any more.
 
 ### Pool alerts — room `user:{custodianId}`
 
@@ -152,23 +170,26 @@ outside the limit, even though the draw was accepted.
 
 ## 4. Client usage pattern
 
+Both `useSocket.ts` files are thin: the behaviour is `LiveUpdates` in `libraries/shared/src/live-updates.ts` (TA-77).
+
 ```ts
-// web: apps/web/src/hooks/useSocket.ts   ·   mobile: apps/mobile/src/hooks/useSocket.ts
-const socket = io(apiBaseUrl, { path: '/ws' });
-socket.emit('join-event', eventId);
-socket.on('pool:updated', () => refreshPool());
-socket.on('settlement:updated', () => refreshSettlements());
-// on unmount:
-socket.emit('leave-event', eventId);
+useEventSocket(eventId, (type, payload) => reload());      // one event or household
+useMultiEventSocket(eventIds, (type, payload) => { … });   // a dashboard
 ```
+
+- One connection for the whole app, opened when someone is signed in and a screen listens. Web follows `traxettle:authChange` and `storage`;
+  on mobile, `AuthContext` calls `setLiveUpdatesUser`. Signing out, or in as someone else, closes it.
+- Each connection asks for the current token, and for a new one after a refusal (`getLiveUpdatesToken` in each app's `api.ts`).
+- After a drop it joins every room again. Before TA-77 it didn't, so live updates stopped at the first dropped connection.
+- Messages missed during a drop aren't fetched: the screen is current again at the next message or load.
 
 Both clients treat most events as **invalidation signals** rather than authoritative state:
 they refetch the affected resource. That is deliberate — it keeps the server the single source
 of truth and avoids divergence when a payload is partial (several `event:updated` emissions
 carry only a status).
 
-Tests: `apps/web/src/__tests__/hooks/useSocket.test.ts`,
-`apps/api/src/__tests__/config/websocket.test.ts`.
+Tests: `apps/api/src/__tests__/config/websocket.test.ts` (a real server and client), `libraries/shared/src/__tests__/live-updates.test.ts`,
+`hooks/useSocket.test.ts` in both apps, and Playwright `e2e/tests/live-updates.spec.ts`.
 
 ---
 
@@ -176,13 +197,14 @@ Tests: `apps/web/src/__tests__/hooks/useSocket.test.ts`,
 
 1. Add the name to `WsEventType` in `apps/api/src/config/websocket.ts`.
 2. Emit it from the service or route with `emitToEvent` / `emitToUser`.
-3. Subscribe in `apps/web/src/hooks/useSocket.ts` and
-   `apps/mobile/src/hooks/useSocket.ts`.
-4. Prefer *"something changed, refetch"* over shipping full state.
+3. Handle it where the screens call `useEventSocket`. For a dashboard, add it to `LIST_TYPES` in both `useSocket.ts` files.
+4. Send *"something changed, refetch"* and ids, not full state. Everyone in the event receives it, so never something only some may see.
 5. Add it to the catalogue above.
 
 ---
 
-**Sources:** `apps/api/src/config/websocket.ts` · `apps/api/src/routes/*.ts` ·
+**Sources:** `apps/api/src/config/{websocket,websocket-server}.ts` · `libraries/shared/src/live-updates.ts` · `apps/api/src/routes/*.ts` ·
 `apps/api/src/services/{settlement,pool}.service.ts` ·
 `apps/web/src/hooks/useSocket.ts` · `apps/mobile/src/hooks/useSocket.ts`
+
+Verified at `fix/TA-77-live-update-access`, 2026-12-24.

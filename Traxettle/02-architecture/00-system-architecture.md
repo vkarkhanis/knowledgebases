@@ -130,7 +130,8 @@ Plus, outside `/api`:
 | `utils/pro-gates.ts` | One place for the Pro checks — group pools, multi-currency, other-currency, the free event quota |
 | `utils/expense-order.ts` | Canonical expense ordering (expenses now carry a date) |
 | `config/firebase.ts` | Admin SDK init, emulator wiring, **in-memory Firestore fallback** |
-| `config/websocket.ts` | Socket.IO init, rooms, typed emitters |
+| `config/websocket.ts` | Socket.IO rooms, typed emitters, ending someone's access |
+| `config/websocket-server.ts` | Socket.IO init, and who may connect and join (TA-77) |
 
 ## 4. Request lifecycle
 
@@ -236,7 +237,7 @@ service-account JSON (what the local-dev scripts use, from `fb-service-accounts/
 
 ## 7. Real-time
 
-Socket.IO on path `/ws`, CORS `*`. Rooms: `event:{eventId}` and `user:{userId}`.
+Socket.IO on path `/ws`, CORS `*`. Rooms: `event:{eventId}` and `user:{userId}`. Connecting needs a sign-in token and joining needs access (TA-77).
 See [`08-realtime.md`](08-realtime.md) for the full event catalogue.
 
 ## 8. Monorepo & build graph

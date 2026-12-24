@@ -136,7 +136,7 @@ Verified at `fix/TA-80-hydration-mismatch`, 2026-12-24.
 |---|---|
 | `config/firebase-client.ts` | Firebase JS SDK init from `NEXT_PUBLIC_FIREBASE_*` — **auth only** |
 | `config/dev-options.ts` | `getResolvedApiBaseUrl()` and local dev toggles |
-| `hooks/useSocket.ts` | Socket.IO: joins `event:{id}` rooms (and multiple rooms for the dashboard), exposes handlers for every event name |
+| `hooks/useSocket.ts` | Live updates for one event or a list, on the shared `LiveUpdates`: signs in with a token, joins again after a drop, ends on sign-out (TA-77, [real-time §4](08-realtime.md#4-client-usage-pattern)) |
 | `services/onboarding.ts` | Guided-tour state persistence |
 | `utils/api.ts` | The HTTP client — see below |
 | `utils/pool-api.ts` | `poolApi` — one method per pool endpoint, plus `uploadReceipt` / `uploadContributionProof`, `fileToBase64`, `RECEIPT_ACCEPT`, `MAX_RECEIPT_BYTES` (5 MB) |

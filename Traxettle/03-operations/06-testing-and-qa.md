@@ -88,7 +88,7 @@ above. CI does the same.
 | `services/{auth,event,expense,group,invitation,email,entitlement,payment,revenuecat,billing-events,upload}.service.test.ts` | per-service |
 | `middleware/auth.test.ts` | the token ladder and the **mock-auth refusal** outside local/test |
 | `utils/event-guards.test.ts`, `utils/notification-helper.test.ts` | lock states, notification fan-out |
-| `config/firebase.test.ts`, `config/websocket.test.ts` | backend selection, rooms and emitters |
+| `config/firebase.test.ts`, `config/websocket.test.ts` | backend selection; who may connect, join and keep listening (real server and client), emitters |
 | `regression.test.ts` (898) | broad behaviour guard |
 
 > **`socket hang up` / `ECONNRESET` in API tests (fixed, TA-70, 2026-12-23):** supertest starts a server for
