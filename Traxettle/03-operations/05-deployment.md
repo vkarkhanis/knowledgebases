@@ -314,10 +314,14 @@ There is also **no rate limiting**. Both are recorded in
 - **Check a change** from the `useful-agents` checkout. Both only read:
 
   ```bash
-  pnpm --silent devops-agent plan --repo ~/workspace/Traxettle --version <next version>
+  pnpm --silent devops-agent plan --repo ~/workspace/Traxettle --version <next version> --jira <release's TA key>
   pnpm --silent devops-agent doctor --repo ~/workspace/Traxettle
   ```
 
+- **`--jira` is the release's own ticket** (TA-93). The two version commits use it: `chore (TA-n): iOS <version> …`.
+  `plan`, `run` and `checklist` stop without it.
+- **Write a release's checklist** with `pnpm --silent devops-agent checklist --repo ~/workspace/Traxettle --jira <TA key>`
+  on the release branch. `docs/CHECKLIST.md` in `useful-agents` explains it. Read the result before using it.
 - **A deploy passes only if the new revision has the traffic,** so a rollback that is still in place is caught (§2).
 - **The production API has no rollback command on purpose:** once production has a household, an API from before 1.3.0
   must not serve it.
