@@ -5,6 +5,7 @@
 >   and upload recovery, the App Review notes template, Play rollout and halt, rollback, store probes.
 > - `RELEASE_<version>_CHECKLIST.md`: what one release contains, in order. The newest one is current. Checklists link
 >   to the playbook, never to each other, because old ones get deleted.
+> - `.devops/release.yaml` (repo root, TA-32): the same steps as a manifest the release agent runs. See §9.
 > - `RELEASE_MONEY_POOLING.md` (store text) and `APP_REVIEW_RESPONSE.md` (replies to App Review).
 >
 > They record what was **submitted**; to learn what is actually
@@ -294,7 +295,36 @@ There is also **no rate limiting**. Both are recorded in
 
 ---
 
-**Sources:** `scripts/api-deployment/*` · `scripts/web-deployment/*` ·
+## 9. The release manifest
+
+`.devops/release.yaml` describes how this project is released, for `devops-agent` (private repo `useful-agents`, whose
+`docs/MANIFEST.md` explains the format). Nothing in CI or the apps reads it.
+
+| File | What it is |
+|---|---|
+| `.devops/release.yaml` | Every stage in order: command, checks, what it affects, rollback. Holds **references** to secrets, never values |
+| `.devops/checklist-template.md` | What a new `RELEASE_<version>_CHECKLIST.md` starts from. Lists each stage of the manifest once |
+| `.github/CODEOWNERS` | Names the owner as reviewer of `.devops/` |
+
+- **It changes only through a pull request,** and the agent never edits it during a release. Review `affects` above all:
+  it decides which stages wait for approval.
+- **GitHub doesn't enforce that.** The repo is private on the free plan, which has no branch protection and ignores
+  CODEOWNERS (checked 2026-12-25). Until that changes, it's a rule people keep.
+- **Change the playbook and the manifest together** when a command or check changes.
+- **Check a change** from the `useful-agents` checkout. Both only read:
+
+  ```bash
+  pnpm --silent devops-agent plan --repo ~/workspace/Traxettle --version <next version>
+  pnpm --silent devops-agent doctor --repo ~/workspace/Traxettle
+  ```
+
+- **A deploy passes only if the new revision has the traffic,** so a rollback that is still in place is caught (§2).
+- **The production API has no rollback command on purpose:** once production has a household, an API from before 1.3.0
+  must not serve it.
+
+---
+
+**Sources:** `.devops/*` · `scripts/api-deployment/*` · `scripts/web-deployment/*` ·
 `scripts/firebase/*` · `firebase.json` · `.firebaserc` · `Dockerfile`, `Dockerfile.web` ·
 `apps/api/src/config/firebase.ts` · `apps/api/src/middleware/auth.ts` ·
 `traxettle-app/docs/deployment/{RELEASE_PLAYBOOK,DEPLOYMENT_RUNBOOK,DEPLOYMENT_CHANNELS,FIRST_RELEASE_CHECKLIST}.md`
