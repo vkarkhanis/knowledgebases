@@ -1,9 +1,13 @@
 # Deployment
 
-> **Release checklists live in the repo** and are the operational source of truth for a given
-> release: `traxettle-app/docs/deployment/RELEASE_1.2.2_CHECKLIST.md` (current),
-> `RELEASE_1.1.0_CHECKLIST.md`, `RELEASE_MONEY_POOLING.md` (store text) and
-> `APP_REVIEW_RESPONSE.md`. They record what was **submitted**; to learn what is actually
+> **Release docs live in the repo,** in `traxettle-app/docs/deployment/`:
+> - `RELEASE_PLAYBOOK.md` (TA-31): the steps every release shares. API and web deploys, both store builds, iOS signing
+>   and upload recovery, the App Review notes template, Play rollout and halt, rollback, store probes.
+> - `RELEASE_<version>_CHECKLIST.md`: what one release contains, in order. The newest one is current. Checklists link
+>   to the playbook, never to each other, because old ones get deleted.
+> - `RELEASE_MONEY_POOLING.md` (store text) and `APP_REVIEW_RESPONSE.md` (replies to App Review).
+>
+> They record what was **submitted**; to learn what is actually
 > **live**, probe the store:
 >
 > ```bash
@@ -135,6 +139,15 @@ gcloud run revisions list --service traxettle-api-staging --region us-central1
 gcloud run services update-traffic traxettle-api-staging \
   --region us-central1 --to-revisions <PREVIOUS_REVISION>=100
 ```
+
+**After a rollback, the next deploy gets no traffic by itself.** Traffic stays on the revision you named, so the deploy
+succeeds but users keep the old one. Deploy the fix, then run `update-traffic` with `--to-latest`.
+`status.traffic` should say `latestRevision: true`.
+
+The web app rolls back the same way (`traxettle-web-staging` / `traxettle-web-prod`), because Hosting forwards to the
+Cloud Run service without pinning a revision. Files in `apps/web/public` are Hosting's own copy and don't roll back.
+Not tried yet. Full steps, for every environment: the playbook's "Roll back the API", "Roll back the web app" and
+"Deploy again after a rollback".
 
 ---
 
@@ -284,4 +297,4 @@ There is also **no rate limiting**. Both are recorded in
 **Sources:** `scripts/api-deployment/*` · `scripts/web-deployment/*` ·
 `scripts/firebase/*` · `firebase.json` · `.firebaserc` · `Dockerfile`, `Dockerfile.web` ·
 `apps/api/src/config/firebase.ts` · `apps/api/src/middleware/auth.ts` ·
-`traxettle-app/docs/deployment/{DEPLOYMENT_RUNBOOK,DEPLOYMENT_CHANNELS,FIRST_RELEASE_CHECKLIST}.md`
+`traxettle-app/docs/deployment/{RELEASE_PLAYBOOK,DEPLOYMENT_RUNBOOK,DEPLOYMENT_CHANNELS,FIRST_RELEASE_CHECKLIST}.md`
