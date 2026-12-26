@@ -173,7 +173,7 @@ failure, 2 retries in CI.
 `rushx`, so a **global `rushx`** is required to run Playwright.
 
 Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-lifecycle`,
-`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member; TA-51: the calculator, including a save whose answer is lost; TA-78: what is free to spend; TA-53: last month's balance below zero, paying from the emergency fund, another budget than the recommended one and a budget from next month), `household-api`,
+`groups`, `invitations`, `settlements`, `closed-events`, `tier-entitlements`, `household-ui` (TA-50: the household screens, by an admin and a member; TA-51: the calculator, including a save whose answer is lost; TA-95: costs that are still there later; TA-78: what is free to spend; TA-53: last month's balance below zero, paying from the emergency fund, another budget than the recommended one and a budget from next month), `household-api`,
 `household-entries`, `household-schedules`, `household-lifecycle`, `event-files` (run the household ones and `event-files` on the emulators too: only they show real conflicts and keep files),
 `uploaded-file-links` (TA-66; skipped unless on the emulators), `security-rules` (TA-73; skipped unless on the emulators: a user's own token against the real rules files. In CI only the API's `config/security-rules.test.ts` checks them, by reading the files), `invitations-live` (TA-71: two people's open pages, one withdraws an invitation; wait for the `join-event` frame before acting, or the message can be missed).
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
@@ -223,7 +223,7 @@ npx playwright show-report
 | `flows/groups/create-group.yaml` | group creation |
 | `flows/settlement/same-currency-mock.yaml` | same-currency settlement **including payer retry** (asserts `Retry Payment` then re-triggers before payee confirmation) |
 | `flows/settlement/multi-currency-mock.yaml` | USD → INR with the EOD FX path |
-| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, a calculator cost saved as a schedule (TA-51), a budget from the calculator and what is free to spend (TA-78), archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. |
+| `flows/households/household.yaml` | a household by its admin: create, expense, monthly bill, pay it, budget, a calculator cost saved as a schedule (TA-51) and still there after the app was closed (TA-95), a budget from the calculator and what is free to spend (TA-78), archive, reopen, delete (TA-52). Needs `HOUSEHOLD_TRACKER_ENABLED` on, which is the default locally. |
 | `flows/households/shared-household.yaml` (TA-53) | two people: invite by email and accept, last month's ₹3,000 shortfall in this month's balance, add money, move some to the emergency fund and pay from it, what a member can't do. `scripts/seed-household.js` makes the household and last month's expense through the local API, since the calendar needs a different number of taps each day |
 
 ```bash

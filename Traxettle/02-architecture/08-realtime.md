@@ -139,6 +139,7 @@ The contribution-action reasons are generated as `` `contribution_${path}` `` in
 | Event | Payload | When |
 |---|---|---|
 | `household:updated` | `{ reason: 'settings' }` | `PUT /api/households/:id/settings` (TA-46) |
+| `household:updated` | `{ reason: 'costs' }` | The calculator's costs changed: `PUT` or `DELETE` under `/api/households/:id/costs` (TA-95) |
 | `household:updated` | `{ reason: 'archived' }`, `{ reason: 'reopened' }` | `POST /api/households/:id/archive`, `/reopen` (TA-49) |
 
 It carries **a reason only, never amounts**: the pages load what they show. The other reasons are listed in the

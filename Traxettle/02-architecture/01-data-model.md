@@ -145,6 +145,11 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
   budget with the same starting month and no other: read it with `budgetSetAsideForMonth`, never `amountForMonth`. Only the calculator
   sends it; saving a budget without it removes that month's. Budgets saved before TA-78 have none, so nothing was migrated.
 
+- **`events/{id}/household/calculator`** (TA-95) holds `{ costs: HouseholdCostItem[] }` without `state`, at most `HOUSEHOLD_MAX_COSTS` (100), written only by
+  `HouseholdCostService`: one cost per transaction, so two admins don't overwrite each other. No document ⇒ no costs, so nothing was migrated. It is in the same
+  sub-collection as the settings, so deleting a household removes it. Whether a cost has a schedule isn't stored: a schedule made from it has the same id.
+  A due date stays as it was entered and is moved on when read (`costDueDate`), so the 31st returns after a short month. Verified at `feat/TA-95-saved-calculator-costs`, 2026-12-26.
+
 - **Budget and income are never on the event document:** event reads return that document to every member.
 
 **Archive and deletion (TA-49).** Both are the event's `status`, so there is no extra field:

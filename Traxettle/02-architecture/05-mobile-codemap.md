@@ -89,10 +89,10 @@ The link `households/:householdId` opens one. An `events/:id` link to a househol
 | `HouseholdScreen` | One month: balances, budget bar (with **Free to spend** when part of the budget is set aside, as on web, TA-78), bills due, money to confirm, summary, bars by category and need, entries. Income and savings show only when the API sends them |
 | `HouseholdEntryScreen` | Add or change an entry or a schedule. Receipts use the pool's `ReceiptPicker` (`max`, `onUploading`); save waits for an upload |
 | `HouseholdSchedulesScreen`, `HouseholdSettingsScreen` | Coming up and finished; people, budget, income, own categories, accounts, archive, reopen, leave, delete. The buffer is shown here and changed in the calculator |
-| `HouseholdCalculatorScreen`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51), from the Budget card and Settings. Same shared logic as on web (`household-costs.ts`). Setting the budget here also saves `setAsideMinor` (TA-78) |
+| `HouseholdCalculatorScreen`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51), from the Budget card and Settings. Same shared logic as on web (`household-costs.ts`), and the same rule for who saves costs (TA-95). Setting the budget here also saves `setAsideMinor` (TA-78) |
 | `components/household/` | `HouseholdFrame` (loading, errors, archived notice), `ui.tsx` (cards, buttons, chips), `HouseholdBars`, `DueList`, `EntryList`, `HouseholdPeople` |
 
-Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24.
+Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24; the calculator at `feat/TA-95-saved-calculator-costs`, 2026-12-26.
 
 ## 3. Components
 

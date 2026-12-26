@@ -331,7 +331,7 @@ deletion use the event routes.
 |---|---|---|---|
 | POST | `/` | 🔐 | `{ name, currency, timeZone }` → `201 Household`. At most **3 per creator**, counted in a transaction (`403 HOUSEHOLD_LIMIT`); joining others' is unlimited. `403 HOUSEHOLD_DISABLED` when switched off |
 | GET | `/` | 🔐 | The caller's `Household[]`, archived ones included (`status: 'closed'`), most recently updated first, each with `role`, `settings`, `balances` (now) and `billsDueCount` (unpaid expenses, every month) |
-| GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, `budgetMinor`, `budgetSetAsideMinor` (0 when nothing is, TA-78), `billsDue`, `moneyInDue`, and income and savings for those who may see them). Default: the current month |
+| GET | `/:eventId?month=YYYY-MM` | 👥 | `HouseholdDetails`: the household plus `currentMonth` and `month` (totals, balances at the end of that month, `afterBillsDueMinor`, `budgetMinor`, `budgetSetAsideMinor` (0 when nothing is, TA-78), `billsDue`, `moneyInDue`, and income and savings for those who may see them) and `costs`, the calculator's (TA-95), each with `scheduled` and its next due date. Default: the current month |
 | GET | `/:eventId/entries?month=YYYY-MM` | 👥 | That month's `HouseholdEntry[]`, newest first. Default: the current month |
 | POST | `/:eventId/entries` | 👥 | `SaveHouseholdEntryDto` → `201 HouseholdEntry`, always with status `done` |
 | PUT | `/:eventId/entries/:entryId` | creator or 🛡 | The same body. **Replaces the entry**: an optional field left out is cleared, except `memberId` and `attachments`, which stay. **An `attachments` list replaces the old one, and `[]` removes them all. The receipts missing from it that the caller uploaded are deleted; the files of others stay** (TA-74). Status and schedule stay |
@@ -343,6 +343,8 @@ deletion use the event routes.
 | PUT | `/:eventId/schedules/:scheduleId` | creator or 🛡 | The same body. **Replaces the schedule** from its next date on; entries already created keep their amounts |
 | DELETE | `/:eventId/schedules/:scheduleId` | creator or 🛡 | Stops it. Entries already created stay, unpaid bills included |
 | PUT | `/:eventId/settings` | 🛡 | Any of `{ bufferPercent, incomeVisibleToMembers, customCategories, accountLabels, budget, income }` → the settings. `budget` / `income` are `{ fromMonth: 'YYYY-MM', amountMinor \| null }` and keep earlier months. `budget` also takes `setAsideMinor` (optional, at most `amountMinor`); without it nothing is set aside from that month (TA-78). A list replaces the whole list. The time zone can't be changed |
+| PUT | `/:eventId/costs/:costId` | 🛡 | `{ title, amountMinor, frequency, nextDueDate?, category? }`: adds the calculator's cost with this id (16–64 letters, digits or hyphens, made by the client) or replaces it, so sending it again is safe. Quarterly or rarer needs a date; `daily` takes neither date nor category. `409 HOUSEHOLD_COST_LIMIT` for a 101st (TA-95) |
+| DELETE | `/:eventId/costs/:costId`, `/:eventId/costs` | 🛡 | Removes one, or all. Budget and schedules stay. Repeating it is fine (TA-95) |
 | POST | `/:eventId/archive` | 🛡 | No body → the `Household`, now `status: 'closed'`. Enters what is due by today first. Repeating it changes nothing (TA-49) |
 | POST | `/:eventId/reopen` | 🛡 | No body → the `Household`, now `active`, with the dates missed meanwhile entered |
 
@@ -364,12 +366,12 @@ deletion use the event routes.
 - **Pay and skip act once:** `409 HOUSEHOLD_ALREADY_PAID` or `409 HOUSEHOLD_ALREADY_SKIPPED` when someone was first. Neither can be
   undone; the entry's creator or an admin can still change or delete it.
 - An entry that is due or skipped **keeps its type** on `PUT` (`400`).
-- **Archived is read-only (TA-49):** `409 HOUSEHOLD_READ_ONLY` for every change to entries, schedules, pay, skip and settings, and for renaming,
+- **Archived is read-only (TA-49):** `409 HOUSEHOLD_READ_ONLY` for every change to entries, schedules, pay, skip, calculator costs and settings, and for renaming,
   adding or inviting people, accepting an invitation, changing a role and uploading a receipt. Still allowed: reading, leaving or removing
   someone, declining or withdrawing an invitation, and deleting it. It counts towards the 3 per creator.
 - **Reading catches up**, unless archived: the GET routes above (the list included) may first create entries. See the [data model](01-data-model.md).
 - Changes send `household:updated` with a `reason` only, and **no email**: `entry_added`, `entry_updated`, `entry_deleted`,
-  `entry_paid`, `entry_skipped`, `schedule_added`, `schedule_updated`, `schedule_deleted`, `archived`, `reopened`, or `entries_due` when a catch-up created entries. Only archiving and reopening change the household's `updatedAt`.
+  `entry_paid`, `entry_skipped`, `schedule_added`, `schedule_updated`, `schedule_deleted`, `costs`, `archived`, `reopened`, or `entries_due` when a catch-up created entries. Only archiving and reopening change the household's `updatedAt`.
 - **Emails** say "household" (TA-50): an invitation adds that the app may need updating, a rename links to `/households/:id`, and
   a deletion says its entries, schedules and receipts went too, with nothing to open. `EmailService` takes `household: true` for this.
 - **Switch:** `HOUSEHOLD_TRACKER_ENABLED` (see [Environments](../03-operations/00-environments.md)). Turning it off only stops new households.
@@ -377,7 +379,7 @@ deletion use the event routes.
   `/api/settlements`, the expense and group creation routes, `POST /api/groups/:groupId/add-to-event` and `fx-preview` answer
   `409 NOT_FOR_HOUSEHOLD` through `middleware/not-for-household.ts` (a non-member gets the usual `403`). **A new route of
   that kind needs the same middleware.**
-- Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23.
+- Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23; the costs routes at `feat/TA-95-saved-calculator-costs`, 2026-12-26.
 
 ---
 
@@ -442,6 +444,7 @@ requires `INTERNAL_TIER_SWITCH_ENABLED=true` plus either a local/dev/test enviro
 | 400 | `FUNDING_SOURCE_NOT_ALLOWED` | This funding source is not available in this event's funding model |
 | 403 | `HOUSEHOLD_LIMIT` | The caller has already created 3 households |
 | 409 | `HOUSEHOLD_READ_ONLY` | The household is archived |
+| 409 | `HOUSEHOLD_COST_LIMIT` | The calculator already has 100 costs |
 | 403 | `HOUSEHOLD_DISABLED` | New households are switched off on this API |
 | 409 | `NOT_FOR_HOUSEHOLD` | A split-expense, group, pool or settlement action, or a fixed field, on a household |
 | 403 | `POOL_SELF_APPROVAL` | *"You can't approve your own expense. Ask the custodian or another admin."* A manager may not approve their own pool expense — **except the custodian** |
