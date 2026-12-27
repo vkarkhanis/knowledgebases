@@ -145,10 +145,14 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
   budget with the same starting month and no other: read it with `budgetSetAsideForMonth`, never `amountForMonth`. Only the calculator
   sends it; saving a budget without it removes that month's. Budgets saved before TA-78 have none, so nothing was migrated.
 
-- **`events/{id}/household/calculator`** (TA-95) holds `{ costs: HouseholdCostItem[] }` without `state`, at most `HOUSEHOLD_MAX_COSTS` (100), written only by
+- **`events/{id}/household/calculator`** (TA-95) holds `{ costs }`, each `{ id, title, amountMinor, frequency, category? }`, at most `HOUSEHOLD_MAX_COSTS` (100), written only by
   `HouseholdCostService`: one cost per transaction, so two admins don't overwrite each other. No document ⇒ no costs, so nothing was migrated. It is in the same
-  sub-collection as the settings, so deleting a household removes it. Whether a cost has a schedule isn't stored: a schedule made from it has the same id.
-  A due date stays as it was entered and is moved on when read (`costDueDate`), so the 31st returns after a short month. Verified at `feat/TA-95-saved-calculator-costs`, 2026-12-26.
+  sub-collection as the settings, so deleting a household removes it.
+- **A scheduled cost (TA-97)** has a running, repeating expense schedule with the same id, written in the same transaction. Nothing else marks it: **the schedule is the source of
+  truth**, and title, amount, frequency, category and due date are read from it (`withSchedule`). The cost document never holds a date; one kept there before TA-97 is ignored.
+  Deleting the schedule writes its last values back to the cost. A cost whose schedule was made a one-off or money in counts as not scheduled.
+- **`frequency`** is a name (`daily` for costs only, `once` for schedules only, `weekly`, `monthly`, `quarterly`, `half_yearly`, `yearly`) or `<count>_<unit>`, such as `4_years` (TA-97). What has a
+  name is stored under it: never `12_months`. Always read it with `householdInterval`. Verified at `feat/TA-97-scheduled-costs`, 2026-12-27.
 
 - **Budget and income are never on the event document:** event reads return that document to every member.
 

@@ -23,9 +23,9 @@ On web, iOS and Android. Epic [TA-44](https://vkarkhanis.atlassian.net/browse/TA
 | Members | Invited by email as a member or an admin. If the invited email address isn't confirmed, the person is asked to confirm it, unless they open the emailed invitation link. The creator can't leave or be removed |
 | Who sees what | Everyone: balances, entries, receipts, bills due. **Income and savings: admins only**, unless an admin shows them to all. Only admins change settings or someone else's entry |
 | Months | What is left carries over, also when it is below zero |
-| Schedules | A future date or a repeat. Due expenses wait under **Bills due** until paid or skipped, unless *Paid automatically*; money in waits under **Money to confirm**. Nothing runs in the background and nobody is reminded |
+| Schedules | A future date or a repeat: the usual intervals, or every 1–31 days (not every day), 1–52 weeks, 1–12 months or 1–10 years (TA-97). Due expenses wait under **Bills due** until paid or skipped, unless *Paid automatically*; money in waits under **Money to confirm**. Nothing runs in the background and nobody is reminded |
 | Emergency fund | Kept apart from the balance; can't go below zero |
-| Calculator | Recommends a monthly amount, with a 10% buffer unless changed. The **12-month check** shows the first month that would end below zero. **The costs are kept with the household** (TA-95): everyone sees them, and only an admin changes them, one at a time or all at once. A member, or anyone in an archived household, can try changes that stay on their device until a reload or the app closes. Changing costs never changes the budget or a schedule. Daily costs can't become schedules |
+| Calculator | Recommends a monthly amount, with a 10% buffer unless changed. The **12-month check** shows the first month that would end below zero. **The costs are kept with the household** (TA-95): everyone sees them, and only an admin changes them, one at a time or all at once. A member, or anyone in an archived household, can try changes that stay on their device until a reload or the app closes. Each cost shows its **monthly share**. **Scheduled** (TA-97) asks for the next due date and makes the cost's schedule when it is saved; without it no date is asked, and the cost only counts towards the budget. Cost and schedule stay in step both ways; unticking or removing stops the schedule, and bills already there stay. Daily costs can't be scheduled. Changing costs never changes the budget: the calculator says when the two differ. A category is optional |
 | Budget card | **Free to spend**, and **Set aside for less frequent bills**: the part kept for costs that come less than once a month |
 | Archive | Readable, not changeable; schedules pause until an admin reopens it |
 | Delete | Removes entries, schedules, settings, invitations and receipts for everyone |
@@ -51,4 +51,4 @@ consoles are in `traxettle-app/docs/runbook/STORE_PRIVACY_ANSWERS.md`. Change th
 **Sources:** `libraries/shared/src/household*.ts` · `apps/api/src/services/household*.ts` ·
 `apps/web/src/components/household/` · `traxettle-app/docs/proposal/household-tracker/` ·
 `traxettle-app/docs/app/Functional.md` §17
-**Verified at:** branch `chore/TA-54-household-release-prep`, 2026-12-24; the calculator row at `feat/TA-95-saved-calculator-costs`, 2026-12-26.
+**Verified at:** branch `chore/TA-54-household-release-prep`, 2026-12-24; the calculator row at `feat/TA-97-scheduled-costs`, 2026-12-27.

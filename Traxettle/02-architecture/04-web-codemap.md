@@ -97,11 +97,12 @@ its rooms after losing the connection. Correcting a balance reads the balance ag
 | `Overview.tsx`, `EntryModals.tsx` | Balances, budget bar (with **Free to spend** when part of the budget is set aside, from shared `computeBudgetFigures`, TA-78), bills due, money to confirm, entries; entry details, pay/receive, correct a balance |
 | `Schedules.tsx`, `Insights.tsx` | Upcoming and finished schedules; bars by category and by need, and savings (hidden when the API leaves them out) |
 | `Settings.tsx`, `Members.tsx` | Members and invitations, budget, income, own categories, account names, rename, archive, delete. The buffer is shown here and changed in the calculator |
-| `Calculator.tsx`, `CostModal.tsx`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51). Opens from the Budget card and Settings, not from a tab (a fifth doesn't fit at 375 px). The figures, what a cost needs and saving as schedules come from shared `household-costs.ts`. An admin's costs are saved with the household at once; a member's changes stay in memory (TA-95). Always works from the current month. Setting the budget here also saves `setAsideMinor` (TA-78) |
+| `Calculator.tsx`, `CostModal.tsx`, `hooks/useHouseholdCalculator.ts` | The budget calculator (TA-51). Opens from the Budget card and Settings, not from a tab (a fifth doesn't fit at 375 px). The figures and what a cost needs come from shared `household-costs.ts`. A cost with **Scheduled** ticked is saved with its date, and the API makes the schedule (TA-97). An admin's costs are saved with the household at once; a member's changes stay in memory (TA-95). Always works from the current month. Setting the budget here also saves `setAsideMinor` (TA-78) |
+| `FrequencyField.tsx` | How often: the usual intervals, or Custom… as a number and a unit (TA-97). Used by the cost and the schedule form |
 | `HouseholdCards.tsx` | The dashboard's cards; archived ones behind a button |
 | `format.ts`, `parts.tsx`, `MonthSwitcher.tsx` | Labels, amounts and dates; shared pieces, including `Bar` and `Confirm` |
 
-Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24; the calculator at `feat/TA-95-saved-calculator-costs`, 2026-12-26.
+Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24; the calculator at `feat/TA-97-scheduled-costs`, 2026-12-27.
 
 ## 3. Other components
 
