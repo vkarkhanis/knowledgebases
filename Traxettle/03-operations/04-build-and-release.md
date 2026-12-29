@@ -1,6 +1,11 @@
 # Build & Release
 
-> **Next release: 1.2.6**, branch `release/1.2.6` (cut from `stage@236e5ac`, TA-39, PR #64). Follow the repo's
+> **Released 2026-12-29: 1.3.1** (branch `release/1.3.0`, commit `f1a5e0a`, tags `ios-v1.3.1` and `android-v1.3.1`, PR #100
+> merged into `stage` as `8f4660a`). iOS build `2612281544`, Android versionCode 51. 1.3.0 (50) never went public. API
+> `traxettle-api-prod-00016-nwt` and web `traxettle-web-prod-00011-b6x` are live, households are on. Play shows 1.3.1; the App
+> Store still showed 1.2.6 on 2026-12-29. The notes below are the earlier releases.
+>
+> **Earlier: 1.2.6**, branch `release/1.2.6` (cut from `stage@236e5ac`, TA-39, PR #64). Follow the repo's
 > `traxettle-app/docs/deployment/RELEASE_1.2.6_CHECKLIST.md`. Apps only: TA-37 (Change PIN), plus TA-38 and
 > KB-1 (tests, tooling), and TA-40 (Maestro runner turns Google Autofill off on Android; PR #65 into
 > `release/1.2.6`, 2026-12-17), and TA-41 (pool flows go back to the event by its Expenses tab, a Maestro
@@ -430,8 +435,7 @@ whoever writes the next release checklist doesn't miss a feature that was merged
 | TA-81 | #96 | Taps go through a message to the back button | household branch | 1.3.0 |
 | TA-44 | one PR to come | Household tracker ([Functional](../01-product/06-household-tracker.md)) | household branch | 1.3.0 |
 
-1.2.6 (TA-37 and others) is live on both stores: iOS `2612181210`, Android 49. **1.3.0 is a plan:** the version files still say
-1.2.6 until `npm run version:bump -- minor` is run (checklist A3).
+1.3.1 shipped all of the above on 2026-12-29 (see the top of this page).
 
 
 ---

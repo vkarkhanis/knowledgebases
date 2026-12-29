@@ -44,7 +44,7 @@ unaffected by pooling, by construction.
 ## Households: a third thing, not a funding model
 
 A **household** is a free shared ledger of the money a home sets aside and spends. It has no splits, pools or
-settlement, and is stored as an event of type `household` that the event screens never show. Built, not released:
+settlement, and is stored as an event of type `household` that the event screens never show. Live in production since 2026-12-29:
 [Household tracker](06-household-tracker.md).
 
 ## Personas

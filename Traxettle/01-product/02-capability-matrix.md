@@ -233,7 +233,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 
 ## 9a. Household tracker
 
-Built, not released: production needs the switch ([Household tracker](06-household-tracker.md)).
+Live in production since 2026-12-29 (1.3.1); the switch is on ([Household tracker](06-household-tracker.md)).
 
 | Capability | | Notes |
 |---|---|---|
