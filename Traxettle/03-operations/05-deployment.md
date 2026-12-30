@@ -311,6 +311,16 @@ There is also **no rate limiting**. Both are recorded in
 - **GitHub doesn't enforce that.** The repo is private on the free plan, which has no branch protection and ignores
   CODEOWNERS (checked 2026-12-25). Until that changes, it's a rule people keep.
 - **Change the playbook and the manifest together** when a command or check changes.
+- **The order** (TA-101, as 1.3.0 was planned): staging API and web, iOS and Android builds, hand test on staging, production
+  API and web, hand test on production with the same builds, tag, merge into `stage`, feature switch, stores. An apps-only
+  release skips the staging and production deploys and the staging hand test.
+- **The stores are held:** manual release on the App Store, Managed publishing on Google Play. Both go out together once approved.
+- **The feature switch steps** turn on what `vars.switch_setting` and `vars.switch_feature` name. They show only when
+  `apps/api/src/config/features.ts` changed since the last release tag. A pull request that adds a switch changes both names.
+- **The iOS build settings** come from `~/.config/traxettle/ios-release.env` on the Mac that builds: `APPLE_TEAM_ID`,
+  `IOS_PROVISIONING_PROFILE`, `ASC_KEY_PATH`, `ASC_KEY_ID` and `ASC_KEY_ISSUER_ID`. It is private and outside git. The playbook's
+  "Build and upload iOS" says how to make it, and `doctor` says when it is incomplete.
+- **The App Review notes** are in the checklist template, ready to paste. Keep WHERE TO LOOK and PERMISSIONS true there.
 - **Check a change** from the `useful-agents` checkout. Both only read:
 
   ```bash
@@ -321,10 +331,13 @@ There is also **no rate limiting**. Both are recorded in
 - **`--jira` is the release's own ticket** (TA-93). The two version commits use it: `chore (TA-n): iOS <version> …`.
   `plan`, `run` and `checklist` stop without it.
 - **Write a release's checklist** with `pnpm --silent devops-agent checklist --repo ~/workspace/Traxettle --jira <TA key>`
-  on the release branch. `docs/CHECKLIST.md` in `useful-agents` explains it. Read the result before using it.
+  on the release branch. `docs/CHECKLIST.md` in `useful-agents` explains it, and it
+  refuses to write one that isn't a single list to paste from top to bottom. Read the result before using it.
 - **A deploy passes only if the new revision has the traffic,** so a rollback that is still in place is caught (§2).
-- **The production API has no rollback command on purpose:** once production has a household, an API from before 1.3.0
-  must not serve it.
+- **Undoing a deploy** sends the traffic back to the revision that had it before this release. Each deploy step saves that name first,
+  in `traxettle-rush/.traxettle/before-<version>-<service>` (not in git). "The revision before the latest" would be wrong: the
+  feature switch makes a revision too. After an undo, later deploys get no traffic until `update-traffic … --to-latest`.
+- **Never send production's API back to a revision from before 1.3.0:** production has households, which it doesn't understand.
 
 ---
 
