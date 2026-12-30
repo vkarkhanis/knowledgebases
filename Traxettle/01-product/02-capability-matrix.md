@@ -28,7 +28,7 @@ discrepancy is logged in
 | Mobile quick-unlock (PIN / biometrics) | ✅ | `SetupPinScreen`, `UnlockScreen`, `expo-local-authentication` |
 | Profile view / update | ✅ | `GET`/`PUT /api/users/profile` |
 | Payment-method details on profile | ✅ | UPI / bank / PayPal / Wise / SWIFT / other, per currency |
-| Account deletion | ✅ | `DELETE /api/users/account`. Reworked: it **really deletes** the account, **keeps shared events intact** for everyone else, and **warns about unsettled amounts first** (`GET /api/users/account/outstanding`). Admins can close a leg whose counterparty deleted their account |
+| Account deletion | ✅ | `DELETE /api/users/account`. Reworked: it **really deletes** the account, **keeps shared events intact** for everyone else, and **warns about unsettled amounts first** (`GET /api/users/account/outstanding`). Admins can close a leg whose counterparty deleted their account. The public page Google Play links to, `apps/web/public/delete-account-info.html`, must say the same: it was corrected in TA-83 and is guarded by `delete-account-page.test.ts`. Its periods come from production settings read on 2026-12-30: deleted files recoverable for 7 days (bucket soft delete), logs kept 30 days, no Firestore backups. Change the page if those change |
 | Mock auth for development | ✅ | `Bearer mock-<uid>`; refused outside local/test |
 | Phone OTP sign-in | ❌ | Endpoints exist but return "not available in phase 1" |
 | Microsoft OAuth | ❌ | `POST /api/auth/microsoft` returns 410 |
