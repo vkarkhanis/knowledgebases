@@ -96,7 +96,8 @@ the existing one (`POST /api/groups/suggest`) rather than create a near-duplicat
 For each spend:
 
 1. Title, optional description, amount, date.
-2. **Paid by** — defaults to the current user.
+2. There is **no "Paid by" choice** on web or mobile: the expense is recorded as paid by whoever adds it
+   (`paidBy: userId` in `expense.service.ts`), so each person adds what they paid themselves.
 3. **Split with** — pick the participating entities (individuals and/or groups).
 4. **Split type**:
    - *Equal* — divided evenly across selected entities
@@ -157,7 +158,10 @@ PENDING ──payer marks paid──► INITIATED ──payee confirms──► 
 - The payee can alternatively **mark paid on the payer's behalf** (*"it arrived, I'll record it"*).
 - Every transition appends a `SettlementAuditEntry`: who, what, when, note, reference,
   proof, status from → to.
-- Rejection returns the leg to `pending` with a `rejectionReason`.
+- Rejection returns the leg to `pending` with a `rejectionReason`, so the payer's button is **I've Paid** again; *Mark Paid Again*
+  is only for `failed` legs. The apps always send the reason "Payment not received". No email goes out on pay, reject or confirm:
+  open screens update live.
+- **Unsettled Payments** lists only `pending` legs owed to the viewer, so one waiting for their confirmation isn't in it.
 
 When **all** legs are `completed`, the event auto-transitions `payment → settled`. Every
 transition broadcasts `settlement:updated` so other participants' screens move in real time.

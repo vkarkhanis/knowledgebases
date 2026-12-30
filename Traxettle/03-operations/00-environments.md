@@ -30,7 +30,7 @@ auth and restricts tier switching to internal testers.
 | Project number | — | `603084161476` | `943648574702` | — |
 | Storage bucket | emulated | `traxettle-test.firebasestorage.app` | `traxettle-staging.firebasestorage.app` | `traxettle-prod.firebasestorage.app` |
 | API | `http://localhost:3001` (or `:3002` in emulator mode) | `http://localhost:3001` | `https://<staging-api-host>` | `https://<prod-api-host>` |
-| Web | `http://localhost:3000` | `http://localhost:3000` | `https://traxettle-staging.web.app` | `https://traxettle.app` |
+| Web | `http://localhost:3000` | `http://localhost:3000` | `https://traxettle-staging.web.app` | `https://traxettle-prod.web.app` |
 | Service account file | — | `fb-service-accounts/traxettle-fb-sa-test.json` | `…-staging.json` | `…-prod.json` |
 | Mobile Android config | `google-services.local.json` | `google-services.local.json` | `google-services.staging.json` | `google-services.prod.json` |
 | Mobile iOS config | `GoogleService-Info.local.plist` | same | `…staging.plist` | `…prod.plist` |
@@ -71,12 +71,12 @@ pooling code is not deployed. Current state: **401 — pooling is live on stagin
 Always re-probe rather than trusting this paragraph; it is the one fact in this KB that a
 deploy can change without any file changing.
 
-### ⚠️ "Several of us" pools are gated by app environment
+### "Several of us" pools: released in every environment
 
 `libraries/shared/src/pool-ui.ts`:
 
 ```ts
-export const CONTRIBUTOR_POOLS_IN_PRODUCTION = false;
+export const CONTRIBUTOR_POOLS_IN_PRODUCTION = true; // since 3ba5db6
 const PRE_PRODUCTION_ENVS = ['local', 'development', 'staging', 'internal'];
 export function contributorPoolsAvailable(appEnv) {
   return CONTRIBUTOR_POOLS_IN_PRODUCTION || PRE_PRODUCTION_ENVS.includes(String(appEnv ?? '').toLowerCase());
@@ -85,13 +85,11 @@ export function contributorPoolsAvailable(appEnv) {
 
 | App environment | Create-event offers |
 |---|---|
-| `local`, `development`, `staging`, `internal` | **Several of us** (Kitty / Fund / Treasury / Collection) **and** Just me |
-| `production`, or missing/unknown | **Just me** (sponsor budget) only |
+| All, production included | **Several of us** (Kitty / Fund / Treasury / Collection), Pro for the creator, **and** Just me (free) |
 
-A missing or unrecognised environment counts as production, so the option cannot reach
-production users by accident. **The API supports every preset regardless** — this is a
-first-release UI gate, not a capability limit. Flip
-`CONTRIBUTOR_POOLS_IN_PRODUCTION` to `true` to release them.
+It was a first-release UI gate, never an API limit: the API enforces Pro whatever this says. Setting
+`CONTRIBUTOR_POOLS_IN_PRODUCTION` back to `false` hides "Several of us" in production again; a missing or
+unrecognised environment then counts as production. (Checked at `8f4660a`.)
 
 ---
 

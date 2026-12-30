@@ -182,13 +182,18 @@ via **Paid with**:
 - any member of a group in `authorizedSpenderGroups`
 
 Optional **per-spender caps** limit how much each spender (user or group) may draw. The
-**Spenders** tab is where a sponsor ticks *Can spend* and sets limits.
+**Spenders** tab (web) is where a sponsor ticks *Can spend* and sets limits. The phone app can
+allow spenders and name approvers, but **limits can only be set on the web**. A claim over the
+limit is still recorded: it is flagged *Over spending limit* (web) and waits for approval. A spend
+asked for in advance is refused. *(Read in code at `8f4660a`, 30 Dec 2026.)*
 
 ### Receipts
 
 - `receiptRequiredAboveMinor` — a receipt is mandatory on pool draws above this amount.
   `0` means always; `null` means never. Sponsor budgets default to **always**.
-- `claimReceiptRequired` — reimbursement claims must carry a receipt. Defaults to **true**.
+- `claimReceiptRequired` — reimbursement claims must carry a receipt. A config without the field
+  counts as **true**, but the Kitty and Collection presets set it to **false**.
+  *(Checked in `pool.ts` at `stage@8f4660a`, 30 Dec 2026.)*
 
 Attempting a pool spend without a required receipt is refused
 (`POOL_RECEIPT_REQUIRED` → *"Attach a receipt to record this."*).
@@ -197,7 +202,9 @@ Attempting a pool spend without a required receipt is refused
 
 `expenseApproval` is `none`, `above_threshold` (with an amount), or `always`. While a draw
 is `pending` it does **not** deduct; it shows in the custodian's **Waiting for your
-approval** queue with the receipt thumbnail and one-tap approve/reject.
+approval** queue with approve/reject. On the web each receipt is a link that opens it; the phone
+app shows only the number of receipts, so an approver has to use the web to look at one.
+*(Read in code at `8f4660a`, 30 Dec 2026.)*
 
 ### Nobody approves their own spending
 
@@ -373,6 +380,18 @@ Under `carry_forward` (Fund, Treasury) this is the normal path. Under refund pol
 | A member leaving a **group** | Does **not** settle the group. |
 | The **custodian** | Cannot leave. A new custodian must be assigned first. |
 
+*Read in code at `8f4660a`, 30 Dec 2026, not tried in a running app:*
+
+- **Known gap: a leaver can't confirm their *Leaving settlement*.** Removal deletes their participant record, so the
+  event's screens refuse them (`requireEventAccess`), while only the payee may approve the payment. Once the custodian
+  taps **Mark paid**, it stays at *Paid — awaiting confirmation*. Both apps also show the leaver as "Member"
+  (`nameOf` in `PoolScreen.tsx` and `PoolTab.tsx`), because names come from the current participants.
+- **No proration.** Everything spent in the cycle is shared by agreed amounts, however late in the month someone leaves.
+- **After a mid-month change** the rest of the month has no dues, and the next one starts from the default amount, not
+  from amounts typed earlier with **Set amounts**: those are read from the cycle just before (`openNextCycle`).
+  A waived contribution loses its own amount in the same way.
+- If an expense, top-up or hand-over is still waiting, a Fund only updates the roster and squares nobody up.
+
 ---
 
 ## 10. Settling up — the final reconcile
@@ -425,8 +444,9 @@ are refusals of an **action**, and are not overridable.
 
 - **No automatic cycle closing.** A custodian or admin closes cycles; there is no scheduler.
 - **No email or push notifications** for pool events — in-app and WebSocket only.
-- **No Pro gating.** Consumption-weighted deficits were considered as a Pro differentiator
-  and left open as a product decision.
+- **No Pro gating of individual pool rules.** Creating a "Several of us" pool needs Pro (§2), but
+  no rule inside a pool does. Consumption-weighted deficits were considered as a Pro
+  differentiator and left open as a product decision.
 - **No separate pool ledger.** It is the same expense collection with a funding dimension.
 
 ---
