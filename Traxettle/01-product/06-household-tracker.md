@@ -3,7 +3,7 @@
 A free, shared record of one household's money: what it sets aside at home, what it spends, and what is left.
 On web, iOS and Android. Epic [TA-44](https://vkarkhanis.atlassian.net/browse/TA-44), release 1.
 
-> **Live in production since 2026-12-29** on the web and Android 1.3.1; iOS 1.3.1 was in App Review that day.
+> **Live in production since 2026-12-29** on the web, Android 1.3.1 and iOS 1.3.1.
 > `HOUSEHOLD_TRACKER_ENABLED` is on ([Environments](../03-operations/00-environments.md)). Never run a production API from
 > before this release: it would list households as ordinary events.
 

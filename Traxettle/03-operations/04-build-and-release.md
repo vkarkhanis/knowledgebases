@@ -2,8 +2,8 @@
 
 > **Released 2026-12-29: 1.3.1** (branch `release/1.3.0`, commit `f1a5e0a`, tags `ios-v1.3.1` and `android-v1.3.1`, PR #100
 > merged into `stage` as `8f4660a`). iOS build `2612281544`, Android versionCode 51. 1.3.0 (50) never went public. API
-> `traxettle-api-prod-00016-nwt` and web `traxettle-web-prod-00011-b6x` are live, households are on. Play shows 1.3.1; the App
-> Store still showed 1.2.6 on 2026-12-29. The notes below are the earlier releases.
+> `traxettle-api-prod-00016-nwt` and web `traxettle-web-prod-00011-b6x` are live, households are on. Both stores show 1.3.1
+> (App Store since 2026-12-29 18:02 UTC, checked 2026-12-30). The notes below are the earlier releases.
 >
 > **Earlier: 1.2.6**, branch `release/1.2.6` (cut from `stage@236e5ac`, TA-39, PR #64). Follow the repo's
 > `traxettle-app/docs/deployment/RELEASE_1.2.6_CHECKLIST.md`. Apps only: TA-37 (Change PIN), plus TA-38 and
