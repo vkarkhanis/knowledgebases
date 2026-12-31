@@ -182,10 +182,13 @@ via **Paid with**:
 - any member of a group in `authorizedSpenderGroups`
 
 Optional **per-spender caps** limit how much each spender (user or group) may draw. The
-**Spenders** tab (web) is where a sponsor ticks *Can spend* and sets limits. The phone app can
-allow spenders and name approvers, but **limits can only be set on the web**. A claim over the
+**Spenders** tab (web) and the **Who can spend** card (phone, TA-105) are where an event admin
+allows people and groups and sets, changes or clears each one's limit. The rules are the same on both:
+a limit of 0 is allowed, stopping someone from spending removes their limit, and switching a
+"Several of us" pool to *Everyone* removes every limit. The limit applies to each cycle and counts
+spends waiting for approval; event admins and the custodian have none. A claim over the
 limit is still recorded: it is flagged *Over spending limit* (web) and waits for approval. A spend
-asked for in advance is refused. *(Read in code at `8f4660a`, 30 Dec 2026.)*
+asked for in advance is refused. *(Read in code at `8689442`, 31 Dec 2026.)*
 
 ### Receipts
 
@@ -359,7 +362,8 @@ deleted expense therefore self-heals the balance instead of leaving the ledger w
 1. A **preview** reconciles without committing, and shows each entity's carried credit or
    debt.
 2. If the cycle closed **short**, the preview asks *"the pool closed ₹6,600 short — who
-   covered it?"* (defaulting to the custodian, re-attributable or splittable). This records
+   covered it?"* (defaulting to the custodian). The web and the phone (TA-105) both let you pick one
+   other person or group in the pool; the API also accepts a split. This records
    an `overdraft_cover` contribution so the coverer is credited rather than being charged a
    share of spend they personally financed. **A cycle cannot close with an uncovered
    deficit.**
