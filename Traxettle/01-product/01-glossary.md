@@ -84,8 +84,8 @@ or user id, carrying a unique token, an optional target group, a role, an option
 and expiring after 7 days.
 *Code: `Invitation`; Firestore `invitations/{invitationId}`.*
 
-**Unsettled payments** — the cross-event view of legs a user still has to pay or still has
-to confirm receipt of.
+**Unsettled payments** — the cross-event view of legs owed to a user that aren't marked paid yet, plus their
+own open pool payments from events they've left (TA-103).
 
 **Closed events** — events whose lifecycle has ended; hidden from the dashboard, available
 in a dedicated history view.

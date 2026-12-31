@@ -380,12 +380,21 @@ Under `carry_forward` (Fund, Treasury) this is the normal path. Under refund pol
 | A member leaving a **group** | Does **not** settle the group. |
 | The **custodian** | Cannot leave. A new custodian must be assigned first. |
 
+**Payments left open when someone leaves** (TA-103, release 1.4.0; verified at `fix/TA-103-fund-leaver-payment`, 2026-12-31):
+
+- The leaver can't open the event any more (`requireEventAccess`). They finish their open pool payments (the *Leaving
+  settlement*, or a claim or repayment that was still unpaid) from **Unsettled Payments**, in **From events you've left**:
+  **I've Paid** when they owe, **Confirm** or **Reject** once the other side has marked it paid.
+- `GET /api/settlements/leaving-payments` returns only the caller's own open pool payments from events they can't open:
+  event name, both names, amount and status. Paying, confirming and rejecting use the usual routes, which allow only the
+  payer or payee.
+- Those still in the event see the leaver's name, not "Member": the ledger returns `formerMembers` (id and display name
+  only, never the email) and pool payments carry `fromName` / `toName`. Without a display name it's "Former member".
+- An open payment still stops the event from becoming settled. The leaver gets no email about it, and an admin has no way
+  to close it for a leaver who never responds.
+
 *Read in code at `8f4660a`, 30 Dec 2026, not tried in a running app:*
 
-- **Known gap: a leaver can't confirm their *Leaving settlement*.** Removal deletes their participant record, so the
-  event's screens refuse them (`requireEventAccess`), while only the payee may approve the payment. Once the custodian
-  taps **Mark paid**, it stays at *Paid — awaiting confirmation*. Both apps also show the leaver as "Member"
-  (`nameOf` in `PoolScreen.tsx` and `PoolTab.tsx`), because names come from the current participants.
 - **No proration.** Everything spent in the cycle is shared by agreed amounts, however late in the month someone leaves.
 - **After a mid-month change** the rest of the month has no dues, and the next one starts from the default amount, not
   from amounts typed earlier with **Set amounts**: those are read from the cycle just before (`openNextCycle`).

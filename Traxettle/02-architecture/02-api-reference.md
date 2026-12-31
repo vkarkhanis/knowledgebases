@@ -233,7 +233,8 @@ recording `emailSent` / `emailError` on the invitation.
 | GET | `/event/:eventId/balances` | 👥 | Entity-level `Balance[]` — positive = owed |
 | GET | `/event/:eventId` | 👥 | All legs for the event |
 | GET | `/event/:eventId/pending-total` | 👥 | Sum still outstanding |
-| GET | `/unsettled-payments/summary` | 🔐 | Cross-event totals for the caller |
+| GET | `/unsettled-payments/summary` | 🔐 | `pendingCount` and `eventCount` (owed to the caller), `leavingCount` (from events they've left, waiting on them and not in `pendingCount`) |
+| GET | `/leaving-payments` | 🔐 | The caller's own open pool payments from events they can't open any more (TA-103) |
 | GET | `/unsettled-payments` | 🔐 | Cross-event detail rows |
 | GET | `/providers` | 🔐 | Gateway availability (`manual` only unless the pilot flag is on) |
 | GET | `/storage-proxy/:objectPath` | 🔓 | **Local emulators only; `404` everywhere else** (deployed links are signed URLs). Opens an uploaded receipt or proof through the API, so phones and browsers reach it at the same address. Reads the emulator's Cloud Storage API (`/storage/v1/`), which skips `storage.rules`; its client API (`/v0/`) applies them and answers `403` ([TA-66](https://vkarkhanis.atlassian.net/browse/TA-66), verified at `fix/TA-66-emulator-file-links`, 2026-12-23) |

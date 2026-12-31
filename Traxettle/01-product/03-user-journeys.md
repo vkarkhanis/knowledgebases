@@ -162,6 +162,7 @@ PENDING ──payer marks paid──► INITIATED ──payee confirms──► 
   is only for `failed` legs. The apps always send the reason "Payment not received". No email goes out on pay, reject or confirm:
   open screens update live.
 - **Unsettled Payments** lists only `pending` legs owed to the viewer, so one waiting for their confirmation isn't in it.
+  The exception is pool payments from events they've left, listed separately with buttons (TA-103, [pooling §9](04-money-pooling-functional.md)).
 
 When **all** legs are `completed`, the event auto-transitions `payment → settled`. Every
 transition broadcasts `settlement:updated` so other participants' screens move in real time.
@@ -202,13 +203,15 @@ settle-up drives the event lifecycle.
 
 ## 4. Journey — cross-event "what do I still owe?"
 
-A user opens **Unsettled payments**. The API aggregates, across every event they belong to:
+A user opens **Unsettled Payments**. It has two parts:
 
-- legs where they (or their group, as its payer) must **pay**
-- legs where they must **confirm receipt**
+- **From events you've left** (TA-103), only when there are any: open pool payments they still have to pay, confirm, or wait
+  for, with the buttons to do it.
+- **Payments owed to them** that the payer hasn't marked paid (`pending`), by event, exportable to CSV or PDF. On the phone
+  each event has an **Open event** link, unless they've left it.
 
-with a summary total and a detail list, exportable to CSV or print. Each row deep-links to
-its event.
+What they must pay or confirm in events they still belong to is on the event itself, not here. The link (web dashboard card,
+phone menu) shows when the summary's `pendingCount` + `leavingCount` is above zero; the web profile menu always has it.
 
 ---
 

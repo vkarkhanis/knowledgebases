@@ -68,7 +68,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | Profile | `screens/ProfileScreen.tsx` | Profile, payment methods, theme, local security, environment badge (see `utils/backendLabel.ts`), the hidden 7-tap trigger |
 | Invitations | `screens/InvitationsScreen.tsx` | Accept / decline. A household (`eventType: 'household'`, sent since TA-50) says so and opens once accepted |
 | ClosedEvents | `screens/ClosedEventsScreen.tsx` | History (latest 5) + email last 3 months. No export |
-| UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs + CSV/PDF export (`utils/openFile.ts` opens the file) |
+| UnsettledPayments | `screens/UnsettledPaymentsScreen.tsx` | Cross-event outstanding legs, `components/pool/LeavingPayments.tsx` for events they've left (TA-103), CSV/PDF export (`utils/openFile.ts` opens the file) |
 | ProUpgrade | `screens/ProUpgradeScreen.tsx` | RevenueCat offering + purchase |
 | Help | `screens/HelpScreen.tsx` | Help & features. Households (`householdHelp('mobile')` from shared) only when creating is enabled (TA-54) |
 | **Household** (five screens) | `screens/{Household,CreateHousehold,HouseholdEntry,HouseholdSchedules,HouseholdSettings}Screen.tsx` | See §2a |
