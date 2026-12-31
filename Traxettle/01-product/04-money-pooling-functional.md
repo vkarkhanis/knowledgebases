@@ -202,9 +202,11 @@ Attempting a pool spend without a required receipt is refused
 
 `expenseApproval` is `none`, `above_threshold` (with an amount), or `always`. While a draw
 is `pending` it does **not** deduct; it shows in the custodian's **Waiting for your
-approval** queue with approve/reject. On the web each receipt is a link that opens it; the phone
-app shows only the number of receipts, so an approver has to use the web to look at one.
-*(Read in code at `8f4660a`, 30 Dec 2026.)*
+approval** queue with approve/reject. Each receipt is a link that opens it, on the web and
+the phone: *receipt*, or *receipt 1*, *receipt 2* when there are several. Opening one decides nothing.
+The Activity list has the same links, called *proof* on hand-overs and contributions. The phone opens files
+in its browser; if it can't, it says *"Could not open"*. Up to 1.3.1 the phone showed only the number of
+receipts. *(TA-100, release 1.4.0; verified at `fix/TA-100-open-receipts-on-phone`, 31 Dec 2026.)*
 
 ### Nobody approves their own spending
 
@@ -332,7 +334,7 @@ shows, for the selected cycle:
   actions
 - **Spenders** — spend per spender against their cap (sponsor budgets)
 - **Ledger** — every movement in chronological order: who, when, how much, signed
-  (money in positive, money out negative), with receipt thumbnails, flags, and whether the
+  (money in positive, money out negative), with links to receipts and proofs, flags, and whether the
   entry currently counts toward the balance
 - **Cycle history** — past cycles with their closing balances and reconciliations
 
