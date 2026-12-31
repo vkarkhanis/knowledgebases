@@ -218,7 +218,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | Email event / invitation history | ✅ | |
 | In-app toasts | ✅ | |
 | SMS / push / web push notifications | ❌ | |
-| Notification preferences | ❌ | `UserPreferences.notifications` exists but is not acted on |
+| Notification preferences | 🚧 | One switch in Profile, web and phone (`UserPreferences.notifications`, on by default). Off stops emails about changes to events, expenses, groups and settlements. Invitations, sign-in links and history emails are still sent. No choice per type (checked at `474723e`, 2026-12-31) |
 | Expense summary per event | ✅ | |
 | CSV / PDF-style export | ✅ | Unsettled payments only, web and mobile. Export from every data screen, with Excel, is proposed in `traxettle-app/docs/proposal/data-export/` (TA-55) |
 | Charts, spending trends, category breakdown | ❌ | For events. The Pro lists call it *Event analytics (coming soon)*, because household charts are free (TA-54) |
