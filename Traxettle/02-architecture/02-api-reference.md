@@ -222,6 +222,11 @@ Invitations expire **7 days** after creation. An email goes out via nodemailer; 
 `SMTP_HOST` is unset the service runs in mock mode and logs the message to the console,
 recording `emailSent` / `emailError` on the invitation.
 
+**Email footer and sender (TA-104, release 1.4.0; verified at `fix/TA-104-email-footer-text`, 2026-12-31).** Invitation and
+event/household update emails end with an **Open Traxettle** link to `APP_URL`. Don't show `traxettle.app` as an address: it has no
+DNS records. The sender is `SMTP_FROM`, then `SMTP_USER`, then `noreply@traxettle.app`. The deploy scripts set the first two whenever
+Gmail sending is on, so the last is only a backup.
+
 ---
 
 ## `/api/settlements`
