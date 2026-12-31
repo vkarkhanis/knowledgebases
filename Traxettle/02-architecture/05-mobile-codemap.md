@@ -62,7 +62,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | Dashboard | `screens/DashboardScreen.tsx` | Event list, pull-to-refresh, status + FX badges, pool status on tiles |
 | AllEvents | `screens/AllEventsScreen.tsx` | Full list beyond the dashboard's slice |
 | EventDetail | `screens/EventDetailScreen.tsx` | Summary cards, expense list, settlement cards with dual currency and pay/confirm, groups. **`event-detail-pool-card`** opens the Pool screen; **`event-detail-settle-pool`** routes settle-up there |
-| **Pool** | `screens/PoolScreen.tsx` | **580 lines.** Test ids: `pool-summary`, `pool-title`, `pool-arrears`, `pool-add-money`, `pool-set-amounts`, `pool-close-cycle`, `pool-settle-up` (labelled *"Finish & report"* for sponsors), `pool-pending-approvals`, `pool-payments`, `pool-contributions`, `pool-spender-permissions`, `pool-spenders`, `pool-ledger`, `pool-cycles`, `pool-add-expense` (FAB) |
+| **Pool** | `screens/PoolScreen.tsx` | **580 lines.** Test ids: `pool-summary`, `pool-title`, `pool-arrears`, `pool-add-money`, `pool-set-amounts`, `pool-close-cycle`, `pool-settle-up` (labelled *"Finish & report"* for sponsors), `pool-pending-approvals`, `pool-payments`, `pool-contributions`, `pool-spender-permissions`, `pool-spenders`, `pool-ledger`, `pool-cycles`, `pool-add-expense` (FAB); a link per receipt or proof (TA-100): `approval-file-<id>-<index>` in the approval list, `ledger-file-<id>-<index>` in Activity |
 | CreateEvent | `screens/CreateEventScreen.tsx` | Event form incl. the funding choice and Pro-gated FX fields |
 | CreateExpense / EditExpense | `screens/{CreateExpense,EditExpense}Screen.tsx` | Entity selection, split calculation, on-behalf-of, **Paid with**, *Take photo / Choose photo* receipts |
 | Profile | `screens/ProfileScreen.tsx` | Profile, payment methods, theme, local security, environment badge (see `utils/backendLabel.ts`), the hidden 7-tap trigger |
@@ -98,7 +98,7 @@ Dates follow the household's time zone (`todayInTimeZone`), not the phone's. Ver
 
 | File | Purpose |
 |---|---|
-| `components/pool/PoolViews.tsx` | **261 lines** — the mobile pool primitives: meter (`pool-meter`, `pool-meter-caption`, `accessibilityRole="progressbar"`), the funding choice cards (`funding-pool`, `pool-target-input`, `pool-per-person-input`, `pool-allow-peer`), ledger/contribution rows |
+| `components/pool/PoolViews.tsx` | **261 lines** — the mobile pool primitives: meter (`pool-meter`, `pool-meter-caption`, `accessibilityRole="progressbar"`), the funding choice cards (`funding-pool`, `pool-target-input`, `pool-per-person-input`, `pool-allow-peer`), ledger/contribution rows. Files: `openPoolFile` opens a receipt or proof (an upload path or a full URL) with `Linking`, only if it is an http(s) address, or shows *Could not open*; `FileLinks` draws one 44-point-high link per file on its own line (TA-100); `ProofLink` is the inline link in contribution and hand-over text |
 | `components/DeveloperOptions.tsx` | The developer sheet: environment switch, diagnostics |
 | `components/DeveloperOptionsTrigger.tsx` | The **7-tap within ~2 s** gesture wrapper. Logs `[DevOptions] Tap n…`. ⚠️ On release builds the gesture is on **"Traxettle" on the sign-in screen**, not the profile version text |
 | `components/DeveloperOptionsTest.tsx` | Harness for the trigger |
