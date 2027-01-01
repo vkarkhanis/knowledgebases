@@ -227,6 +227,11 @@ event/household update emails end with an **Open Traxettle** link to `APP_URL`. 
 DNS records. The sender is `SMTP_FROM`, then `SMTP_USER`, then `noreply@traxettle.app`. The deploy scripts set the first two whenever
 Gmail sending is on, so the last is only a backup.
 
+**Typed values in emails (TA-90, release 1.4.0; verified at `fix/TA-90-escape-email-values`, 2027-01-01).** Every value in the HTML part
+of an email goes through `escapeHtml` (`utils/escape-html.ts`), links included: invitations, notifications, settlements, sign-in and both
+history emails. Names with `&`, `<` or an apostrophe read as typed. Subjects and the plain-text part take the values as they are. Some
+mail apps turn a typed web address into a link themselves.
+
 ---
 
 ## `/api/settlements`

@@ -125,6 +125,7 @@ Plus, outside `/api`:
 | `utils/event-access.ts` | `requireEventAccess(eventId, uid)` — participant membership gate; `requireAnyEventAccess(eventIds, uid)` for a group shared between events (none are made since TA-110, but old data may hold some); `EventAccessError` |
 | `utils/event-guards.ts` | `getEventLockStatus`, `requireEditableEvent`, `markStaleIfInReview` |
 | `utils/notification-helper.ts` | Email notification fan-out to event participants |
+| `utils/escape-html.ts` | `escapeHtml(value)`: shows a value in an email's HTML part exactly as typed. Use it for every value put into email HTML (TA-90, release 1.4.0) |
 | `utils/firestore-merge.ts` | Firestore's real write semantics, shared by the in-memory stand-ins (local mock mode and tests) — `set(data, {merge:true})` merges nested maps key by key (an **empty** map replaces the field), `update(data)` treats top-level keys as field paths and replaces each field outright. *"A stand-in that merges more loosely hides bugs that only appear against a real database."* |
 | `validation/pool.schemas.ts` | **zod** schemas for every pool write |
 | `utils/pro-gates.ts` | One place for the Pro checks — group pools, multi-currency, other-currency, the free event quota |
