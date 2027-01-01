@@ -388,7 +388,8 @@ deleted expense therefore self-heals the balance instead of leaving the ledger w
    and fresh dues are created: each member's own amount from the cycle just closed, or the
    usual amount for anyone new or set to zero. **Waive** excuses one cycle only, so after one or
    more waived cycles the member is asked for their own amount again.
-   *(TA-108, release 1.4.0; verified at `fix/TA-108-waived-dues-amount`, 2027-01-01.)*
+   *(TA-108, release 1.4.0; verified at `fix/TA-108-waived-dues-amount`, 2027-01-01.)* If members joined or left
+   during the month, all its parts count: see section 9.
 4. The event stays `active`. **No money moves. No settlement legs.**
 
 Under `carry_forward` (Fund, Treasury) this is the normal path. Under refund policies
@@ -418,12 +419,18 @@ Under `carry_forward` (Fund, Treasury) this is the normal path. Under refund pol
 - An open payment still stops the event from becoming settled. The leaver gets no email about it, and an admin has no way
   to close it for a leaver who never responds.
 
+**Dues after a mid-month change** (TA-112, release 1.4.0; verified at `fix/TA-112-keep-own-amounts`, 2027-01-01):
+
+- The rest of the month asks nobody for dues. The organizer can still ask with **Set amounts**.
+- Next month, members who stayed are asked for their own amount: the latest one set in any part of the month, waived or
+  not. This holds however many people join or leave. If the latest amount is zero, they get the usual amount.
+- New members get the usual amount. So does someone who leaves and comes back in the same month.
+- Before 1.4.0 everyone got the usual amount, or no dues if the pool had none. Months already opened that way aren't
+  corrected; the organizer can fix them with **Set amounts**.
+
 *Read in code at `8f4660a`, 30 Dec 2026, not tried in a running app:*
 
 - **No proration.** Everything spent in the cycle is shared by agreed amounts, however late in the month someone leaves.
-- **After a mid-month change** the rest of the month has no dues, and the next one starts from the default amount, not
-  from amounts typed earlier with **Set amounts**: those are read from the cycle just before (`openNextCycle`).
-  (Waiving someone's dues doesn't lose their amount: see section 8.)
 - If an expense, top-up or hand-over is still waiting, a Fund only updates the roster and squares nobody up.
 
 ---
