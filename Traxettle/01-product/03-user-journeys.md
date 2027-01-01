@@ -114,6 +114,11 @@ For each spend:
 Any participant may add an expense. Editing or deleting requires being the creator of the
 expense or an event admin.
 
+**Exclude private** (web and mobile) is a checkbox above the event's expenses list, shown only when
+the user can see a private expense there. It is off at first and isn't remembered. Ticking it hides
+private expenses from the list and from the count on the Expenses tab; the summary totals don't
+change. If nothing else is left, the list says "No shared expenses."
+
 ### 2.5 Generate the settlement plan
 
 An admin triggers **Settle**. The API:
