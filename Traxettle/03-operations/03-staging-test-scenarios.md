@@ -194,6 +194,14 @@ Reset to a clean state: Alice ₹10,000 confirmed, Bob ₹10,000 confirmed ⇒ b
 | 3 | **Settle up** → preview | ⚠️ Fair shares are weighted by **agreed commitment** (₹10,000 each ⇒ ₹4,000 each), **not** by what was paid. Alice net `+10,000 − 4,000 = +₹6,000`; Bob net `0 − 4,000 = −₹4,000` ⇒ **Bob owes ₹4,000** |
 | 4 | Compare with a **waived** Bob | His commitment drops out: Alice bears the whole ₹8,000, net `+₹2,000`; Bob owes nothing |
 
+### B7 — A group made after the kitty starts (TA-113)
+
+| # | Action | Expected |
+|---|---|---|
+| 1 | Alice, Bob and Carol each pay in ₹1,000. Then make Alice and Bob a group, with Bob as payer | The kitty still lists them one by one |
+| 2 | Alice hands Bob ₹600; Bob confirms | Bob sees *"You're holding ₹600.00 of the kitty's money."* on web and phone |
+| 3 | Bob returns the ₹600, Alice spends ₹2,700, then **Settle up** | ⚠️ Alice pays Bob ₹100 and Carol ₹100. Nobody is asked to pay themselves, and the preview matches |
+
 ---
 
 ## C · UC-2 Sponsor budget (a wedding)

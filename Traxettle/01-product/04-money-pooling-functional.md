@@ -383,6 +383,12 @@ deleted expense therefore self-heals the balance instead of leaving the ledger w
    is credited. If Family was made after a kitty started, Alice is. A "Just me" budget always
    credits whoever is named. The same rule applies when settling up, and the preview matches what is
    saved. *(TA-111, release 1.4.0; verified at `fix/TA-111-group-shortfall-cover`, 2027-01-01.)*
+   The same rule covers everything else in the pool: leftover money, money someone holds, loans,
+   claims and shared costs. For example, Alice (custodian), Bob and Carol each put in ₹1,000, and
+   Alice and Bob are then made Family. With ₹300 left, Alice pays Bob ₹100 and Carol ₹100, whoever
+   pays for Family. When a Fund's next month starts, it lists Family as one, so Alice's and Bob's
+   credits and any money they hold move to Family.
+   *(TA-113, release 1.4.0; verified at `fix/TA-113-count-people-as-listed`, 2027-01-01.)*
 3. On confirm, the cycle is closed with a reconciliation snapshot, each entity's net
    position becomes their **opening credit** in the new cycle, the balance carries forward,
    and fresh dues are created: each member's own amount from the cycle just closed, or the

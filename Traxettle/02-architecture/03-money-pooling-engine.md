@@ -328,14 +328,36 @@ fronted beyond their fair share. **No special case in the settlement path.**
 2027-01-01):
 
 - Nobody named: the custodian. The web and phone name the custodian as a **user** by default.
-- A named user on `cycle.roster` is credited as themselves; otherwise `userKey` gives their group.
-  The roster matters because a single-cycle pool keeps people it already lists one by one when a
-  group is made later.
+- A named user is credited as whatever the cycle counts them as (`poolMemberKey`, below).
 - A named group, and anyone named in a sponsor budget, is credited as named.
 - Entries that end up the same are added together.
 
-**Known gap (TA-113):** `custodianKey` uses today's groups, not the roster. If a group is made after a
-kitty starts, leftover money is paid back by the group's payer instead of the custodian holding it.
+### Who a cycle counts someone as
+
+`poolMemberKey(userId, funderMode, roster, groups)` in the shared `pool.ts` is the one rule, used by the
+API, web and phone (TA-113, release 1.4.0; verified at `fix/TA-113-count-people-as-listed`, 2027-01-01):
+
+- On the cycle's roster by themselves: `user:<id>`, even if they were put in a group later.
+- Otherwise their group today, or themselves if they have none.
+- In a sponsor budget the roster is ignored: a member counts as their group. The custodian is always
+  themselves (`custodianKey`).
+
+`buildSummary` returns it bound to its cycle as `_keyOf`. It decides the custodian, held money, returns,
+shared costs, leavers, shortfall cover and new top-ups. `settlingMemberKeys` gives the same rule to
+`foldLegsIntoBalances`, so repayments and claims folded into the final plan match the pool's figures.
+Don't look up `groups` directly for a pool figure.
+
+- **Early repayments** (`repaymentsByEntity`) count against the entity the loan is saved under, oldest
+  loan first. Loans made before TA-113 may be saved under a late group.
+- **The next cycle** has a fresh roster, which may list the group as one. `openNextCycle` moves its
+  members' `openingCredits` and `openingHeld` to the group (`carryTo`). Someone who has left the event
+  keeps theirs under their own name.
+- `holdings.heldBy` uses these keys, so a client must look itself up with the same rule. Phone apps
+  before 1.4.0 look under the group, and show ₹0 held when the group was made late.
+
+**Known gap, hybrid events:** split expenses (`calculateEntityBalances`) always use today's groups. If a
+group is made after the pool starts, the final plan can hold both the group and its members, and its payer
+can be asked to pay themselves. Shown by a test on 2027-01-01; it was so before TA-113 too.
 
 ### Membership changes
 
@@ -561,7 +583,7 @@ Selected `PoolService` members worth knowing (`apps/api/src/services/pool.servic
 |---|---|---|
 | `isManager(event, config, userId)` | 153 | custodian **or** event admin |
 | `resolveRoster(eventId, config, groups)` | 184 | participants collapsed into group entities where applicable |
-| `buildSummary(event, cycle)` | 325 | the single read path — returns the summary plus `_draws`, `_contributions`, `_groups` for reuse, avoiding refetches |
+| `buildSummary(event, cycle)` | 325 | the single read path — returns the summary plus `_draws`, `_contributions`, `_groups` and `_keyOf` for reuse, avoiding refetches |
 | `getSummary` / `getLedger` / `listCycles` | 349 / 997 / 260 | the three read endpoints |
 | `openFirstCycle(eventId, actorId)` | 400 | cycle 1 + one `regular` contribution per roster entity. Shares the private `writeFirstCycle(event, actorId, tx?)` with `convertToHybrid` |
 | `setContributions` / `addTopUp` | 510 / 565 | custodian's own top-up self-confirms |
