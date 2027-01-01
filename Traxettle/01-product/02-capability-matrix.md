@@ -68,8 +68,8 @@ discrepancy is logged in
 | Create / update / delete group | ✅ | Creator or representative |
 | Group as a single split & settle entity | ✅ | One payer pays/receives for the whole group |
 | Group designated payer + representative | ✅ | First member by default; transferable |
-| Group reuse across events | 🚧 | **API only: no web or mobile screen offers it.** `eventIds[]`; `POST /api/groups/:id/add-to-event`. Copying a group from an earlier event is TA-110 |
-| Group suggestions on ≥70% member overlap | 🚧 | **API only: no screen calls it.** `POST /api/groups/suggest` |
+| Copy a group from an earlier event | ✅ | **Copy from an earlier group** in Create Group, on web and mobile (TA-110). Makes a separate group, so the earlier event never changes |
+| Sharing one group between events, group suggestions | ❌ | The API routes for these were never used by an app and were removed in TA-110 |
 | Add / remove group member | ✅ | Creator, or self-removal |
 | Bulk participant import | ❌ | — |
 | Nested groups | ❌ | — |

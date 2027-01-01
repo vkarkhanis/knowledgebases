@@ -26,6 +26,7 @@ is why the API, the web app and the mobile app can all depend on it.
 | `src/pool-math.ts` | 531 | `allocateMinor`, `computeCycleTotals`, `computeArrears`, `computeFundingState`, `computeOverdraftState`, `nextOverdraftLatch`, `evaluateDraw`, `reconcileCycle`, `splitForMembershipChange` |
 | `src/pool-ui.ts` | 270 | Presentation helpers shared by both clients: formatting, refusal copy, receipt rule, meter geometry, the create-event funding choice |
 | `src/expense-visibility.ts` | — | Who may see which expense — the private-expense and "paid on behalf of" visibility rule, shared so the API and both clients agree |
+| `src/group-copy.ts` | — | `groupCopies()`: which groups from other events can be copied into an event, and what the form starts with; `groupCopyNotes()`: who was left out and why (TA-110) |
 | `src/household.ts` | ~205 | **Household tracker types** (TA-45): entries, schedules, monthly totals, settings, `HOUSEHOLD_CATEGORIES`; the `/api/households` contracts, limits and access helpers (TA-46). See [Household tracker](#household-tracker-ta-45) |
 | `src/household-dates.ts` | ~160 | Calendar rules: today in a time zone, month keys, intervals and their labels (TA-97), the dates a schedule falls on |
 | `src/household-math.ts` | ~155 | Monthly totals, balances with carry-over, after bills due, savings, what is free to spend (TA-78) |

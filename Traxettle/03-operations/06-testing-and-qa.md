@@ -446,6 +446,7 @@ Flows are confirmed passing **on Android as well as iOS**.
 
 - **Regression suite + runner**, with CI on every PR — `docs/runbook/REGRESSION_SUITE.md`
   and a coverage audit at `docs/runbook/REGRESSION_COVERAGE_AUDIT_2026-11-24.md`.
+- **Copying a group from an earlier event (TA-110):** shared `group-copy.test.ts`, Playwright `group-copy`, Maestro `groups/copy-group`.
 - **Adding a pool to an event (TA-107):** Playwright `pool-add-to-event`, Maestro `pools/add-to-event`.
 - **Playwright specs added:** `pool-phase2`, `pool-phase3`, `pool-ui`, `expense-splits`,
   `groups-settlement`, `settlement-ui`, `event-edit-delete`, `email-link`, with
