@@ -290,6 +290,7 @@ Reset to a clean state: Alice ₹10,000 confirmed, Bob ₹10,000 confirmed ⇒ b
 | 4 | Try to remove **Alice**, the custodian | ⚠️ **Refused**: *"The custodian cannot leave the pool. Assign a new custodian first."* |
 | 5 | Reassign the custodian to Bob, then remove Alice | Now allowed |
 | 6 | Remove a member from a **group** inside the event | ⚠️ Does **not** settle the group |
+| 7 | Give Bob his own amount with **Set amounts**, pay something in, remove Carol, then close the month | ⚠️ Nobody is asked for dues for the rest of this month. Next month Bob is asked for **his own amount**, not the usual one (TA-112) |
 
 ---
 
