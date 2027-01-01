@@ -561,6 +561,7 @@ Selected `PoolService` members worth knowing (`apps/api/src/services/pool.servic
 | `approveDraw` / `rejectDraw` | 898 / 924 | |
 | `assertDrawMutable` / `prepareAmountChange` / `removeLeg` | 946 / 964 / 991 | editing and deleting a draw, including tearing down its leg |
 | `previewClose` / `closeCycle` | 1096 / 1206 | preview is side-effect free; close commits and optionally opens the next cycle |
+| `openNextCycle` (private) | 1847 | opens the next cycle. Unless a membership change caused it, each roster entity gets a `regular` contribution with its `expectedMinor` from the cycle just closed, **waived or not** (TA-108: a waived record keeps its amount). Zero or missing falls back to `defaultContributionMinor` |
 | `legExists(legId)` | ~886 | ⚠️ checks Firestore rather than trusting `poolDraw.settlementId` — *"a claim can reference a leg that no longer exists: data written before edits replaced `poolDraw` kept the id of the leg the edit removed."* |
 | `beginDissolution` | 1332 | marks the cycle `reconciling`. Refuses with `POOL_PENDING_DRAWS` if any draw is pending, then **creates a leg for every approved, non-self-reimbursed claim that lacks one** — settling without it *"would close the event without paying the claimant back"* |
 | `prepareForSettlement` / `computeSettlementBalances` / `finalizeOnSettled` | 1361 / 1373 / 1386 | the hooks `SettlementService` calls, which is what makes the ordinary generate endpoint pool-aware |
