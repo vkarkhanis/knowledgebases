@@ -563,7 +563,7 @@ Selected `PoolService` members worth knowing (`apps/api/src/services/pool.servic
 | `resolveRoster(eventId, config, groups)` | 184 | participants collapsed into group entities where applicable |
 | `buildSummary(event, cycle)` | 325 | the single read path — returns the summary plus `_draws`, `_contributions`, `_groups` for reuse, avoiding refetches |
 | `getSummary` / `getLedger` / `listCycles` | 349 / 997 / 260 | the three read endpoints |
-| `openFirstCycle(eventId, actorId)` | 400 | cycle 1 + one `regular` contribution per roster entity |
+| `openFirstCycle(eventId, actorId)` | 400 | cycle 1 + one `regular` contribution per roster entity. Shares the private `writeFirstCycle(event, actorId, tx?)` with `convertToHybrid` |
 | `setContributions` / `addTopUp` | 510 / 565 | custodian's own top-up self-confirms |
 | `markContributionPaid` / `confirmContribution` / `rejectContribution` / `waiveContribution` | 606–690 | the two-sided flow; custodian's own mark-paid confirms at once |
 | `canDraw` / `spenderKey` | 711 / 723 | authorisation and cap bucketing |
@@ -577,7 +577,7 @@ Selected `PoolService` members worth knowing (`apps/api/src/services/pool.servic
 | `beginDissolution` | 1332 | marks the cycle `reconciling`. Refuses with `POOL_PENDING_DRAWS` if any draw is pending, then **creates a leg for every approved, non-self-reimbursed claim that lacks one** — settling without it *"would close the event without paying the claimant back"* |
 | `prepareForSettlement` / `computeSettlementBalances` / `finalizeOnSettled` | 1361 / 1373 / 1386 | the hooks `SettlementService` calls, which is what makes the ordinary generate endpoint pool-aware |
 | `assertCanLeave` / `onMembershipChanged` | 1410 / 1425 | custodian protection and cycle-boundary decisions |
-| `updateConfig` / `convertToHybrid` | 1510 / 1535 | ⚠️ `updateConfig` uses Firestore **`update()`**, not `set(..., { merge: true })` — *"update() replaces the whole map; a merge would keep removed keys such as a cleared spender cap."* Clearing a spender limit depends on this |
+| `updateConfig` / `convertToHybrid` | 1510 / 1535 | ⚠️ `updateConfig` uses Firestore **`update()`**, not `set(..., { merge: true })` — *"update() replaces the whole map; a merge would keep removed keys such as a cleared spender cap."* Clearing a spender limit depends on this. `convertToHybrid` reads the event, checks it and writes the pool, cycle 1 and the dues in **one Firestore transaction**, so a failure leaves the event as it was and two requests at once add one pool (`409` for the other). Before TA-107 a failure between the writes left a hybrid event with no cycle (verified at `feat/TA-107-add-pool-to-event`, 2027-01-01) |
 | `refreshOverdraftLatch` | 370 | persists latch transitions |
 
 `PoolError(statusCode, message, code?, data?)` is the single error type; `routes/pools.ts`

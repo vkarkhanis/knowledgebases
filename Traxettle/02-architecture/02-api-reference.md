@@ -289,7 +289,7 @@ Every mutation emits `pool:updated` with a `reason`.
 | Method | Path | | Body |
 |---|---|---|---|
 | PUT | `/event/:eventId/config` | 💰 | `poolConfigPatchSchema` — any of: `custodianUserId`, `recurrence`, `targetAmountMinor`, `defaultContributionMinor`, `authorizedSpenders[]` (≤200), `authorizedSpenderGroups[]` (≤100), `spenderCapsMinor`, `surplusPolicy`, `deficitPolicy`, `overdraftPolicy`, `overdraftTolerancePercent` (0–100), `overdraftBaseline`, `overdraftClearancePercent`, `requireFullFundingBeforeSpend`, `receiptRequiredAboveMinor`, `claimReceiptRequired`, `expenseApproval`, `approvalThresholdMinor`, `membershipChangeClosesCycle`. **`funderMode` and `cycleMode` are not patchable.** A new custodian must be a participant |
-| POST | `/event/:eventId/convert` | 🛡 | `poolCreateSchema` — adds a pool to a split-expenses event; the event becomes `hybrid`. One-way. Emits `event:updated` |
+| POST | `/event/:eventId/convert` | 🛡 | `poolCreateSchema` — adds a pool to a split-expenses event; the event becomes `hybrid`. One-way. Saved all or nothing. `409` if it already has a pool or isn't active, `400` for a sponsor budget, `403 FEATURE_REQUIRES_PRO` without Pro. Emits `event:updated` |
 
 ### Contributions
 

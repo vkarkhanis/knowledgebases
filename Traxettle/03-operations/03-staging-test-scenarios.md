@@ -333,7 +333,9 @@ Reset to a clean state: Alice ₹10,000 confirmed, Bob ₹10,000 confirmed ⇒ b
 
 | # | Action | Expected |
 |---|---|---|
-| 1 | Take a plain split event with existing expenses; `POST /api/pools/event/<id>/convert` with a preset | Event becomes `hybrid`; a pool tab appears |
+| 1 | As a **Pro** admin of an active split event with expenses: **Add a pool** (web and mobile), pick a Kitty, save | Event becomes `hybrid`; the pool opens. A group counts as one contributor |
+| 1a | Look for **Add a pool** as a member, and as an admin once the event is in review | Not offered |
+| 1b | Tap it as a **free** admin | PRO label; told how to upgrade; nothing is added |
 | 2 | Inspect the pre-existing expenses | ⚠️ **Untouched** — still no `fundingSource`, still peer-to-peer |
 | 3 | Try to convert again / convert back | ⚠️ One-way — conversion back is not offered |
 

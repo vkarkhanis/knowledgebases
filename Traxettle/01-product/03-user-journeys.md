@@ -88,8 +88,8 @@ first member becomes the representative by default; it can be transferred.
 From then on the group is **one entity**: expenses split onto the group as a whole, and at
 settlement the group's payer is the single person who pays or receives.
 
-If the new group's membership overlaps an existing group by ≥70%, Traxettle offers to reuse
-the existing one (`POST /api/groups/suggest`) rather than create a near-duplicate.
+Groups can't yet be reused from another event on any screen. The API can suggest a group whose
+members overlap by ≥70% (`POST /api/groups/suggest`), but neither app calls it. TA-110 covers this.
 
 ### 2.4 Add expenses
 

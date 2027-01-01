@@ -68,8 +68,8 @@ discrepancy is logged in
 | Create / update / delete group | ✅ | Creator or representative |
 | Group as a single split & settle entity | ✅ | One payer pays/receives for the whole group |
 | Group designated payer + representative | ✅ | First member by default; transferable |
-| Group reuse across events | ✅ | `eventIds[]`; `POST /api/groups/:id/add-to-event` |
-| Group suggestions on ≥70% member overlap | ✅ | `POST /api/groups/suggest` |
+| Group reuse across events | 🚧 | **API only: no web or mobile screen offers it.** `eventIds[]`; `POST /api/groups/:id/add-to-event`. Copying a group from an earlier event is TA-110 |
+| Group suggestions on ≥70% member overlap | 🚧 | **API only: no screen calls it.** `POST /api/groups/suggest` |
 | Add / remove group member | ✅ | Creator, or self-removal |
 | Bulk participant import | ❌ | — |
 | Nested groups | ❌ | — |
@@ -146,7 +146,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | Settle-up blocked by pending draws | ✅ | `409 POOL_PENDING_DRAWS` — decide every draw first |
 | Approved claims guaranteed a leg at settle-up | ✅ | Dissolution creates any missing reimbursement leg, so an event cannot settle without paying a claimant back |
 | Hybrid events (pool + peer in one event) | ✅ | One combined settlement plan |
-| Add a pool to an existing split event | ✅ | One-way conversion to hybrid; existing expenses untouched |
+| Add a pool to an existing split event | ✅ | **Add a pool** on web and mobile, for admins of an active event (TA-107). Needs Pro. One-way conversion to hybrid; existing expenses untouched |
 | Contributions with mark-paid → confirm | ✅ | Per-person or tiered; partial; waive; proof; custodian's own confirm instantly |
 | Top-ups | ✅ | Ad-hoc money in any time |
 | Pool expenses ("Paid with: Pool funds") | ✅ | No splits needed; deducts on approval |

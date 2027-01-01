@@ -63,7 +63,18 @@ An **Advanced** disclosure exposes: overdraft allowance %, approval mode and thr
 
 **Adding a pool later.** An existing split-expenses event can gain a pool
 (`POST /api/pools/event/:id/convert`), which makes it **hybrid**. This is one-way, and
-existing expenses are untouched.
+existing expenses are untouched. *(TA-107, release 1.4.0; verified at `feat/TA-107-add-pool-to-event`, 2027-01-01.)*
+
+- **Where:** **Add a pool** on the web event page, and a card on the mobile event screen that opens
+  its own form. Only event admins see it, and only while the event is **active** and has no pool.
+- **Pro:** only *Several of us* presets can be added (the API refuses a sponsor budget), so the
+  person adding it needs Pro. Free admins see a PRO label and how to upgrade.
+- **The form** is the create-event pool questions without *Split expenses*, *Just me* and *Also
+  allow regular split expenses* (always on here). It starts on a Kitty and says that a pool can't
+  be removed, that earlier expenses stay as they are, and that whoever adds it looks after the money.
+- **Groups:** an event group counts as one contributor, paid for by its payer.
+- **All or nothing:** the pool, its first cycle and the dues are saved together. If two admins add
+  one at the same moment, one succeeds and the other is told the event already has a pool.
 
 ---
 
