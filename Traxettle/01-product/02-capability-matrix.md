@@ -83,7 +83,7 @@ discrepancy is logged in
 | Equal / ratio / custom split | ✅ | |
 | Split validation | ✅ | Splits must sum exactly to the total; submit disabled with a mismatch message |
 | Entity selection for splits | ✅ | Pick which groups and individuals participate |
-| Private expenses | ✅ | Visible only to the creator; filtered **server-side** |
+| Private expenses | ✅ | Visible only to the creator and their group; filtered **server-side**, emails included (TA-85, 1.4.0) |
 | Exclude-private filter | ✅ | Web (TA-106, 1.4.0) and mobile. Off by default; offered only when the user can see a private expense in the event. Changes the list and its count, not the totals |
 | "On behalf of" expenses | ✅ | Payer's share becomes 0; splits exclude the payer |
 | Receipt / bill attachment | ✅ | Images or PDF, ≤5 MB, via `POST /api/uploads`; camera capture on mobile |
