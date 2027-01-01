@@ -367,6 +367,11 @@ deleted expense therefore self-heals the balance instead of leaving the ledger w
    an `overdraft_cover` contribution so the coverer is credited rather than being charged a
    share of spend they personally financed. **A cycle cannot close with an uncovered
    deficit.**
+   The credit goes to whoever this cycle counts: the person, if they're on its list by themselves,
+   otherwise their group. So if Family was a group before the pool started and Alice covers, Family
+   is credited. If Family was made after a kitty started, Alice is. A "Just me" budget always
+   credits whoever is named. The same rule applies when settling up, and the preview matches what is
+   saved. *(TA-111, release 1.4.0; verified at `fix/TA-111-group-shortfall-cover`, 2027-01-01.)*
 3. On confirm, the cycle is closed with a reconciliation snapshot, each entity's net
    position becomes their **opening credit** in the new cycle, the balance carries forward,
    and fresh dues are created: each member's own amount from the cycle just closed, or the
