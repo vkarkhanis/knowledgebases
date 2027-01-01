@@ -70,6 +70,7 @@ above. CI does the same.
 | File | Covers |
 |---|---|
 | `routes/pools.flows.test.ts` (794) | the full pooling lifecycle per use case |
+| `routes/pools.cover.test.ts` | who is credited for a covered shortfall: groups, splits, Fund, "Just me" (TA-111) |
 | `routes/pools.leaving.test.ts` | a leaver finishing their payments, names of former members (TA-103) |
 | `routes/pools.recurring.test.ts` (307) | cycles, carry-forward, membership changes |
 | `routes/expenses.test.ts` | expense CRUD incl. the pool funding paths |

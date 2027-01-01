@@ -323,8 +323,19 @@ the cover absorbs into the closing balance, the ledger invariants hold, the cove
 `coverMinor` counts, and they come out with `net > 0` — owed a refund for whatever they
 fronted beyond their fair share. **No special case in the settlement path.**
 
-`PoolService.normalizeCover(...)` defaults the cover to the custodian when the client
-supplies none.
+`PoolService.normalizeCover(...)` decides who is credited, for the preview, `closeCycle` and
+`beginDissolution` alike (TA-111, release 1.4.0; verified at `fix/TA-111-group-shortfall-cover`,
+2027-01-01):
+
+- Nobody named: the custodian. The web and phone name the custodian as a **user** by default.
+- A named user on `cycle.roster` is credited as themselves; otherwise `userKey` gives their group.
+  The roster matters because a single-cycle pool keeps people it already lists one by one when a
+  group is made later.
+- A named group, and anyone named in a sponsor budget, is credited as named.
+- Entries that end up the same are added together.
+
+**Known gap (TA-113):** `custodianKey` uses today's groups, not the roster. If a group is made after a
+kitty starts, leftover money is paid back by the group's payer instead of the custodian holding it.
 
 ### Membership changes
 
