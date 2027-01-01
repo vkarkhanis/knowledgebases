@@ -61,7 +61,7 @@ Native projects (`ios/`, `android/`) are committed, so `expo run:*` works withou
 | SetupPin / Unlock | `screens/{SetupPin,Unlock}Screen.tsx` | `expo-local-authentication` + `expo-secure-store` |
 | Dashboard | `screens/DashboardScreen.tsx` | Event list, pull-to-refresh, status + FX badges, pool status on tiles |
 | AllEvents | `screens/AllEventsScreen.tsx` | Full list beyond the dashboard's slice |
-| EventDetail | `screens/EventDetailScreen.tsx` | Summary cards, expense list, settlement cards with dual currency and pay/confirm, groups. **`event-detail-pool-card`** opens the Pool screen; **`event-detail-settle-pool`** routes settle-up there |
+| EventDetail | `screens/EventDetailScreen.tsx` | Summary cards, expense list, settlement cards with dual currency and pay/confirm, groups. **`event-detail-pool-card`** opens the Pool screen; **`event-detail-settle-pool`** routes settle-up there. **Upload Proof Screenshot** (`event-detail-mark-paid-upload-proof`) uploads through `/api/settlements/:id/upload-proof` and only then attaches the returned address; a failed upload attaches nothing. Tested by `screens/EventDetailScreen.proof.test.tsx` (TA-99) |
 | **Pool** | `screens/PoolScreen.tsx` | **580 lines.** Test ids: `pool-summary`, `pool-title`, `pool-arrears`, `pool-add-money`, `pool-set-amounts`, `pool-close-cycle`, `pool-settle-up` (labelled *"Finish & report"* for sponsors), `pool-pending-approvals`, `pool-payments`, `pool-contributions`, `pool-spender-permissions`, `pool-spenders`, `pool-ledger`, `pool-cycles`, `pool-add-expense` (FAB); a link per receipt or proof (TA-100): `approval-file-<id>-<index>` in the approval list, `ledger-file-<id>-<index>` in Activity; spenders and limits (TA-105): `spender-<userId>`, `spender-group-<groupId>`, `spender-limit-<id>`, then `limit-input`, `limit-submit`, `limit-remove`; who covered a shortfall (TA-105): `reconcile-cover`, `cover-<entityKey>` (e.g. `cover-user:<userId>`), `reconcile-updating` while the figures are worked out again Its pop-ups share one `Sheet`, which moves up for the keyboard (`KeyboardAvoidingView`, TA-105); before 1.4.0 the iPhone keyboard hid the amount and Save. |
 | CreateEvent | `screens/CreateEventScreen.tsx` | Event form incl. the funding choice and Pro-gated FX fields |
 | CreateExpense / EditExpense | `screens/{CreateExpense,EditExpense}Screen.tsx` | Entity selection, split calculation, on-behalf-of, **Paid with**, *Take photo / Choose photo* receipts |
@@ -159,7 +159,6 @@ device use your LAN IP, or `adb reverse tcp:3001 tcp:3001`.
 | `hooks/useSocket.ts` | Socket.IO subscription incl. `pool:updated` and `household:updated`. All screens share one socket, so it counts the screens using each event's room and leaves with the last one (TA-52). Built on the shared `LiveUpdates`; `AuthContext` starts and ends it with the sign-in (TA-77) |
 | `utils/unavailableEvent.ts` | On a `403` in the event and pool screens: says the event is no longer available and goes to the dashboard (TA-77) |
 | `hooks/usePaymentProviders.ts` | Gateway availability |
-| `hooks/useSharedContent.ts` | Handles images shared into the app (Android SEND intent) |
 | `utils.ts`, `utils/errorMessages.ts`, `utils/openFile.ts`, `utils/passwordRules.ts` | Helpers |
 | `theme.ts`, `types.ts` | Theme tokens and local types |
 
@@ -224,7 +223,7 @@ Verified at `fix/TA-36-keep-pin-on-signout@843e450` (PR #58 into `release/1.2.4`
 
 | File | Purpose |
 |---|---|
-| `app.json` | Expo config: name, slug, scheme, version `1.0.33`, splash, iOS `infoPlist` (camera/photo usage strings, three `CFBundleURLTypes` — the app scheme plus a Google Sign-In reversed-client-id scheme for **each** of local and staging), Android package + SEND intent filter, plugin `./plugins/copy-google-service-plist`, EAS project id |
+| `app.json` | Expo config: name, slug, scheme, version `1.0.33`, splash, iOS `infoPlist` (camera/photo usage strings, three `CFBundleURLTypes` — the app scheme plus a Google Sign-In reversed-client-id scheme for **each** of local and staging), Android package (no intent filters: the broken SEND one was removed in TA-99, and `android-share-entry.test.ts` keeps it out), plugin `./plugins/copy-google-service-plist`, EAS project id |
 | `eas.json` | Three build profiles — `development` (dev client, internal, APK), `staging` (internal, app-bundle, local credentials, staging API), `production` (store, app-bundle, local credentials; `EXPO_PUBLIC_API_URL` still a placeholder) |
 | `plugins/copy-google-service-plist` | Config plugin that places `GoogleService-Info.plist` during prebuild |
 | `metro.config.js`, `babel.config.js` | Bundler config (monorepo-aware) |
