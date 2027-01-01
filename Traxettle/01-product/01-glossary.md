@@ -25,9 +25,8 @@ admin and can never be removed.
 
 **Group** — an optional sub-unit inside an event (e.g. "the Sharmas", "the shopping team").
 A group is a **single entity** for splitting and settling: one expense split lands on the
-group, and one designated **payer** pays or receives on the group's behalf. The API can
-reuse a group across events (an `eventIds` array) and suggest one that overlaps ≥70%, but no
-screen offers either yet (TA-110).
+group, and one designated **payer** pays or receives on the group's behalf. A group belongs to
+one event; a new group can be **copied** from one in an earlier event (TA-110).
 *Code: `Group`; Firestore `groups/{groupId}`.*
 
 **Entity** — the unit of splitting and settling: either a **user** or a **group**. Nearly

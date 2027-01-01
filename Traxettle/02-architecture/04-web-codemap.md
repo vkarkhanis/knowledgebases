@@ -114,6 +114,7 @@ Verified at `feat/TA-78-household-free-to-spend`, 2026-12-24; the calculator at 
 | `components/GuidedTour.tsx` | Onboarding walkthrough |
 | `components/PasswordInput.tsx` | Password field with a visibility toggle |
 | `components/OtherCurrency.tsx` | **Expenses in another currency** — enter what you paid, see the converted amount via `GET /api/events/:id/fx-preview` |
+| `components/CopyGroup.tsx` | **Copy from an earlier group** in the event page's Create Group dialog: `useGroupCopies` (fetches when the Groups tab opens) and `CopyGroupField` (TA-110) |
 | `components/FxRatesAttribution.tsx` | ExchangeRate-API credit, shown wherever its rates appear |
 | `app/auth/email-link/page.tsx` + `EmailLinkLanding.tsx` | The email-link (passwordless) sign-in landing page |
 | `utils/email-link.ts` | Email-link helpers |

@@ -249,7 +249,7 @@ under one of these, or added there.** Settlement proofs go through `storeSettlem
 interface Group {
   id: string;
   eventId: string;          // the originating event
-  eventIds?: string[];      // all events this group is used in (reuse)
+  eventIds?: string[];      // just [eventId] since TA-110; older groups may list more, and are still read
   name: string; description?: string;
   createdBy: string;
   members: string[];

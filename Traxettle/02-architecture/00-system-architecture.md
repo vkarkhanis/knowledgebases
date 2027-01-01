@@ -76,7 +76,7 @@ attached, listening on `0.0.0.0:${PORT || 3001}`.
 | `/api/events` | `routes/events.ts` | event CRUD, participants, roles, history email, backfill |
 | `/api/expenses` | `routes/expenses.ts` | expense CRUD, balances, split calculator |
 | `/api/settlements` | `routes/settlements.ts` | balances, generate/regenerate, approve review, pay/confirm/reject/retry, proof, providers, Razorpay, unsettled payments, storage proxy |
-| `/api/groups` | `routes/groups.ts` | group CRUD, members, suggest, add-to-event, transfer representative |
+| `/api/groups` | `routes/groups.ts` | group CRUD, members, transfer representative |
 | `/api/invitations` | `routes/invitations.ts` | create, list, token lookup, accept/decline/revoke, history email |
 | `/api/pools` | `routes/pools.ts` | pool summary/ledger/cycles, config, convert, contributions, draw approvals, close/dissolve |
 | `/api/uploads` | `routes/uploads.ts` | shared uploader for receipts and contribution proofs |
@@ -100,7 +100,7 @@ Plus, outside `/api`:
 | `expense.service.ts` | Expense CRUD, split calculators, event balances |
 | `settlement.service.ts` | Entity balances, greedy plan, review approvals, regenerate, pay/confirm/reject/retry, unsettled payments, auto-settle |
 | `pool.service.ts` | The pool ledger: cycles, contributions, draws, overdraft, reconciliation, close, dissolve, membership changes (**1,547 lines — the largest file in the repo**) |
-| `group.service.ts` | Group CRUD, membership, reuse, suggestions |
+| `group.service.ts` | Group CRUD, membership |
 | `invitation.service.ts` | Token generation, create/accept/decline/revoke, expiry |
 | `email.service.ts` | Nodemailer transport; mock mode logs to console when `SMTP_HOST` is unset |
 | `upload.service.ts` | base64 → MIME allowlist → 5 MB cap → Cloud Storage → signed URL, with emulator handling |
@@ -122,7 +122,7 @@ Plus, outside `/api`:
 | `middleware/auth.ts` | `requireAuth` — mock token → JWT → Firebase ID token → emulator token; `isMockAuthAllowed()` |
 | `middleware/errorHandler.ts` | Terminal error formatter |
 | `middleware/logger.ts` | Request logging |
-| `utils/event-access.ts` | `requireEventAccess(eventId, uid)` — participant membership gate; `requireAnyEventAccess(eventIds, uid)` for a group reused across events; `EventAccessError` |
+| `utils/event-access.ts` | `requireEventAccess(eventId, uid)` — participant membership gate; `requireAnyEventAccess(eventIds, uid)` for a group shared between events (none are made since TA-110, but old data may hold some); `EventAccessError` |
 | `utils/event-guards.ts` | `getEventLockStatus`, `requireEditableEvent`, `markStaleIfInReview` |
 | `utils/notification-helper.ts` | Email notification fan-out to event participants |
 | `utils/firestore-merge.ts` | Firestore's real write semantics, shared by the in-memory stand-ins (local mock mode and tests) — `set(data, {merge:true})` merges nested maps key by key (an **empty** map replaces the field), `update(data)` treats top-level keys as field paths and replaces each field outright. *"A stand-in that merges more loosely hides bugs that only appear against a real database."* |

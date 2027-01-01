@@ -88,8 +88,19 @@ first member becomes the representative by default; it can be transferred.
 From then on the group is **one entity**: expenses split onto the group as a whole, and at
 settlement the group's payer is the single person who pays or receives.
 
-Groups can't yet be reused from another event on any screen. The API can suggest a group whose
-members overlap by ≥70% (`POST /api/groups/suggest`), but neither app calls it. TA-110 covers this.
+**Copy from an earlier group** (web and mobile, TA-110) fills in the form from a group in another
+event. It makes a separate group: changing or deleting the copy never touches the earlier one.
+
+- **Offered:** groups you are a member of, from other events you can still open. Groups of deleted events aren't.
+- **Members not in this event** are left out, and a note says how many.
+- **Members already in a group in this event** start unticked, and a note names them. They can still be ticked.
+- **Payer:** if the payer is left out or unticked, the first remaining member pays. The earlier group's
+  representative goes first if included, so they represent the copy too.
+- **Not offered:** a group with nobody left to tick. With no group to offer, the choice isn't shown.
+
+Everything can be changed before saving. *(Release 1.4.0; verified at `feat/TA-110-copy-earlier-group`, 2027-01-01.)*
+
+Nothing stops someone being added to two groups in one event, in the apps or the API.
 
 ### 2.4 Add expenses
 

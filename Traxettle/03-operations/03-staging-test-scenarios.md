@@ -480,7 +480,7 @@ Run with web + iOS + Android all pointed at the same API (guide §5).
 | **Mobile security** | set a PIN · lock on background · unlock by PIN · unlock by biometric |
 | **Unsettled payments** | cross-event summary + detail · CSV/print export · deep-link into the event |
 | **Closed events** | history list · history by email |
-| **Groups** | create · update · transfer representative · reuse across events · ≥70% overlap suggestion · group-as-entity in splits and settlements |
+| **Groups** | create · update · transfer representative · copy from an earlier event · group-as-entity in splits and settlements |
 | **Onboarding** | guided tour (web) · guided walkthrough (mobile) |
 | **Help** | Help page / screen renders |
 | **UX** | no browser `alert`/`confirm` anywhere · all destructive actions use themed modals · toasts on every action · status badge colours identical on dashboard and detail |

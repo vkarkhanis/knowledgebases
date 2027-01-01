@@ -183,7 +183,7 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 
 | Method | Path | | Body / notes |
 |---|---|---|---|
-| GET | `/my` | 🔐 | Every group the user is a member of |
+| GET | `/my` | 🔐 | Every group the user is a member of, in any event, deleted ones included. Create Group offers copies from it (TA-110) |
 | GET | `/event/:eventId` | 👥 | |
 | GET | `/:groupId` | 👥 | Access to any one of the group's events (`eventId`, `eventIds`) is enough (TA-63) |
 | POST | `/` | 🛡 | `CreateGroupDto { eventId, name, description?, memberIds, payerUserId, representative? }` |
@@ -191,9 +191,9 @@ pool, receipt requirement, spender cap, and the overdraft pre-flight. See
 | DELETE | `/:groupId` | creator or representative | |
 | POST | `/:groupId/members` | creator | `{ userId }` |
 | DELETE | `/:groupId/members/:userId` | creator or self | Leaving a group does **not** settle the group |
-| POST | `/suggest` | 🔐 | `{ memberIds, threshold? }` — existing groups matching ≥70% (default) member overlap |
-| POST | `/:groupId/add-to-event` | 👥 | `{ eventId }` — reuse this group in another event. Needs access to that event **and** to one of the group's current events (TA-63) |
 | PUT | `/:groupId/transfer-representative` | representative | `{ newRepresentative }` |
+
+`POST /suggest` and `POST /:groupId/add-to-event` were removed in TA-110: no released app ever called them.
 
 ---
 
@@ -382,7 +382,7 @@ deletion use the event routes.
   a deletion says its entries, schedules and receipts went too, with nothing to open. `EmailService` takes `household: true` for this.
 - **Switch:** `HOUSEHOLD_TRACKER_ENABLED` (see [Environments](../03-operations/00-environments.md)). Turning it off only stops new households.
 - **Other routes refuse households:** every `/event/:eventId…` route of `/api/expenses`, `/api/groups`, `/api/pools` and
-  `/api/settlements`, the expense and group creation routes, `POST /api/groups/:groupId/add-to-event` and `fx-preview` answer
+  `/api/settlements`, the expense and group creation routes and `fx-preview` answer
   `409 NOT_FOR_HOUSEHOLD` through `middleware/not-for-household.ts` (a non-member gets the usual `403`). **A new route of
   that kind needs the same middleware.**
 - Verified at branch `feat/TA-49-household-delete-archive`, 2026-12-23; the costs routes at `feat/TA-97-scheduled-costs`, 2026-12-27.
