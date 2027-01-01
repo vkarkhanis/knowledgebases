@@ -369,7 +369,10 @@ deleted expense therefore self-heals the balance instead of leaving the ledger w
    deficit.**
 3. On confirm, the cycle is closed with a reconciliation snapshot, each entity's net
    position becomes their **opening credit** in the new cycle, the balance carries forward,
-   and fresh dues are created.
+   and fresh dues are created: each member's own amount from the cycle just closed, or the
+   usual amount for anyone new or set to zero. **Waive** excuses one cycle only, so after one or
+   more waived cycles the member is asked for their own amount again.
+   *(TA-108, release 1.4.0; verified at `fix/TA-108-waived-dues-amount`, 2027-01-01.)*
 4. The event stays `active`. **No money moves. No settlement legs.**
 
 Under `carry_forward` (Fund, Treasury) this is the normal path. Under refund policies
@@ -404,7 +407,7 @@ Under `carry_forward` (Fund, Treasury) this is the normal path. Under refund pol
 - **No proration.** Everything spent in the cycle is shared by agreed amounts, however late in the month someone leaves.
 - **After a mid-month change** the rest of the month has no dues, and the next one starts from the default amount, not
   from amounts typed earlier with **Set amounts**: those are read from the cycle just before (`openNextCycle`).
-  A waived contribution loses its own amount in the same way.
+  (Waiving someone's dues doesn't lose their amount: see section 8.)
 - If an expense, top-up or hand-over is still waiting, a Fund only updates the roster and squares nobody up.
 
 ---
