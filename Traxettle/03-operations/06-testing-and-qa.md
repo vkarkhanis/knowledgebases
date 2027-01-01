@@ -139,6 +139,7 @@ Target: **100% coverage**. If you add a branch to `pool-math.ts`, add a test.
 `pool/pool-interactions.test.tsx` (358), `pool/pool-logic.test.ts`,
 `hooks/useSocket.test.ts`, plus `app/`, `config/` and `utils/` (with snapshots).
 `app/event-detail-invitations.test.tsx` renders the event page and hands it live messages (TA-71); start from it for other `useEventSocket` cases.
+`app/event-detail-expenses.test.tsx` renders the same page's expenses list for "Exclude private" (TA-106).
 `household/` renders the household screens against a pretend API: put answers in `harness.tsx`'s `answers` by "VERB path" and read `changes()` (TA-50).
 
 `jest.config.cjs` applies coverage thresholds that **include the pool and household components**, so new
