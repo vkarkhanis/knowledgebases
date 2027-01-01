@@ -114,8 +114,9 @@ For each spend:
    - *Equal* — divided evenly across selected entities
    - *Ratio* — weights per entity
    - *Custom* — exact amounts, which must sum to the total (the form blocks submit otherwise)
-5. Optional **Private** — only you will ever see this expense. The API strips other people's
-   private expenses out of event reads, so privacy does not depend on the client.
+5. Optional **Private** — only you and, if you are in a group in this event, its members see this
+   expense. The API strips other people's private expenses out of event reads, so privacy does not
+   depend on the client.
 6. Optional **On behalf of** — pick the entities you are fronting money for. Your own share
    becomes 0 and the splits exclude you.
 7. Optional **receipt** — photo or PDF up to 5 MB. Mobile offers *Take photo* / *Choose photo*.
@@ -124,6 +125,12 @@ For each spend:
 
 Any participant may add an expense. Editing or deleting requires being the creator of the
 expense or an event admin.
+
+**Emails.** Adding, changing or deleting a shared expense emails everyone else in the event and its
+pending invitees. For a private one, only the people who can see it are emailed, and never an invitee.
+Making a shared expense private counts as private: the others get no email. Making a private one shared
+emails everyone, with the new details only. Nobody is emailed about their own change, or if they turned
+notifications off. *(TA-85, release 1.4.0; verified at `fix/TA-85-private-expense-emails`, 2027-01-01.)*
 
 **Exclude private** (web and mobile) is a checkbox above the event's expenses list, shown only when
 the user can see a private expense there. It is off at first and isn't remembered. Ticking it hides

@@ -46,9 +46,10 @@ The splits of an expense must sum exactly to its amount.
 **Split type** — how shares were derived: `equal` (divided evenly among selected entities),
 `ratio` (weighted), `custom` (exact amounts typed in).
 
-**Private expense** — an expense visible only to its creator. The API filters other
-people's private expenses out of event reads server-side; they never reach another
-client.
+**Private expense** — an expense visible only to its creator and, if they are in a group in the
+event, its members. The API filters other people's private expenses out of event reads
+server-side, and emails about one go only to the people who can see it.
+*Code: `filterVisibleExpenses()` in `apps/api/src/utils/event-access.ts`.*
 
 **On behalf of** — a payer fronting money *for* one or more other entities. The payer's
 own share becomes zero and the splits exclude the payer's entity.

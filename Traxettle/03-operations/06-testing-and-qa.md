@@ -75,6 +75,7 @@ above. CI does the same.
 | `routes/pools.leaving.test.ts` | a leaver finishing their payments, names of former members (TA-103) |
 | `routes/pools.recurring.test.ts` (307) | cycles, carry-forward, membership changes |
 | `routes/expenses.test.ts` | expense CRUD incl. the pool funding paths |
+| `routes/expenses.emails.test.ts` | who is emailed about a shared or private expense, and when it changes between the two (TA-85) |
 | `routes/events.test.ts`, `events.pro-gating.test.ts` | event CRUD, Pro gating |
 | `routes/groups.test.ts`, `invitations.test.ts`, `users.test.ts`, `health.test.ts` | the rest of the surface |
 | `routes/invitations.unverified-email.test.ts` | Matching an invitation by a confirmed email only, the confirmation email, and who sees the invited address (TA-69) |
