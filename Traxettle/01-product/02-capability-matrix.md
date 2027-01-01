@@ -205,7 +205,7 @@ Functional detail: [`04-money-pooling-functional.md`](04-money-pooling-functiona
 | In-app purchase (Google Play Billing / Apple IAP) | ✅ | via RevenueCat `react-native-purchases` |
 | Hidden 7-tap developer menu | ✅ | Environment switch prod ⇄ staging with app re-bootstrap |
 | Environment badge | ✅ | Orange "STAGE" badge when in staging mode |
-| Shared-content intake (share an image into the app) | ✅ | `hooks/useSharedContent.ts`, Android SEND intent filter |
+| Shared-content intake (share an image into the app) | ❌ | Did not work since March 2026 (its Android part was deleted in TA-3); the leftovers were removed in TA-99 (1.4.0). Proof of payment is attached with **Upload Proof Screenshot** in the Pay Settlement sheet. *Verified at `fix/TA-99-remove-share-leftovers`, 2027-01-01.* |
 | Analytics screen | 🚧 | "Coming soon" placeholder |
 | Push notifications | ❌ | — |
 | Offline support | ❌ | — |
