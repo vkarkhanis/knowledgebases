@@ -140,7 +140,7 @@ cycle 1 with contributions for the roster.
 | POST | `/` | 👥 | `CreateExpenseDto` — see below |
 | PUT | `/:expenseId` | creator or 🛡 | `UpdateExpenseDto`. `fundingSource` **cannot** be changed. A receipt left out of `attachments` is deleted if the caller uploaded it and no other expense links to it; otherwise only the link comes off (TA-67). `500` from Storage changes nothing else |
 | DELETE | `/:expenseId` | creator or 🛡 | For a pool draw, also removes any linked reimbursement leg. Deletes the leg's proofs, and those of its receipts that the caller uploaded and no other expense links to (TA-67). `500` from Storage leaves the expense to delete again |
-| GET | `/event/:eventId/balances` | 👥 | `Record<entityKey, number>` |
+| GET | `/event/:eventId/balances` | 👥 | `Record<entityKey, number>`. Shared expenses only: private and pool expenses are left out, the caller's own private ones too (TA-115, 1.4.0). Neither app calls it |
 | POST | `/calculate-splits` | 🔐 | Split calculator helper; no persistence |
 
 ### `CreateExpenseDto`
