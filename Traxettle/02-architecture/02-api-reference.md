@@ -39,13 +39,18 @@ Legend: 🔓 public · 🔐 authenticated · 👥 participant · 🛡 event admi
 | POST | `/email-link/complete` | 🔓 | `{ email, link?, oobCode? }` — completes via Identity Toolkit REST (needs `FIREBASE_WEB_API_KEY`) |
 | POST | `/google` | 🔓 | `{ token }` — Google's ID token from the mobile apps, or a Firebase ID token from a Google sign-in (others get `401`). The web app doesn't call it. See **Linking** below |
 | POST | `/refresh` | 🔓 | `{ refreshToken }` → new access token |
-| POST | `/logout` | 🔐 | Invalidates the current session |
-| POST | `/revoke-sessions` | 🔐 | Revokes **all** of this user's sessions |
+| POST | `/logout` | 🔐 | Ends the sign-in the token belongs to, at once and for every kind of account; the person's other devices stay signed in (TA-87) |
+| POST | `/revoke-sessions` | 🔐 | Signs the person out on **every** device. Neither app has a button for it |
 | POST | `/bootstrap-firebase` | 🔐 | `{ password? }` — creates/links the Firebase Auth user for an existing account. `401 AUTH_SESSION_REVOKED` for a session that was signed out (`refuseRevokedSession`; also on `DELETE /api/users/account`) |
 | POST | `/send-otp` | 🔓 | ❌ returns "not available in phase 1" |
 | POST | `/verify-otp` | 🔓 | ❌ returns "not available in phase 1" |
 | POST | `/apple` | 🔓 | **Sign in with Apple** (iOS). Verifies Apple's identity token and upserts the user. See **Linking** below. Setup: `traxettle-app/docs/runbook/SIGN_IN_WITH_APPLE_SETUP.md` |
 | POST | `/microsoft` | 🔓 | ❌ returns **410** |
+
+**Ended sign-ins (TA-87).** A request with an ended sign-in's token gets `401 AUTH_SESSION_REVOKED`, renewed tokens included; the phone app then signs out, and the website shows its lock screen. Our own tokens are
+checked against `users/{uid}/sessions`, Firebase ones against `endedSignIns` (`services/ended-sign-ins.ts`), by the sign-in's `auth_time`. That is two small reads per request with a Firebase
+token. If they fail the answer is `503`, so nobody is signed out over it. The website signs out by itself after 30 minutes without activity, which is why signing out covers one device
+(the user's decision, 2027-01-02). Verified at `fix/TA-87-end-access-at-once`, 2027-01-02.
 
 **Linking (TA-72).** `/google` and `/apple` open, in this order: the account this identity was linked to (`signInIdentities`), its own (`google-<sub>`, `apple-<sub>`),
 one linked by `appleSub`, one with the same email, or a new one (`services/account-linking.service.ts`). For an account with the same email:
@@ -75,7 +80,7 @@ Token lifetimes: access **1 h**, refresh **7 d**. Sessions are tracked at
 | PUT | `/payment-methods/:methodId` | 🔐 | Partial update of the same fields |
 | DELETE | `/payment-methods/:methodId` | 🔐 | |
 | GET | `/account/outstanding` | 🔐 | Unsettled amounts the user still owes or is owed — shown as a **warning before account deletion** |
-| DELETE | `/account` | 🔐 | Account deletion. Reworked: it **really deletes** the account and **keeps shared events intact for everyone else**, uploaded files included. Files of an event nobody else has joined are deleted (TA-64). See `services/account-deletion.service.ts` |
+| DELETE | `/account` | 🔐 | Account deletion. Reworked: it **really deletes** the account and **keeps shared events intact for everyone else**, uploaded files included. Files of an event nobody else has joined are deleted (TA-64). See `services/account-deletion.service.ts` Every sign-in the account had ends at once, and it is no longer a member of anything (TA-87) |
 | GET | `/debug/entitlement` | 🔐 | Diagnostic entitlement dump |
 
 ---

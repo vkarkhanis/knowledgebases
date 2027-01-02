@@ -14,6 +14,7 @@ imported by API, web and mobile.
 | `users/{userId}` | user profile + entitlement + payment methods | `auth.service`, `users` route, `entitlement.service`, `revenuecat.service` |
 | `users/{userId}/sessions/{sessionId}` | active session for revocation | `auth.service` |
 | `signInIdentities/{google-<sub> or apple-<sub>}` | `{ userId, linkedAt }`: the account a Google or Apple identity was linked to (TA-72). Deleted with the account | `account-linking.service` |
+| `endedSignIns/{userId}:{auth_time}` and `endedSignIns/{userId}` | Firebase sign-ins that are over: one device's, and every one made before `signedInBefore` (TA-87). Ids and times only; kept after the account is deleted | `ended-sign-ins` |
 | `events/{eventId}` | event incl. `fundingModel`, `poolConfig`, `settlementApprovals` | `event.service`, `settlement.service`, `pool.service` |
 | `events/{eventId}/participants/{userId}` | membership, role, status | `event.service`, `household.service` (the creator) |
 | `events/{eventId}/household/settings` | **household only**: time zone, budget, income, buffer, custom categories, account labels (TA-46) | `household.service` |
@@ -173,6 +174,9 @@ An event with `type: 'household'`, so membership, invitations and roles work as 
   If it is interrupted the mark stays: deleting again carries on, and so does any member listing their households.
   **A new sub-collection has to be added to `finishHouseholdDeletion`.**
 - **Archived households don't catch up.** Dates missed meanwhile are entered when it is reopened, exactly as if it had never been archived.
+- **A deleted account's participant record** (`deleted: true`) stays in shared events and households, for the others' expenses to refer to, and `participantIds` still lists it. It isn't a member:
+  check `isDeletedParticipant` (`utils/event-access.ts`) before trusting either. Google and Apple accounts get the same id if the person signs up again; they are back in only once
+  they're invited or added again, which replaces the record (TA-87).
 - **Deleting an account** deletes a household with no other member who has joined. Otherwise the household keeps its whole ledger:
   the leaver becomes "Deleted user", the member who joined first becomes admin if there is no other, and the leaver's schedules go on
   under their id, so only an admin can change them.

@@ -82,6 +82,7 @@ above. CI does the same.
 | `routes/auth.linking.test.ts` | Google and Apple sign-in to an account that already exists, and everyone who signed in before (TA-72) |
 | `routes/invitations.removal.test.ts` | Removing someone withdraws their pending invitations (TA-68), for trips, events and households: how they're matched, what is kept, inviting again, a failure part-way |
 | `routes/households.test.ts`, `not-for-household.test.ts`, `config.test.ts`, `config/features.test.ts` | Households (TA-46): create, list, settings, hidden income, the limit of 3 at once, the switch, and the refusal on every split-expense, group, pool and settlement route that names an event |
+| `routes/end-access.test.ts` | Signing out on one device and on all, deleting an account, and signing up again with the same id (TA-87): what is refused, and that expenses, balances, pool and names stay as they were |
 | `routes/event-files.test.ts` | Uploaded files go with their trip or its only member's account (TA-64): every kind of file, Storage failing and trying again, uploads during a deletion. Also with their settlement or expense, which links may delete a file, and that only its uploader can delete a receipt (TA-67) |
 | `routes/storage-proxy.test.ts` | On the emulators, an uploaded file's link opens it, and the route is `404` elsewhere (TA-66). A small server stands in for the Storage emulator and its rules |
 | `routes/households.lifecycle.test.ts` | Deleting and archiving households (TA-49): nothing left behind, interrupted deletion, account deletion, read-only. Its store keeps the sub-collections of a deleted document, as Firestore does: `createMemoryFirestore({ keepOrphans: true })` |
@@ -185,6 +186,9 @@ Specs: `auth`, `navigation`, `events`, `event-detail`, `expenses`, `expense-life
 On the emulators the API reaches Storage through `helpers/storage-proxy.mjs` (port 9198), so a test can make Storage fail for one path (TA-67).
 `invitations` has one test that needs the emulators: opening the confirmation link (TA-69). Mock users count as having confirmed `mock@example.com`.
 The in-memory store keeps Firebase users too, so `POST /api/auth/register` works with it. It issues no Firebase ID tokens and refuses any (TA-72).
+`end-access` (TA-87) runs only on the emulators. Firebase keeps each sign-in's own `auth_time` in renewed tokens, but the **emulator puts the account's last sign-in in all of them**. So on the emulator,
+signing out on the device that signed in last can sign out the others once their tokens renew. That doesn't happen with real Firebase.
+
 `sign-in-linking` (TA-72; half of it needs the emulators) signs in with Google and Apple through `helpers/providers.ts`: the run signs its own tokens, and `helpers/trust-test-tokens.cjs`,
 loaded only into the API under test, makes it trust them. The web profile page needs a real Firebase session, so it can't be opened with a mock token.
 `hydration` (TA-80) fails on any React hydration warning on sign-in, the dashboard and an event page, in light and dark, and with a theme saved only in `localStorage`. React logs these only in development, which is what the suite runs.
