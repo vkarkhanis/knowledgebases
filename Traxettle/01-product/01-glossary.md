@@ -94,7 +94,7 @@ in a dedicated history view.
 `household` pool preset, which people see as **Fund**. See [Household tracker](06-household-tracker.md).
 
 **Free to spend / Set aside** — on a household's Budget card: what is left of the budget, without the part kept for
-bills that come less than once a month.
+bills that come less than once a month. It comes from the budget, not the balance (TA-94).
 
 ---
 

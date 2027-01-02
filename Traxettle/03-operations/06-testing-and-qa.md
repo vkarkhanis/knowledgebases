@@ -233,7 +233,7 @@ npx playwright show-report
 | Flow | Covers |
 |---|---|
 | `flows/auth/auth-and-profile.yaml` | auth + profile smoke |
-| `flows/navigation/history-and-invitations.yaml` | invitations inbox, closed-events history |
+| `flows/navigation/history-and-invitations.yaml` | invitations inbox, closed-events history, and what Help says about Free to spend (TA-94) |
 | `flows/events/create-and-manage.yaml` | event creation and management |
 | `flows/events/edit-expense-load-error.yaml` (TA-35) | an expense that can't be loaded: the error and no form, Try again, then edit and save. `scripts/hide-expense.js` takes the expense out of the Firestore emulator and puts it back |
 | `flows/groups/create-group.yaml` | group creation |
