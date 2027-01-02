@@ -87,6 +87,7 @@ Symptom → cause → fix. Grouped by where you hit it.
 | `EXPO_PUBLIC_*` change has no effect | Inlined by Metro at bundle time | `npx expo start -c` |
 | RevenueCat offerings empty | Key missing from `rc_<env>.properties`, or the entitlement/offering id differs | Check `GET /api/config` → `revenueCatConfig` (staging and production report `traxettle-pro` / `default`; with no offering named `default`, the app uses RevenueCat's current offering) |
 | Stale runtime config after switching environment | Stored config is only reused when it is complete **and** matches the selected environment | `clearRuntimeConfigCache()` or reinstall; a switch triggers a re-bootstrap |
+| Edit Expense says **"Could not load this expense"** | The expense, the participants or the groups failed to load, or the expense was deleted | **Try again**, or go back and refresh the event. Up to 1.3.1 an alert came first and then a blank form with Save enabled: fixed in 1.4.0 (TA-35) |
 | Stuck on the unlock screen | PIN/biometric session state | Re-run set-up; clear app data if necessary |
 
 ---

@@ -226,6 +226,7 @@ npx playwright show-report
 | `flows/auth/auth-and-profile.yaml` | auth + profile smoke |
 | `flows/navigation/history-and-invitations.yaml` | invitations inbox, closed-events history |
 | `flows/events/create-and-manage.yaml` | event creation and management |
+| `flows/events/edit-expense-load-error.yaml` (TA-35) | an expense that can't be loaded: the error and no form, Try again, then edit and save. `scripts/hide-expense.js` takes the expense out of the Firestore emulator and puts it back |
 | `flows/groups/create-group.yaml` | group creation |
 | `flows/settlement/same-currency-mock.yaml` | same-currency settlement **including payer retry** (asserts `Retry Payment` then re-triggers before payee confirmation) |
 | `flows/settlement/multi-currency-mock.yaml` | USD → INR with the EOD FX path |
