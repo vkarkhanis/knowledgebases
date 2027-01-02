@@ -157,14 +157,21 @@ Verified at `fix/TA-80-hydration-mismatch`, 2026-12-24.
 
 - Resolves the base URL via `getResolvedApiBaseUrl()` (from `NEXT_PUBLIC_API_URL`, with dev
   overrides).
-- **Always gets a fresh token**: `getAuth().currentUser.getIdToken(true)`, caching it in
-  `localStorage['traxettle.authToken']`, falling back to the cached value if Firebase is
-  unavailable. This is what makes auth expiry graceful.
+- **Renews the token only when it has to** (`getRequestToken`, TA-89). The token in `localStorage['traxettle.authToken']` is
+  used as it is until five minutes before it expires. Then Firebase, which a reload doesn't start by itself, is started and
+  asked for a new one; requests made together share that renewal. A `401 AUTH_INVALID` renews it and tries the request once
+  more, for a computer whose clock is slow. `AUTH_SESSION_REVOKED` (a sign-in that was ended) isn't tried again.
+- **Nobody signed in means no stored token.** Nothing is renewed without one, or when Firebase holds another person's sign-in,
+  and the profile page shows "not signed in" whatever Firebase says.
+- **`signOutOnThisDevice()`** is the one way to sign out, for the menu and Profile: it tells the API, then clears the browser and
+  Firebase. It doesn't wait for the API, so it works offline.
 - 25 s timeout via `AbortController`.
 - Throws `WebApiError { message, status, code, data }` — **`data` carries the structured pool
   refusal details**, which is how `describePoolRefusal()` can render the exact shortfall.
-- On 401 it dispatches a `traxettle:webAuthUnauthorized` window event so the shell can
-  redirect to login from anywhere.
+- On 401 it dispatches a `traxettle:webAuthUnauthorized` window event, and the shell shows its lock screen. **Continue** there
+  tries again, and signs the person out if the API still refuses.
+
+Verified at `fix/TA-89-web-reload-signin`, 2027-01-02.
 
 ### Test-user shortcut (local only)
 

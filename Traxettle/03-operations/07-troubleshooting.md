@@ -67,7 +67,7 @@ Symptom → cause → fix. Grouped by where you hit it.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Stuck on login / instant redirect | No token in `localStorage`, or it expired | Sign in; for local testing set `traxettle.authToken` + `traxettle.uid` to `mock-alice` and reload |
+| Stuck on login / instant redirect | No token in `localStorage` (an expired one is renewed by itself since TA-89, 1.4.0) | Sign in; for local testing set `traxettle.authToken` + `traxettle.uid` to `mock-alice` and reload |
 | Logged out repeatedly | A 401 dispatches `traxettle:webAuthUnauthorized` | Check the API's `APP_ENV` and Firebase project — a project mismatch invalidates tokens |
 | Requests go to the wrong API | `NEXT_PUBLIC_API_URL` is inlined at build time | Restart `next dev` with the right value |
 | Pool refusal shows a generic error | `WebApiError.data` was dropped on the way to `describePoolRefusal()` | Pass the whole error through `poolErrorText(err, currency)` |

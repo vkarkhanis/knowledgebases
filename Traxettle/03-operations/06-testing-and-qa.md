@@ -190,8 +190,12 @@ The in-memory store keeps Firebase users too, so `POST /api/auth/register` works
 `end-access` (TA-87) runs only on the emulators. Firebase keeps each sign-in's own `auth_time` in renewed tokens, but the **emulator puts the account's last sign-in in all of them**. So on the emulator,
 signing out on the device that signed in last can sign out the others once their tokens renew. That doesn't happen with real Firebase.
 
+`web-sign-in` (TA-89; only on the emulators) signs in through the login page, then reloads pages with an expired token and signs out. `playwright.config.ts` points the web app at the
+emulator project for it, and the test turns on `traxettle.dev.firebaseEmulatorEnabled`. With `FIREBASE_USE_EMULATOR=true` the **API accepts expired tokens**, so the test checks that the
+website never sends one. To see real refusals, run the API with `FIREBASE_USE_EMULATOR=false`, the emulator hosts set and a made-up service-account key.
+
 `sign-in-linking` (TA-72; half of it needs the emulators) signs in with Google and Apple through `helpers/providers.ts`: the run signs its own tokens, and `helpers/trust-test-tokens.cjs`,
-loaded only into the API under test, makes it trust them. The web profile page needs a real Firebase session, so it can't be opened with a mock token.
+loaded only into the API under test, makes it trust them. The web profile page needs a real Firebase session, so it can't be opened with a mock token: sign in on the emulators, as `web-sign-in` does.
 `hydration` (TA-80) fails on any React hydration warning on sign-in, the dashboard and an event page, in light and dark, and with a theme saved only in `localStorage`. React logs these only in development, which is what the suite runs.
 **Two checkouts can't run the suite at once** on the same ports: the second API stops with `EADDRINUSE` and its tests may reach the other one's API. Use a temporary copy of `playwright.config.ts` with other ports.
 `page-width` (TA-79) checks that no page is wider than a 375 px screen, with the event page on every tab, and that the header's controls fit and work at 375 and 1280 px in light and dark. Add new pages to its lists. It also covers households with long names and large amounts (TA-82): the dashboard card, create, every tab, the calculator and the dialogs. A dialog that is too wide scrolls inside itself, not the page, so check it with `visitDialog` or `expectDialogFits`.

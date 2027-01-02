@@ -180,7 +180,7 @@ useMultiEventSocket(eventIds, (type, payload) => { … });   // a dashboard
 
 - One connection for the whole app, opened when someone is signed in and a screen listens. Web follows `traxettle:authChange` and `storage`;
   on mobile, `AuthContext` calls `setLiveUpdatesUser`. Signing out, or in as someone else, closes it.
-- Each connection asks for the current token, and for a new one after a refusal (`getLiveUpdatesToken` in each app's `api.ts`).
+- Each connection asks for the current token, and for a new one after a refusal (`getLiveUpdatesToken` in each app's `api.ts`). On the web an expired one is renewed before connecting (TA-89).
 - After a drop it joins every room again. Before TA-77 it didn't, so live updates stopped at the first dropped connection.
 - Messages missed during a drop aren't fetched: the screen is current again at the next message or load ([TA-88](https://vkarkhanis.atlassian.net/browse/TA-88)).
 
